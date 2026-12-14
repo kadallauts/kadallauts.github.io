@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Tambah entri · yuksinau</title>
+  <meta name="description" content="buat kode untuk menambah media belajar atau tool AI ke katalog yuksinau.">
+  <meta property="og:title" content="Tambah entri · yuksinau">
+  <meta property="og:description" content="buat kode untuk menambah media belajar atau tool AI ke katalog yuksinau.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="admin">
+  <header><div class="wrap bar">
+    <a class="logo" href="index.html">yuk<span>sinau</span></a>
+    <a class="back" href="index.html">← Katalog</a>
+  </div></header>
+  <main class="wrap">
+    <div class="editor-title">
+      <h1>Tambah entri</h1>
+      <div class="art" aria-hidden="true"></div>
+    </div>
+    <form id="editor" novalidate>
+      <div class="fields">
+      <div class="row">
+        <label>Jenis
+          <select id="jenis">
+            <option value="media">Media belajar</option>
+            <option value="tool">Tools AI</option>
+          </select>
+        </label>
+        <label>Ikon (opsional)<input id="ikon"></label>
+        <label>Tanggal<input id="tanggal" type="date"></label>
+      </div>
+      <label>Judul (wajib)
+        <input id="judul" required aria-describedby="judul-err">
+        <small id="judul-err" role="alert"></small>
+      </label>
+      <label>Deskripsi<textarea id="deskripsi" rows="2"></textarea></label>
+      <label>URL (wajib)
+        <input id="url" inputmode="url" required aria-describedby="url-err">
+        <small id="url-err" role="alert"></small>
+      </label>
+      </div>
+      <div class="fields">
+      <h2>Tag katalog</h2>
+      <section id="groups" aria-label="Tag tersedia"></section>
+      <label>Tag baru
+        <input id="baru" placeholder="topik:angka, usia:9-12" aria-describedby="hint baru-err">
+        <span id="hint">gunakan awalan:nilai dengan huruf kecil tanpa spasi. pisahkan tag dengan koma.</span>
+        <small id="baru-err" role="alert"></small>
+      </label>
+      </div>
+      <button class="primary">Buat kode</button>
+    </form>
+    <section id="output" hidden>
+      <pre tabindex="-1" id="code"></pre>
+      <button id="copy">Salin</button> <span role="status" id="status"></span>
+      <p>tempel di dalam array <code>ITEMS</code> pada <code>data.js</code>, lalu commit di GitHub.</p>
+    </section>
+  </main>
+</body>
+</html>

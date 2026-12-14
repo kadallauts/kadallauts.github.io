@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>yuksinau · Biar belajar makin seru.</title>
+  <meta name="description" content="Temukan media belajar interaktif gratis sesuai usia atau jenjang pendidikan.">
+  <meta property="og:title" content="yuksinau · Biar belajar makin seru.">
+  <meta property="og:description" content="Temukan media belajar interaktif gratis sesuai usia atau jenjang pendidikan.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="catalog" data-size="1">
+  <header class="wrap bar">
+    <div class="brand">
+      <a id="return" href="#media/usia" aria-label="Kembali ke katalog" title="Kembali ke katalog" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </a>
+      <div>
+        <a class="logo" href="#media/usia" aria-label="yuksinau">yuk<span>sinau</span></a>
+        <h1 id="tagline">Biar belajar makin <em>seru</em>.</h1>
+      </div>
+    </div>
+    <details id="menu">
+      <summary>Menu<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></summary>
+      <div class="dropdown">
+        <nav aria-label="Katalog">
+          <a href="#media/usia" aria-current="page">Media belajar</a>
+          <a href="#tool/fungsi">Tools AI</a>
+        </nav>
+        <button id="motion" type="button" hidden>Jeda animasi</button>
+      </div>
+    </details>
+  </header>
+  <main class="wrap">
+    <section id="player" aria-labelledby="media-name" hidden>
+      <div id="stage"></div>
+      <div class="player-bar">
+        <h1 id="media-name" tabindex="-1"></h1>
+        <button id="expand" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="enlarge" d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/>
+            <path class="shrink" d="M8 4v5H3m18 0h-5V4m0 16v-5h5M3 15h5v5"/>
+          </svg>
+          <span>Layar penuh</span>
+        </button>
+      </div>
+    </section>
+    <div class="searchbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+        <input id="q" type="search" aria-label="Cari media belajar" aria-keyshortcuts="/" placeholder="Cari media belajar">
+      </label>
+      <button id="filter" aria-expanded="false" aria-controls="filters" aria-label="Filter" title="Filter">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h8m5 0h5M3 17h5m5 0h8"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="10.5" cy="17" r="2.5"/></svg>
+      </button>
+    </div>
+    <div id="filters" hidden></div>
+    <div id="topics" role="group" aria-label="Topik" hidden></div>
+    <button id="clear" hidden></button>
+    <h2 id="more" hidden>Media belajar lainnya</h2>
+    <section id="results" aria-label="Media belajar" aria-live="polite"></section>
+  </main>
+  <footer class="wrap">Dibuat oleh <a href="https://www.threads.com/@fathwardiwira">@fathwardiwira</a>. <span>Gratis dipakai untuk belajar, tanpa iklan.</span></footer>
+  <template id="arrow">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </template>
+  <template id="garden">
+    <span class="land lawn"></span>
+    <span class="land clouds"></span>
+    <span class="land flowers"></span>
+    <span class="lala">
+      <span class="body"></span>
+      <span class="arm"></span>
+      <span class="lid left-eye"></span>
+      <span class="lid right-eye"></span>
+    </span>
+    <span class="board"></span>
+    <span class="lesson lesson-a"><span class="glyph"></span><span class="thing"></span></span>
+    <span class="lesson lesson-b"><span class="glyph"></span><span class="thing"></span></span>
+    <span class="lesson lesson-c"><span class="glyph"></span><span class="thing"></span></span>
+  </template>
+  <template id="invoice">
+    <span class="machine">
+      <span class="digits"></span>
+      <span class="key"></span>
+    </span>
+    <span class="receipt">
+      <span class="paper">
+        <span class="print"></span>
+        <span class="seal"></span>
+      </span>
+    </span>
+  </template>
+</body>
+</html>

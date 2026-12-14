@@ -1,0 +1,398 @@
+(() => {
+  const $ = id => document.getElementById(id);
+  const make = (name, text) => {
+    const el = document.createElement(name);
+    el.textContent = text;
+    return el;
+  };
+  const levels = new Map([
+    ["paud", "PAUD/TK"], ["sd", "SD/MI"], ["smp", "SMP/MTs"],
+    ["sma-smk", "SMA/SMK"], ["guru", "Guru/Umum"]
+  ]);
+  const order = new Map([
+    ["usia", ["3-5", "6-8", "9-12", "13-15", "16+"]],
+    ["jenjang", [...levels.keys()]]
+  ]);
+  const capital = s => s.charAt(0).toUpperCase() + s.slice(1);
+  function label(tag) {
+    const [key, value] = tag.split(":");
+    if (!value) return tag;
+    if (key === "usia" && /^\d+(?:-\d+|\+)?$/.test(value)) return value.replace("-", "–") + " th";
+    if (key === "jenjang" && levels.has(value)) return levels.get(value);
+    return capital(value.replace(/-/g, " "));
+  }
+  const tagsOf = list => [...new Set(list.flatMap(item => item.tags))];
+  function sorted(tags, key) {
+    const known = order.get(key) || [];
+    const rank = tag => {
+      const i = known.indexOf(tag.split(":")[1]);
+      return i < 0 ? known.length : i;
+    };
+    return tags.filter(tag => tag.startsWith(key + ":"))
+      .sort((a, b) => rank(a) - rank(b) || label(a).localeCompare(label(b), "id"));
+  }
+  function validURL(url, type) {
+    if (!url || /[\s\\]/.test(url)) return false;
+    if (url.startsWith("/")) return !url.startsWith("//");
+    if (type !== "tool" || !/^https?:\/\/[^/]/i.test(url)) return false;
+    try { return Boolean(new URL(url).hostname); } catch { return false; }
+  }
+  const previews = new Map([
+    ["/kebun-huruf/", "garden"],
+    ["https://babalon.netlify.app", "invoice"]
+  ]);
+  function mediaRoute(item) {
+    return "#main/" + encodeURIComponent(item.url.slice(1).replace(/\/$/, ""));
+  }
+  function source(item) {
+    // Pratinjau dari berkas lokal. Di GitHub Pages, gunakan path di data.js.
+    if (location.protocol === "file:" && item.url.startsWith("/")) {
+      return previews.get(item.url) === "garden" && location.pathname.includes("/outputs/yuksinau/")
+        ? "../Kebun-Huruf.html" : new URL(item.url, "https://yuksinau.web.id/").href;
+    }
+    return item.url;
+  }
+  function card(item) {
+    const a = document.createElement("a");
+    a.className = "card";
+    a.href = item.jenis === "media" ? mediaRoute(item) : source(item);
+    const cover = previews.get(item.url);
+    const picture = make("div", "");
+    picture.className = "preview " + (cover || "fallback");
+    picture.setAttribute("aria-hidden", "true");
+    if (cover) picture.append($(cover).content.cloneNode(true));
+    else picture.textContent = item.judul.trim().slice(0, 1).toUpperCase();
+    const body = make("div", "");
+    body.className = "info";
+    body.append(make("h2", item.judul));
+    const detail = item.jenis === "media" ? item.deskripsi : item.tags.map(label).join(" · ");
+    if (detail) body.append(make("p", detail));
+    body.append($("arrow").content.cloneNode(true));
+    a.append(picture, body);
+    if (item.jenis === "tool" && item.deskripsi) a.setAttribute("aria-description", item.deskripsi);
+    return a;
+  }
+  function catalog() {
+    let list, selected, type, topic;
+    let active = null;
+    const originalTitle = document.title;
+    const player = $("player");
+    const expand = $("expand");
+    function resizePlayer(expanded) {
+      document.body.classList.toggle("expanded", expanded);
+      expand.querySelector("span").textContent = expanded ? "Perkecil" : "Layar penuh";
+      for (const el of document.querySelectorAll("header,footer,#results,#more")) el.inert = expanded;
+    }
+    function shrink() {
+      if (document.fullscreenElement === player) document.exitFullscreen().catch(() => {});
+      resizePlayer(false);
+    }
+    document.addEventListener("fullscreenchange", () => resizePlayer(document.fullscreenElement === player));
+    expand.onclick = async () => {
+      if (document.body.classList.contains("expanded")) return shrink();
+      if (document.fullscreenEnabled && player.requestFullscreen) {
+        try { await player.requestFullscreen(); return; } catch {}
+      }
+      // Beberapa peramban seluler hanya mendukung layar penuh untuk video.
+      resizePlayer(true);
+    };
+    function play(item) {
+      if (active === item) return;
+      if (active) shrink();
+      active = item;
+      const playing = Boolean(item);
+      document.body.classList.toggle("viewing", playing);
+      $("return").hidden = player.hidden = !playing;
+      $("tagline").hidden = playing;
+      $("more").hidden = true;
+      $("stage").replaceChildren();
+      document.title = item ? item.judul + " · yuksinau" : originalTitle;
+      if (!item) return;
+      $("media-name").textContent = item.judul;
+      const frame = document.createElement("iframe");
+      frame.title = item.judul;
+      frame.allow = "autoplay; fullscreen";
+      frame.src = source(item);
+      $("stage").append(frame);
+      $("media-name").focus({preventScroll:true});
+      window.scrollTo(0, 0);
+    }
+    const menu = $("menu");
+    const search = $("q");
+    const motion = $("motion");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let paused = false;
+    try { paused = localStorage.getItem("yuksinau-pause") === "1"; } catch {}
+    const observer = "IntersectionObserver" in window && new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.classList.toggle("visible", entry.isIntersecting);
+      }
+    });
+    function refreshMotion() {
+      const enabled = !paused && !document.hidden && !reduced.matches;
+      $("results").classList.toggle("playing", enabled);
+      motion.hidden = !$("results").querySelector(".preview:not(.fallback)") || reduced.matches;
+      motion.classList.toggle("paused", paused);
+      motion.textContent = paused ? "Putar animasi" : "Jeda animasi";
+    }
+    document.addEventListener("visibilitychange", refreshMotion);
+    reduced.addEventListener("change", refreshMotion);
+    motion.onclick = () => {
+      paused = !paused;
+      try { localStorage.setItem("yuksinau-pause", paused ? "1" : "0"); } catch {}
+      refreshMotion();
+    };
+    const items = ITEMS.filter(i => validURL(i.url, i.jenis))
+      .sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+    function render(matches) {
+      if (observer) observer.disconnect();
+      $("results").replaceChildren(...matches.map(card));
+      for (const preview of $("results").querySelectorAll(".preview")) {
+        if (observer) observer.observe(preview);
+        else preview.classList.add("visible");
+      }
+      refreshMotion();
+    }
+    function show() {
+      if (active) return;
+      const q = search.value.trim().toLowerCase();
+      const matches = list.filter(i => (!selected || i.tags.includes(selected)) &&
+        (!topic || i.tags.includes(topic)) &&
+        [i.judul, i.deskripsi, ...i.tags.map(label)].some(text => text.toLowerCase().includes(q)));
+      render(matches);
+      if (!matches.length) {
+        const empty = make("div", "");
+        empty.className = "empty";
+        const reset = make("button", "Atur ulang pencarian");
+        reset.onclick = () => {
+          search.value = "";
+          choose("", "");
+          search.focus();
+        };
+        empty.append(make("p", "Belum ada yang cocok."), reset);
+        $("results").append(empty);
+      }
+    }
+    function route(filter, topic) {
+      const base = type === "tool" ? "tool/fungsi" : "media/usia";
+      let hash = base;
+      if (filter) {
+        const [group, value] = filter.split(":");
+        hash = type + "/" + group + "/" + encodeURIComponent(value);
+      }
+      if (topic) hash += "?topik=" + encodeURIComponent(topic.slice(6));
+      return "#" + hash;
+    }
+    function choose(filter, topic) {
+      const next = route(filter, topic);
+      if (location.hash === next) sync();
+      else location.hash = next;
+    }
+    function setPanel(open) {
+      $("filter").setAttribute("aria-expanded", String(open));
+      $("filters").hidden = !open;
+      if (open) menu.open = false;
+    }
+    function filterButton(tag, active, action) {
+      const button = make("button", tag ? label(tag) : "Semua");
+      button.setAttribute("aria-pressed", String(active));
+      button.onclick = action;
+      return button;
+    }
+    function sync() {
+      const [path, params] = location.hash.slice(1).split("?");
+      const [tab, mode, raw] = path.split("/");
+      const current = tab === "main" && items.find(i => i.jenis === "media" && mediaRoute(i) === location.hash);
+      const previous = active;
+      play(current || null);
+      const tool = tab === "tool";
+      const keys = tool ? ["fungsi"] : ["usia", "jenjang"];
+      if (type && type !== (tool ? "tool" : "media")) search.value = "";
+      type = tool ? "tool" : "media";
+      search.placeholder = tool ? "Cari tools AI" : "Cari media belajar";
+      search.setAttribute("aria-label", search.placeholder);
+      $("results").setAttribute("aria-label", tool ? "Tools AI" : "Media belajar");
+      list = items.filter(i => i.jenis === type);
+      document.body.dataset.size = String(list.length || 1);
+      const tags = tagsOf(list);
+      let value = "";
+      try { value = decodeURIComponent(raw || ""); } catch {}
+      selected = keys.includes(mode) && tags.includes(mode + ":" + value) ? mode + ":" + value : "";
+      for (const a of document.querySelectorAll("nav a")) {
+        if (a.hash.startsWith("#" + type + "/")) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      }
+      if (current) {
+        setPanel(false);
+        menu.open = false;
+        const others = list.filter(i => i.url !== current.url);
+        $("more").hidden = !others.length;
+        $("results").setAttribute("aria-label", $("more").textContent);
+        render(others);
+        return;
+      }
+      if (!tool) $("return").href = tab === "media" ? location.hash : "#media/usia";
+      const filters = $("filters");
+      filters.replaceChildren();
+      setPanel(false);
+      for (const key of keys) {
+        const options = sorted(tags, key);
+        if (!options.length) continue;
+        const group = make("fieldset", "");
+        group.append(make("legend", {usia:"Usia", jenjang:"Jenjang pendidikan", fungsi:"Fungsi"}[key]));
+        for (const tag of options) {
+          group.append(filterButton(tag, selected === tag, () => {
+            $("filter").focus({preventScroll:true});
+            choose(tag === selected ? "" : tag, topic);
+          }));
+        }
+        filters.append(group);
+      }
+      $("filter").hidden = !filters.childElementCount;
+      $("clear").hidden = !selected;
+      $("clear").textContent = selected ? label(selected) : "";
+      $("clear").setAttribute("aria-label", "Hapus filter " + label(selected));
+      $("clear").onclick = () => {
+        $("filter").focus({preventScroll:true});
+        choose("", topic);
+      };
+      const topics = $("topics");
+      const restore = topics.contains(document.activeElement);
+      const available = tool ? [] : sorted(tags, "topik");
+      const requested = "topik:" + (new URLSearchParams(params).get("topik") || "");
+      topics.hidden = available.length < 2;
+      topic = !topics.hidden && available.includes(requested) ? requested : "";
+      topics.replaceChildren();
+      if (!topics.hidden) {
+        for (const tag of ["", ...available]) {
+          const button = filterButton(tag, tag === topic, () => choose(selected, tag));
+          topics.append(button);
+          if (restore && topic === tag) button.focus({preventScroll:true});
+        }
+      }
+      show();
+      if (previous) {
+        const link = [...$("results").querySelectorAll("a")].find(a => a.hash === mediaRoute(previous));
+        (link || search).focus({preventScroll:true});
+      }
+    }
+    $("filter").onclick = () => setPanel($("filters").hidden);
+    menu.addEventListener("toggle", () => { if (menu.open) setPanel(false); });
+    for (const link of document.querySelectorAll(".bar a:not(#return)")) {
+      link.onclick = e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        menu.open = false;
+        search.value = "";
+        if (location.hash === link.hash) sync();
+        else location.hash = link.hash;
+        menu.querySelector("summary").focus({preventScroll:true});
+      };
+    }
+    document.addEventListener("click", e => {
+      if (!menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener("focusin", e => {
+      if (!menu.contains(e.target)) menu.open = false;
+    });
+    search.oninput = show;
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && document.body.classList.contains("expanded")) return shrink();
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      } else if (e.key === "Escape" && !$("filters").hidden) {
+        setPanel(false);
+        $("filter").focus();
+      }
+      if (!active && e.key === "/" && !e.ctrlKey && !e.altKey && !e.metaKey && e.target !== search) {
+        e.preventDefault();
+        search.focus();
+      }
+    });
+    window.addEventListener("hashchange", sync);
+    sync();
+  }
+  function editor() {
+    const form = $("editor");
+    const now = new Date();
+    $("tanggal").value = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const tags = tagsOf(ITEMS);
+    for (const key of new Set(tags.map(t => t.split(":")[0]))) {
+      const group = document.createElement("fieldset");
+      group.append(make("legend", capital(key)));
+      for (const tag of sorted(tags, key)) {
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.value = tag;
+        const option = make("label", label(tag));
+        option.prepend(box);
+        group.append(option);
+      }
+      $("groups").append(group);
+    }
+    const read = id => $(id).value.trim();
+    const reset = event => {
+      $("output").hidden = true;
+      $("status").textContent = "";
+      $("url").placeholder = read("jenis") === "media" ? "/kebun-huruf/" : "https://contoh.id";
+      for (const box of form.querySelectorAll('input[type="checkbox"]')) {
+        box.disabled = read("jenis") === "media" && box.value.startsWith("fungsi:");
+        if (box.disabled) box.checked = false;
+      }
+      for (const id of ["judul","url","baru"]) {
+        if (event && event.target.id !== id && event.target.id !== "jenis") continue;
+        $(id).removeAttribute("aria-invalid");
+        $(id + "-err").textContent = "";
+      }
+    };
+    form.oninput = reset;
+    reset();
+    form.onsubmit = event => {
+      event.preventDefault();
+      reset();
+      const jenis = read("jenis");
+      const extra = read("baru") ? read("baru").split(",").map(s => s.trim()) : [];
+      function error(id, message) {
+        $(id).setAttribute("aria-invalid", "true");
+        $(id + "-err").textContent = message;
+      }
+      if (!read("judul")) error("judul", "isi judul terlebih dahulu.");
+      if (!validURL(read("url"), jenis)) error("url", jenis === "media"
+        ? "isi alamat media, misalnya /kebun-huruf/." : "isi alamat lengkap seperti https://contoh.id atau path /nama/.");
+      if (extra.some(t => !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*\+?$/.test(t))) {
+        error("baru", "periksa format tag, misalnya topik:literasi.");
+      } else if (jenis === "media" && extra.some(t => t.startsWith("fungsi:"))) {
+        error("baru", "tag fungsi hanya untuk Tools AI.");
+      }
+      const invalid = form.querySelector('[aria-invalid="true"]');
+      if (invalid) return invalid.focus();
+      const checked = [...form.querySelectorAll("input:checked")].map(el => el.value);
+      const item = {
+        judul: read("judul"), deskripsi: read("deskripsi"), url: read("url"), jenis,
+        tags: [...new Set([...checked, ...extra])], ikon: read("ikon"), tanggal: read("tanggal")
+      };
+      const fields = Object.entries(item).map(([key, value]) => {
+        const js = Array.isArray(value) ? "[" + value.map(t => JSON.stringify(t)).join(", ") + "]" : JSON.stringify(value);
+        return "    " + key + ": " + js;
+      });
+      $("code").textContent = "  {\n" + fields.join(",\n") + "\n  },";
+      $("output").hidden = false;
+      $("code").focus();
+    };
+    $("copy").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText($("code").textContent);
+        $("status").textContent = "kode tersalin.";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents($("code"));
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        $("status").textContent = "kode dipilih. gunakan perintah salin di perangkatmu.";
+      }
+    };
+  }
+  if ($("editor")) editor();
+  else catalog();
+})();
