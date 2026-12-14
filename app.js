@@ -45,6 +45,9 @@
     return "#main/" + encodeURIComponent(item.url.slice(1).replace(/\/$/, ""));
   }
   function source(item) {
+    if (item.berkas && /^\/koleksi\/[a-z0-9-]+\/$/.test(item.berkas)) {
+      return location.protocol === "file:" ? new URL(item.berkas, "https://yuksinau.web.id/").href : item.berkas;
+    }
     // Pratinjau dari berkas lokal. Di GitHub Pages, gunakan path di data.js.
     if (location.protocol === "file:" && item.url.startsWith("/")) {
       return previews.get(item.url) === "garden" && location.pathname.includes("/outputs/yuksinau/")
@@ -60,7 +63,20 @@
     const picture = make("div", "");
     picture.className = "preview " + (cover || "fallback");
     picture.setAttribute("aria-hidden", "true");
-    if (cover) picture.append($(cover).content.cloneNode(true));
+    if (item.sampul && /^\/(?:[a-z0-9-]+\/sampul-yuksinau|sampul\/[a-z0-9-]+)\.webp(?:\?v=[a-f0-9]+)?$/.test(item.sampul)) {
+      picture.className = "preview";
+      const image = document.createElement("img");
+      image.alt = "";
+      image.loading = "lazy";
+      image.style.cssText = "width:100%;height:100%;object-fit:cover;display:block";
+      image.src = location.protocol === "file:" ? "https://yuksinau.web.id" + item.sampul : item.sampul;
+      image.onerror = () => {
+        picture.classList.add("fallback");
+        picture.textContent = item.judul.trim().charAt(0).toUpperCase();
+      };
+      picture.append(image);
+    }
+    else if (cover) picture.append($(cover).content.cloneNode(true));
     else picture.textContent = item.judul.trim().slice(0, 1).toUpperCase();
     const body = make("div", "");
     body.className = "info";
@@ -71,6 +87,98 @@
     a.append(picture, body);
     if (item.jenis === "tool" && item.deskripsi) a.setAttribute("aria-description", item.deskripsi);
     return a;
+  }
+  // Berbagi satu frame untuk semua efek. Tanpa gerakan penunjuk, tidak ada loop JS.
+  function scenery() {
+    const mouse = matchMedia("(hover:hover) and (pointer:fine) and (min-width:46.01rem)");
+    const sky = $("sky"), edges = $("ornaments"), lamp = sky.querySelector(".cursor-light");
+    const logo = document.querySelector(".logo");
+    let enabled = false, listening = false, frame = 0, pointer, card, bounds, bounce;
+    const entered = [];
+    const clamp = n => Math.max(-1, Math.min(1, n));
+    function neutral() {
+      if (!card) return;
+      card.classList.remove("tilted");
+      card.style.removeProperty("--rx");
+      card.style.removeProperty("--ry");
+      card.style.removeProperty("--depth-x");
+      card = bounds = null;
+    }
+    function reset() {
+      cancelAnimationFrame(frame);
+      pointer = null;
+      frame = 0;
+      neutral();
+      edges.style.removeProperty("--mx");
+      edges.style.removeProperty("--my");
+      lamp.classList.remove("lit");
+    }
+    function paint() {
+      frame = 0;
+      const {clientX:x, clientY:y, target} = pointer;
+      const next = target.closest("#results .card");
+      if (next !== card) {
+        neutral();
+        card = next;
+        if (card) bounds = card.getBoundingClientRect();
+      }
+      edges.style.setProperty("--mx", (2 * x / innerWidth - 1).toFixed(3));
+      edges.style.setProperty("--my", (2 * y / innerHeight - 1).toFixed(3));
+      lamp.style.transform = `translate3d(${x}px,${y}px,0)`;
+      lamp.classList.add("lit");
+      if (card) {
+        const dx = clamp((x - bounds.left) / bounds.width * 2 - 1);
+        const dy = clamp((y - bounds.top) / bounds.height * 2 - 1);
+        card.style.setProperty("--rx", (-dy * 2.8).toFixed(2) + "deg");
+        card.style.setProperty("--ry", (dx * 3.2).toFixed(2) + "deg");
+        card.style.setProperty("--depth-x", (dx * 4).toFixed(2) + "px");
+        card.classList.add("tilted");
+      }
+    }
+    function track(event) {
+      if (event.pointerType !== "mouse") return;
+      pointer = event;
+      if (!frame) frame = requestAnimationFrame(paint);
+    }
+    function connect() {
+      const next = enabled && mouse.matches;
+      if (next === listening) return;
+      listening = next;
+      const bind = next ? "addEventListener" : "removeEventListener";
+      window[bind]("pointermove", track, {passive:true});
+      window[bind]("blur", reset);
+      window[bind]("scroll", reset, {passive:true});
+      window[bind]("resize", reset);
+      document.documentElement[bind]("pointerleave", reset);
+      if (!next) reset();
+    }
+    mouse.addEventListener("change", connect);
+    logo.addEventListener("click", () => {
+      if (!enabled || !logo.animate) return;
+      bounce?.cancel();
+      bounce = logo.animate([
+        {transform:"scale(1)"}, {transform:"scale(.96,1.04) rotate(-2deg)"},
+        {transform:"scale(1.04,.98) translateY(-3px)"}, {transform:"scale(1)"}
+      ], {duration:410, easing:"ease-out"});
+    });
+    let first = true;
+    return on => {
+      enabled = on;
+      document.body.classList.toggle("alive", on);
+      connect();
+      if (card && !card.isConnected) neutral();
+      if (!on) {
+        bounce?.cancel();
+        for (const a of entered) a.cancel();
+        entered.length = 0;
+      } else if (first && logo.animate) {
+        for (const [i, el] of [document.querySelector(".brand"),document.querySelector(".searchbar"),$("results")].entries()) {
+          entered.push(el.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],
+            {duration:390,delay:i*75,easing:"cubic-bezier(.2,.8,.25,1)",fill:"backwards"}));
+        }
+      }
+      first = false;
+    };
   }
   function catalog() {
     let list, selected, type, topic;
@@ -120,6 +228,7 @@
     const menu = $("menu");
     const search = $("q");
     const motion = $("motion");
+    const updateScenery = scenery();
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let paused = false;
     try { paused = localStorage.getItem("yuksinau-pause") === "1"; } catch {}
@@ -131,7 +240,9 @@
     function refreshMotion() {
       const enabled = !paused && !document.hidden && !reduced.matches;
       $("results").classList.toggle("playing", enabled);
-      motion.hidden = !$("results").querySelector(".preview:not(.fallback)") || reduced.matches;
+      $("ornaments").classList.toggle("moving", enabled && !active);
+      updateScenery(enabled && !active);
+      motion.hidden = reduced.matches || (active && !$("results").querySelector(".preview:not(.fallback)"));
       motion.classList.toggle("paused", paused);
       motion.textContent = paused ? "Putar animasi" : "Jeda animasi";
     }
@@ -142,7 +253,8 @@
       try { localStorage.setItem("yuksinau-pause", paused ? "1" : "0"); } catch {}
       refreshMotion();
     };
-    const items = ITEMS.filter(i => validURL(i.url, i.jenis))
+    // yuksinau cms v1
+    const items = ITEMS.filter(i => !i.tersembunyi && validURL(i.url, i.jenis))
       .sort((a, b) => b.tanggal.localeCompare(a.tanggal));
     function render(matches) {
       if (observer) observer.disconnect();

@@ -13,6 +13,14 @@
   <script defer src="app.js"></script>
 </head>
 <body class="catalog" data-size="1">
+  <div id="sky" aria-hidden="true">
+    <div class="morning"></div>
+    <div class="cursor-light"></div>
+    <svg class="horizon" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <path fill="#fff" opacity=".45" d="M0 38Q79 20 120 87Q212 66 248 142Q319 105 389 147Q474 108 550 151Q754 106 880 146Q946 97 1047 147Q1090 98 1171 133Q1220 45 1312 81Q1361 12 1440 18V240H0Z"/>
+      <path fill="#fff" opacity=".76" d="M0 113Q53 89 101 138Q196 109 244 178Q325 138 383 177Q467 135 536 169Q710 124 893 166Q971 132 1073 178Q1119 137 1202 172Q1257 105 1328 132Q1358 69 1440 82V240H0Z"/>
+    </svg>
+  </div>
   <header class="wrap bar">
     <div class="brand">
       <a id="return" href="#media/usia" aria-label="Kembali ke katalog" title="Kembali ke katalog" hidden>
@@ -63,6 +71,54 @@
     <h2 id="more" hidden>Media belajar lainnya</h2>
     <section id="results" aria-label="Media belajar" aria-live="polite"></section>
   </main>
+  <div id="ornaments" aria-hidden="true">
+    <div class="margin-left">
+      <svg class="flight" viewBox="0 0 320 182">
+        <defs>
+          <linearGradient id="wing" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#d5edff"/><stop offset="1" stop-color="#a2cfff"/></linearGradient>
+          <linearGradient id="fold" x2=".15" y2="1"><stop stop-color="#8acbff"/><stop offset="1" stop-color="#619df8"/></linearGradient>
+        </defs>
+        <path class="trail" d="M-45 167C42 222 175 115 114 91C70 74 73 193 212 79"/>
+        <g class="plane">
+          <path fill="#76acf6" d="M225 72l13 39 68-98Z"/>
+          <path fill="#416eca" d="M238 111l5-32 63-66Z"/>
+          <path fill="url(#wing)" stroke="#92c5ff" stroke-width="1.4" d="M182 52Q177 50 183 48L305 10Q311 8 309 14L225 72Z"/>
+          <path fill="url(#fold)" d="M243 79l65-68q2 0 1 4l-30 82q-1 4-5 2Z"/>
+          <path fill="#edfaff" d="M225 72l81-61-71 66 3 34Z"/>
+        </g>
+      </svg>
+      <svg class="ruler" viewBox="0 0 140 38">
+        <rect x="1" y="1" width="138" height="36" rx="6" fill="#b5abf2"/>
+        <rect x="1" y="1" width="138" height="32" rx="6" fill="#c9c1ff"/>
+        <path d="M15 2v15m11-15v8m11-8v8m11-8v8m11-8v8m11-8v15m11-15v8m11-8v8m11-8v8m11-8v8m11-8v15" stroke="#f4f9ff" stroke-width="3"/>
+        <circle cx="14" cy="27" r="4" fill="#f4f9ff"/>
+      </svg>
+      <i class="spark sunlit"></i><i class="spark ice"></i>
+    </div>
+    <div class="margin-right">
+      <svg class="weather" viewBox="0 0 168 120">
+        <defs>
+          <linearGradient id="sun" x2=".3" y2="1"><stop stop-color="#ffe988"/><stop offset="1" stop-color="#ffb834"/></linearGradient>
+          <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".74" stop-color="#fff"/><stop offset="1" stop-color="#e0eeff"/></linearGradient>
+        </defs>
+        <g class="sunrise">
+          <path d="M101 6v9M50 57h9m84 0h9M65 21l6 6M131 27l6-6" stroke="#ffc753" stroke-width="5.5"/>
+          <circle cx="101" cy="57" r="33" fill="url(#sun)"/>
+        </g>
+        <path fill="url(#mist)" d="M28 108a19 19 0 1 1 2-38A31 31 0 0 1 90 65a22 22 0 0 1 29 15 14 14 0 0 1 0 28Z"/>
+      </svg>
+      <svg class="pencil" viewBox="0 0 40 156">
+        <path fill="#ff8f99" d="M3 22V12Q3 2 13 2h14q10 0 10 10v10Z"/>
+        <path fill="#ffe2b3" d="M3 110h34v7l-15 35q-2 4-4 0L3 117Z"/>
+        <path fill="#526991" d="M14 142h12l-4 10q-2 4-4 0Z"/>
+        <path fill="#ffbb45" d="M3 32h34v85q-6-6-11 0-6-6-12 0-5-6-11 0Z"/>
+        <path fill="#ffe77b" d="M9 32h14v83q-4-3-9 2l-5-3Z"/>
+        <rect x="2" y="21" width="36" height="12" rx="2" fill="#8eaff0"/>
+        <path stroke="white" stroke-width="2" opacity=".65" d="M5 25h28"/>
+      </svg>
+      <i class="spark sunlit"></i><i class="spark ice"></i>
+    </div>
+  </div>
   <footer class="wrap">Dibuat oleh <a href="https://www.threads.com/@fathwardiwira">@fathwardiwira</a>. <span>Gratis dipakai untuk belajar, tanpa iklan.</span></footer>
   <template id="arrow">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
