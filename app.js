@@ -99,10 +99,12 @@
   const counterURL = (document.querySelector('meta[name="yuksinau-counter"]')?.content || "").replace(/\/$/, "");
   const plays = new Map();
   const counted = item => item.url === "/kebun-huruf/" || item.hitungMain === true;
+  let playsLoaded = false;
   function paintCount(el) {
-    const n = plays.get(el.dataset.url);
-    el.hidden = !(n > 0);
-    el.textContent = n > 0 ? n.toLocaleString("id-ID") + " kali dimainkan" : "";
+    // Sembunyikan hanya kalau penghitung belum/tidak bisa dihubungi.
+    const n = plays.get(el.dataset.url) || 0;
+    el.hidden = !playsLoaded;
+    el.textContent = !playsLoaded ? "" : n > 0 ? n.toLocaleString("id-ID") + " kali dimainkan" : "Belum dimainkan";
   }
   function paintCounts() {
     for (const el of document.querySelectorAll(".play-count[data-url]")) paintCount(el);
@@ -115,6 +117,7 @@
       for (const [url, n] of Object.entries(await res.json())) {
         if (Number.isSafeInteger(n) && n >= 0) plays.set(url, n);
       }
+      playsLoaded = true;
       paintCounts();
     } catch {}
   }
@@ -136,6 +139,7 @@
       const data = res.ok ? await res.json() : null;
       if (data && Number.isSafeInteger(data.count) && data.count > (plays.get(item.url) || 0)) {
         plays.set(item.url, data.count);
+        playsLoaded = true;
         paintCounts();
       }
     } catch {}
