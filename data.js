@@ -3,6 +3,7 @@ var ITEMS = [
     "judul": "Papan Krayon Suku Kata",
     "deskripsi": "Cari dan lingkari suku kata yang sama dengan krayon warna-warni. Belajar seri ba, da, ka, la, na, pa, ra, sa dengan mode coret lingkaran atau ketuk.",
     "url": "/papan-krayon-suku-kata/",
+    "hitungMain": true,
     "jenis": "media",
     "tags": [
       "usia:3-5",
