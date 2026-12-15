@@ -104,12 +104,11 @@
     if (item.jenis === "tool" && item.deskripsi) a.setAttribute("aria-description", item.deskripsi);
     return a;
   }
-  // Penghitung global "kali dimainkan". Alamat Worker diatur di <meta name="yuksinau-counter">.
+  // Satu permintaan untuk semua media yang memakai penghitung.
   const counterURL = (document.querySelector('meta[name="yuksinau-counter"]')?.content || "").replace(/\/$/, "");
   const plays = new Map();
-  const angkaURL = "/kebun-angka/";
-  const angkaCounter = "https://yuksinau-counter.pages.dev/plays";
-  const counted = item => item.url === "/kebun-huruf/" || item.url === angkaURL || item.hitungMain === true;
+  const counted = item => item.url === "/kebun-huruf/" || item.url === "/kebun-angka/" || item.hitungMain === true;
+  const playSlug = url => url.replace(/^\/|\/$/g, "");
   function paintCount(el) {
     const n = plays.get(el.dataset.url);
     el.hidden = false;
@@ -119,15 +118,15 @@
   function paintCounts() {
     for (const el of document.querySelectorAll(".play-count[data-url]")) paintCount(el);
   }
-  async function loadPlays(angka) {
-    const group = ITEMS.filter(item => counted(item) && (item.url === angkaURL) === angka);
-    if (!group.length) return;
+  async function loadPlays() {
+    const group = ITEMS.filter(counted);
+    if (!counterURL || !group.length) return;
     try {
-      const res = await fetch(angka ? angkaCounter : counterURL + "/counts", {signal: AbortSignal.timeout?.(6000)});
+      const res = await fetch(counterURL, {signal: AbortSignal.timeout?.(6000)});
       if (!res.ok) throw Error("Penghitung tidak tersedia");
       const data = await res.json();
       for (const {url} of group) {
-        const n = (angka ? data.totals["kebun-angka"] : data[url]) ?? 0;
+        const n = data.totals[playSlug(url)] ?? 0;
         if (Number.isSafeInteger(n) && n >= 0) plays.set(url, Math.max(n, plays.get(url) || 0));
       }
     } catch {
@@ -141,11 +140,10 @@
     try {
       if (sessionStorage.getItem(key)) return;
     } catch {}
-    const angka = item.url === angkaURL;
-    if (!angka && !counterURL) return;
+    if (!counterURL) return;
     try {
-      const payload = angka ? {slug:"kebun-angka", id:crypto.randomUUID()} : {url:item.url};
-      const res = await fetch(angka ? angkaCounter : counterURL + "/hit", {
+      const payload = {slug:playSlug(item.url), id:crypto.randomUUID()};
+      const res = await fetch(counterURL, {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify(payload),
@@ -508,8 +506,7 @@
     });
     window.addEventListener("hashchange", sync);
     sync();
-    loadPlays(true);
-    loadPlays(false);
+    loadPlays();
   }
   function editor() {
     const form = $("editor");
