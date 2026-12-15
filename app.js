@@ -39,7 +39,7 @@
   }
   const previews = new Map([
     ["/kebun-huruf/", "garden"],
-    ["https://babalon.netlify.app", "invoice"]
+    ["/invoice-invoicean/", "invoice"]
   ]);
   function mediaRoute(item) {
     return "#main/" + encodeURIComponent(item.url.slice(1).replace(/\/$/, ""));

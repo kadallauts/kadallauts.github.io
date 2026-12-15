@@ -12,7 +12,7 @@ var ITEMS = [
   {
     judul: "Invoice dan kwitansi",
     deskripsi: "Buat invoice rapi langsung dari browser.",
-    url: "https://babalon.netlify.app",
+    url: "/invoice-invoicean/",
     jenis: "tool",
     tags: ["fungsi:administrasi"],
     ikon: "🧾",
