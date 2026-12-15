@@ -39,6 +39,7 @@
   }
   const previews = new Map([
     ["/kebun-huruf/", "garden"],
+    ["/kebun-angka/", "counting"],
     ["/invoice-invoicean/", "invoice"]
   ]);
   // Semua kartu (media dan tools) dibuka di dalam frame yuksinau.
@@ -67,7 +68,11 @@
     const picture = make("div", "");
     picture.className = "preview " + (cover || "fallback");
     picture.setAttribute("aria-hidden", "true");
-    if (item.sampul && /^\/(?:[a-z0-9-]+\/sampul-yuksinau|sampul\/[a-z0-9-]+)\.webp(?:\?v=[a-f0-9]+)?$/.test(item.sampul)) {
+    if (cover === "counting" && $(cover)) {
+      picture.classList.add("garden");
+      picture.append($(cover).content.cloneNode(true));
+    }
+    else if (item.sampul && /^\/(?:[a-z0-9-]+\/sampul-yuksinau|sampul\/[a-z0-9-]+)\.webp(?:\?v=[a-f0-9]+)?$/.test(item.sampul)) {
       picture.className = "preview";
       const image = document.createElement("img");
       image.alt = "";

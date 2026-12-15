@@ -1,0 +1,47 @@
+.counting .nisa { aspect-ratio:240/342; left:18% }
+.counting .nisa .body, .counting .nisa .arm {
+  background-image:url("angka-nisa.webp");
+}
+.counting .nisa .body {
+  clip-path:polygon(0 0,100% 0,100% 23%,78% 23%,75% 34%,70% 38%,67% 46%,65% 53%,100% 54%,100% 100%,0 100%);
+}
+.counting .nisa .arm {
+  clip-path:polygon(78% 23%,100% 23%,100% 54%,64% 54%,66% 45%,69% 37%,75% 34%);
+  transform-origin:68% 45%;
+}
+.counting .glyph {
+  display:grid;
+  place-items:center;
+  background:none;
+  color:#073ec7;
+  font:700 24cqw/1 var(--round);
+  padding-bottom:1.4cqw;
+}
+.counting .thing { background:none; width:24%; right:3%; height:54%; top:23% }
+.counting .thing span { background-size:contain }
+.counting .apple { inset:8% 5%; background-image:url("angka-apel.webp") }
+.counting .butterfly { width:69%; height:49%; background-image:url("angka-kupu.webp") }
+.counting .butterfly:first-child { top:0; left:1%; rotate:-12deg }
+.counting .butterfly:last-child { bottom:0; right:1%; rotate:12deg }
+.counting .berry { width:48%; height:49%; background-image:url("angka-stroberi.webp"); bottom:0 }
+.counting .berry:first-child { left:26%; top:0 }
+.counting .berry:last-child { right:0 }
+@media (prefers-reduced-motion:no-preference) {
+  .counting .nisa { animation:nisa-float 3.9s ease-in-out infinite }
+  .counting .nisa .arm { animation-name:nisa-wave }
+  .counting .lesson-b .thing { animation-name:arrive }
+  .counting .butterfly { animation:flutter 1.3s ease-in-out infinite alternate }
+  .counting .butterfly:last-child { animation-delay:-1.3s }
+}
+@keyframes nisa-float {
+  50% { transform:translateY(-3%) rotate(1.5deg) }
+}
+@keyframes nisa-wave {
+  0%,20%,65%,86%,100% { transform:none }
+  5%,15%,70%,80% { transform:rotate(-12deg) }
+  10%,75% { transform:rotate(4deg) }
+}
+@keyframes flutter {
+  from { transform:translateY(4%) rotate(-4deg) }
+  to { transform:translateY(-6%) rotate(5deg) }
+}
