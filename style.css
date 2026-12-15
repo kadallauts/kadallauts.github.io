@@ -783,3 +783,4 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media (prefers-reduced-motion:reduce) {
   .catalog * { transition:none !important }
 }
+.catalog .info .play-count { font-size:.8rem; font-weight:650; color:#456285; margin-top:.45rem }

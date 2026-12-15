@@ -83,12 +83,26 @@
     body.append(make("h2", item.judul));
     const detail = item.jenis === "media" ? item.deskripsi : item.tags.map(label).join(" · ");
     if (detail) body.append(make("p", detail));
+    if (item.jenis === "media" && (cover === "garden" || item.hitungMain === true)) {
+      const count = make("p", playCount(item).toLocaleString("id-ID") + " kali dimainkan di perangkat ini");
+      count.className = "play-count";
+      body.append(count);
+    }
     body.append($("arrow").content.cloneNode(true));
     a.append(picture, body);
     if (item.jenis === "tool" && item.deskripsi) a.setAttribute("aria-description", item.deskripsi);
     return a;
   }
   // Berbagi satu frame untuk semua efek. Tanpa gerakan penunjuk, tidak ada loop JS.
+  function playCount(item, increment = false) {
+    const key = "yuksinau:played:" + item.url;
+    try {
+      const stored = Number(localStorage.getItem(key));
+      const count = Number.isSafeInteger(stored) && stored >= 0 ? stored : 0;
+      if (increment) localStorage.setItem(key, String(count + 1));
+      return count;
+    } catch { return 0; }
+  }
   function scenery() {
     const mouse = matchMedia("(hover:hover) and (pointer:fine) and (min-width:46.01rem)");
     const sky = $("sky"), edges = $("ornaments"), lamp = sky.querySelector(".cursor-light");
@@ -183,6 +197,7 @@
   function catalog() {
     let list, selected, type, topic;
     let active = null;
+    let started = false;
     const originalTitle = document.title;
     const player = $("player");
     const expand = $("expand");
@@ -208,6 +223,7 @@
       if (active === item) return;
       if (active) shrink();
       active = item;
+      started = false;
       const playing = Boolean(item);
       document.body.classList.toggle("viewing", playing);
       $("return").hidden = player.hidden = !playing;
@@ -225,6 +241,15 @@
       $("media-name").focus({preventScroll:true});
       window.scrollTo(0, 0);
     }
+    window.addEventListener("message", event => {
+      const frame = $("stage").querySelector("iframe");
+      if (!active || started || !frame || event.source !== frame.contentWindow ||
+          event.origin !== location.origin || location.origin === "null" ||
+          event.data?.type !== "yuksinau:play-start" ||
+          (active.url !== "/kebun-huruf/" && active.hitungMain !== true)) return;
+      started = true;
+      playCount(active, true);
+    });
     const menu = $("menu");
     const search = $("q");
     const motion = $("motion");
