@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mencari Peralatan Berkebun Ayah · YukSinau</title>
+  <meta name="description"
+    content="Bantu Ayah mencari 6 peralatan berkebun di garasi yang gelap dengan senter, lalu kenali nama dan fungsinya.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- Main Play Area: Purely Garage + Kotak Perkakas -->
+    <main class="play-layout">
+      <section class="garage-zone" aria-label="Area garasi pencarian">
+        <div class="garage-frame" id="garage-frame">
+          <div class="scene-stage" id="scene-stage" data-lit="false">
+            <img src="assets/garage-bg.jpg"
+              alt="Bagian dalam garasi rumah yang penuh rak, kardus, sepeda merah, kucing tidur, dan meja kerja kayu"
+              class="garage-bg" width="1600" height="900" draggable="false">
+
+            <!-- Ceiling Bulb Glow (illuminates when all tools are found) -->
+            <div class="ceiling-glow" aria-hidden="true"></div>
+
+            <!-- Interactive Distractor Hotspots -->
+            <div class="distractors-layer" id="distractors-layer"></div>
+
+            <!-- Hidden Gardening Tool Sprites -->
+            <div class="tools-layer" id="tools-layer"></div>
+
+            <!-- Firefly Hint Beacon -->
+            <div class="hint-beacon" id="hint-beacon" hidden aria-hidden="true">
+              <span class="hint-ring"></span>
+              <span class="hint-core"></span>
+            </div>
+
+            <!-- Sparkle Particle Layer -->
+            <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+
+            <!-- Floating Speech Bubble for Distractors / Gentle Feedback -->
+            <div class="scene-bubble" id="scene-bubble" role="status" aria-live="polite" hidden></div>
+
+            <!-- Flashlight Darkness Mask -->
+            <div class="flashlight-overlay" id="flashlight-overlay" aria-hidden="true"></div>
+
+            <!-- Warm Torch Rim -->
+            <div class="flashlight-reticle" id="flashlight-reticle" aria-hidden="true"></div>
+
+            <!-- Unified Icon-Only Control Group (Petunjuk, Suara, Ulang) -->
+            <div class="floating-controls" role="group" aria-label="Kontrol permainan">
+              <button type="button" id="btn-hint" class="icon-btn icon-btn-hint" aria-label="Petunjuk lokasi alat"
+                title="Petunjuk">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                  <path d="M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.3 1.5 1.3 2.4h5c0-.9.6-1.8 1.3-2.4A6 6 0 0 0 12 3Z"
+                    fill="#FEF08A" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M9.5 19h5M10.5 21.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </button>
+
+              <button type="button" id="btn-sound" class="icon-btn icon-btn-sound" aria-label="Matikan suara"
+                aria-pressed="false" title="Suara">
+                <svg class="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                  <path d="M11 5L6 9H3v6h3l5 4V5Z" fill="currentColor" opacity="0.22" stroke="currentColor"
+                    stroke-width="2" stroke-linejoin="round" />
+                  <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" />
+                </svg>
+                <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                  <path d="M11 5L6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M21 9l-6 6M15 9l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </button>
+
+              <button type="button" id="btn-replay-top" class="icon-btn icon-btn-replay" aria-label="Ulangi permainan"
+                title="Ulangi">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                  <path d="M4 12a8 8 0 1 1 2.3 5.6M4 12V7m0 5h5" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Centered Ayah Victory Appearance (No Modal Box, inside bright garage) -->
+            <div class="victory-ayah" id="victory-ayah" hidden>
+              <div class="victory-ayah-aura" aria-hidden="true"></div>
+              <img
+                src="assets/ayah.png"
+                alt="Ayah tersenyum senang melambaikan tangan"
+                class="victory-ayah-img"
+                width="320"
+                height="320"
+                draggable="false"
+              >
+              <p class="victory-ayah-line">Hore! Semua alat berkebun sudah ketemu. Terima kasih ya!</p>
+              <button type="button" id="btn-play-again" class="btn-cinematic-start btn-play-again">
+                Main Lagi
+              </button>
+            </div>
+
+            <!-- Bottom Guidance Pill inside Garage -->
+            <div class="stage-tip" id="stage-tip" aria-live="polite">
+              Geser senter untuk mencari, lalu ketuk alat berkebun!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Side: Kotak Perkakas -->
+      <aside class="toolbox-panel" aria-label="Kotak perkakas berkebun Ayah">
+        <div class="toolbox-handle" aria-hidden="true"></div>
+        <div class="toolbox-body">
+          <div class="toolbox-header">
+            <div class="toolbox-title-row">
+              <h1 class="toolbox-title">Kotak Perkakas</h1>
+              <span class="toolbox-counter" id="toolbox-counter" aria-live="polite">0 / 6</span>
+            </div>
+            <div class="toolbox-dots" id="toolbox-dots" aria-hidden="true"></div>
+          </div>
+
+          <div class="toolbox-grid" id="toolbox-grid">
+            <!-- 6 tool slots populated by game.js -->
+          </div>
+
+          <p class="toolbox-footnote" id="toolbox-footnote">
+            Ketuk alat di kotak untuk melihat nama &amp; fungsinya.
+          </p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Flying Sprite Overlay (animates tool flying from garage to toolbox) -->
+  <div class="fly-layer" id="fly-layer" aria-hidden="true"></div>
+
+  <!-- Cinematic Storybook Intro (No Modal Box) -->
+  <section id="intro-cinematic" class="intro-cinematic" aria-label="Pembukaan cerita">
+    <div class="cinematic-backdrop" aria-hidden="true"></div>
+    <div class="cinematic-content">
+      <div class="cinematic-ayah">
+        <div class="ayah-aura" aria-hidden="true"></div>
+        <img src="assets/ayah.png" alt="Ayah tersenyum memakai topi jerami dan celemek kebun" class="cinematic-ayah-img"
+          width="320" height="320" draggable="false">
+      </div>
+
+      <p id="intro-typewriter" class="cinematic-line" aria-live="polite"
+        data-full-text="Garasi Ayah gelap sekali, bantu cari enam alat berkebun pakai senter ya!"></p>
+
+      <button type="button" id="btn-intro-tap" class="cinematic-tap-cue" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+          <path d="M11 5L6 9H3v6h3l5 4V5Z" fill="currentColor" opacity="0.25" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Ketuk untuk dengar cerita Ayah</span>
+      </button>
+
+      <button type="button" id="btn-start-game" class="btn-cinematic-start" hidden>
+        Mulai
+      </button>
+    </div>
+  </section>
+
+  <!-- Frameless Tool Spotlight Dialog (opens when clicking a collected tool in Kotak Perkakas) -->
+  <dialog id="tool-dialog" class="story-dialog tool-dialog" closedby="any" aria-labelledby="tool-dialog-title">
+    <div class="tool-spotlight">
+      <div class="tool-showcase">
+        <div class="tool-sunburst" aria-hidden="true"></div>
+        <img id="tool-dialog-img" src="" alt="" class="tool-dialog-img" width="240" height="240">
+        <form method="dialog" class="tool-close-form">
+          <button type="submit" value="close" id="btn-close-tool" class="btn-tool-close" aria-label="Tutup" autofocus>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <h1 id="tool-dialog-title" class="tool-spotlight-name">Sekop Kecil</h1>
+      <p id="tool-dialog-desc" class="tool-spotlight-desc">Untuk menggali tanah.</p>
+    </div>
+  </dialog>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+
+</html>

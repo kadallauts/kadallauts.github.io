@@ -1,5 +1,30 @@
 var ITEMS = [
   {
+    "judul": "Peralatan Berkebun Ayah",
+    "deskripsi": "Bantu Ayah mencari enam alat berkebun di garasi gelap pakai senter.",
+    "url": "/peralatan-berkebun-ayah/",
+    "jenis": "media",
+    "tags": [
+      "usia:3-5",
+      "usia:6-8",
+      "usia:9-12",
+      "usia:13-15",
+      "jenjang:paud",
+      "jenjang:sd",
+      "jenjang:smp",
+      "topik:sains",
+      "topik:kosakata",
+      "kata-kunci:berkebun",
+      "kata-kunci:alat-kebun",
+      "kata-kunci:senter",
+      "kata-kunci:garasi",
+      "kata-kunci:mencari-benda"
+    ],
+    "ikon": "",
+    "tanggal": "2026-12-15",
+    "sampul": "/sampul/peralatan-berkebun-ayah.webp?v=e830e3e551b7"
+  },
+  {
     "judul": "Kebun Angka",
     "deskripsi": "Kenali angka 0–10 dan hitung benda bersama Raka dan Nisa.",
     "url": "/kebun-angka/",
