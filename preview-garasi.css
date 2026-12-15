@@ -1,0 +1,164 @@
+.garage {
+  background-color: #101524;
+}
+
+.garage .garage-bg {
+  inset: 0;
+  background-image: url("garasi-bg.jpg");
+  background-size: cover;
+}
+
+.garage .garage-tool {
+  background-size: contain;
+  filter: drop-shadow(0 2px 4px rgba(24, 12, 5, 0.55));
+}
+
+.garage .tool-bot {
+  left: 11%;
+  bottom: 4%;
+  width: 11.5%;
+  aspect-ratio: 1;
+  background-image: url("garasi-bot.png");
+  transform: rotate(2deg);
+}
+
+.garage .tool-gembor {
+  left: 50%;
+  bottom: 7%;
+  width: 14.5%;
+  aspect-ratio: 1;
+  background-image: url("garasi-gembor.png");
+  transform: rotate(-2deg);
+}
+
+.garage .tool-sekop {
+  left: 78%;
+  top: 47%;
+  width: 10.5%;
+  aspect-ratio: 1;
+  background-image: url("garasi-sekop.png");
+  transform: rotate(42deg);
+}
+
+.garage .garage-ayah {
+  left: 22%;
+  bottom: -4%;
+  width: 28%;
+  aspect-ratio: 1;
+  background-image: url("garasi-ayah.png");
+  background-size: contain;
+  background-position: center bottom;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+  transform-origin: 50% 90%;
+}
+
+.garage .garage-beam {
+  width: 320%;
+  height: 320%;
+  left: -110%;
+  top: -110%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 245, 200, 0.14) 0,
+    rgba(255, 240, 185, 0.03) 12cqw,
+    rgba(6, 10, 22, 0.68) 20cqw,
+    rgba(3, 5, 14, 0.91) 26cqw,
+    rgba(2, 4, 12, 0.94) 100%
+  );
+  transform: translate(-2%, 4%);
+  will-change: transform;
+}
+
+.garage .garage-beam::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40cqw;
+  height: 40cqw;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid rgba(254, 240, 138, 0.34);
+  box-shadow: inset 0 0 18px rgba(255, 238, 173, 0.2);
+}
+
+.garage .garage-spark {
+  width: 6.5cqw;
+  height: 6.5cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbeb 0%, #fde047 45%, transparent 72%);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.5);
+}
+
+.garage .spark-bot {
+  left: 17%;
+  top: 81%;
+}
+
+.garage .spark-gembor {
+  left: 58%;
+  top: 76%;
+}
+
+.garage .spark-sekop {
+  left: 83%;
+  top: 56%;
+}
+
+.alive .garage-ayah {
+  transition: scale 0.32s ease, translate 0.28s ease-out;
+}
+
+.tilted .garage-ayah {
+  scale: 1.05;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .garage .garage-ayah {
+    animation: garage-ayah-bob 3.8s ease-in-out infinite;
+  }
+
+  .garage .garage-beam {
+    animation: garage-sweep 9.6s ease-in-out infinite;
+  }
+
+  .garage .spark-bot {
+    animation: garage-spark-bot 9.6s ease-in-out infinite;
+  }
+
+  .garage .spark-gembor {
+    animation: garage-spark-gembor 9.6s ease-in-out infinite;
+  }
+
+  .garage .spark-sekop {
+    animation: garage-spark-sekop 9.6s ease-in-out infinite;
+  }
+}
+
+@keyframes garage-ayah-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3%) rotate(1.6deg); }
+}
+
+@keyframes garage-sweep {
+  0%, 100% { transform: translate(-4.5%, 3%); }
+  25% { transform: translate(-10.2%, 8.2%); }
+  52% { transform: translate(2.4%, 7.4%); }
+  78% { transform: translate(10.2%, 1.8%); }
+}
+
+@keyframes garage-spark-bot {
+  0%, 14%, 38%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.45); }
+  25% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.25); }
+}
+
+@keyframes garage-spark-gembor {
+  0%, 40%, 66%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.45); }
+  52% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.25); }
+}
+
+@keyframes garage-spark-sekop {
+  0%, 66%, 90%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.45); }
+  78% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.25); }
+}

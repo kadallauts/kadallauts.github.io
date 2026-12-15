@@ -3,6 +3,7 @@ var ITEMS = [
     "judul": "Peralatan Berkebun Ayah",
     "deskripsi": "Bantu Ayah mencari enam alat berkebun di garasi gelap pakai senter.",
     "url": "/peralatan-berkebun-ayah/",
+    "hitungMain": true,
     "jenis": "media",
     "tags": [
       "usia:3-5",
