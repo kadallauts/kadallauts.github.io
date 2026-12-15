@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#80d5ff">
+<title>Kebun Angka • Belajar bersama Raka dan Nisa</title>
+<link rel="icon" href="assets/90ff99f4b6ad.webp">
+<style>@font-face{font-family:Fredoka;src:url(assets/a7d1d662d6af.ttf) format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:Quicksand;src:url(assets/8fb2148170b1.ttf) format('truetype');font-weight:700;font-display:swap}
+#pair,#word,#letters button,#choices button,#case{font-family:Quicksand,sans-serif;-webkit-text-stroke:.022em}
+#word{letter-spacing:-.015em}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#05276f;--blue:#073fc0;--leaf:#04711f;--elev:0 .5vmin .7vmin #4d351857,0 1vmin 1.6vmin #324f1824}
+body{margin:0;background:#86dbff url(assets/f772f3d8e37a.webp) no-repeat center/100% 100%;height:100vh;height:100dvh;display:grid;place-items:center;color:var(--ink);font:700 20px/1.12 Fredoka,system-ui;user-select:none;overflow:hidden}
+main{width:min(100vw,184dvh);height:min(100dvh,78vw);position:relative;container-type:size}
+button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation;transition:transform .15s,filter .2s}
+button:focus-visible{outline:4px solid white;box-shadow:0 0 0 8px #2546b0;outline-offset:1px}
+button:active{transform:scale(.94)}
+@media(hover:hover){button:enabled:hover{filter:brightness(1.055);transform:translateY(-.35vmin) scale(1.025)}button:enabled:active{transform:translateY(.35vmin) scale(.96)}}
+img,svg{display:block;pointer-events:none;-webkit-user-drag:none;object-fit:contain}
+svg{width:1.15em;height:1.15em;flex-shrink:0}
+[hidden],body:not(.study) .learning,body.study #choose{display:none!important}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+h1,h2{margin:0;text-align:center;font:inherit}
+header{position:absolute;top:1.6%;height:16.4%;width:100%;display:flex;align-items:center;justify-content:center;z-index:2}
+h1{width:45%;height:100%}
+h1 img{width:100%;height:100%;filter:drop-shadow(0 .55vmin .3vmin #143e674d)}
+.bubble,.sun,.green,#word{border-radius:999px;box-shadow:var(--elev),inset 0 .38vmin .48vmin #ffffffbc,inset 0 -.6vmin .95vmin #b3926647}
+.bubble{background:radial-gradient(ellipse at 50% 30%,#fff 57%,#fff8ed);color:var(--leaf)}
+#tools{position:absolute;right:2%;display:flex;align-items:center;gap:1cqw}
+#switch,#play{height:clamp(43px,11.5cqh,8.8cqw)}
+
+
+
+
+#switch{position:absolute;left:2%;padding:0 1.25cqw;gap:.15cqw}
+#switch span{height:85%;aspect-ratio:1;overflow:hidden;border-radius:50%}
+#switch img{width:125%;margin-left:-12%;margin-top:-2%}
+#play{padding:0 1.4cqw;gap:.5cqw;font-size:2.45cqw}
+#play svg{width:3.7cqw;height:3.7cqw}
+.sun{background:linear-gradient(#ffe356,#ffd317 46%,#ffca00);box-shadow:var(--elev),inset 0 .52vmin .75vmin #fff79b,inset 0 -.56vmin .9vmin #f09800;color:#072775}
+.green{background:linear-gradient(#129d2c,#007122 60%,#005d1a);color:white;box-shadow:var(--elev),inset 0 .35vmin .5vmin #c2ff9a,inset 0 -.55vmin .7vmin #00380f99;aspect-ratio:1}
+.green svg{width:63%;height:63%}
+#prev svg,#back svg{transform:rotate(180deg)}
+#choose{position:absolute;inset:18% 0 3.8%;display:flex;align-items:center;flex-direction:column}
+#chooseTitle{font-size:min(5.1cqw,9.1cqh);line-height:1.06;color:#043281;paint-order:stroke fill;-webkit-text-stroke:.85cqw white;filter:drop-shadow(0 .48vmin .34vmin #1c639e65)}
+.friends{margin-top:1.5cqh;min-height:0;display:flex;gap:7cqw;flex:1}
+.friend,#buddy{position:relative;flex-direction:column}
+.friend{width:29cqw;min-height:0;justify-content:end;gap:1.3cqh}
+.friend img{height:calc(100% - 15.6cqh);width:100%;object-position:center bottom;z-index:1}
+.friend:before,#buddy:before{position:absolute;content:'';bottom:14.3cqh;width:83%;height:4.2cqh;background:radial-gradient(ellipse,#3f420497,transparent 70%)}
+.friend .sun{height:14.3cqh;width:96%;font-size:min(6.3cqw,11.2cqh)}
+.stage{position:absolute;inset:20% 1.5% 23%;display:grid;grid-template-columns:27% 43% 26%;justify-content:space-between;align-items:center}
+.stage button{height:100%;width:100%;min-width:0;min-height:0}
+#buddy{height:109%;align-self:start;z-index:1;margin-top:-3%}
+#buddy:before{bottom:-1.4cqh;width:92%}
+#child{width:100%;height:100%;object-position:center bottom;position:relative}
+#praise{position:absolute;top:2%;left:5%;background:white;border-radius:3cqw;padding:.55em;font-size:2.2cqw;box-shadow:var(--elev);transform:rotate(-5deg)}
+#board{background:url(assets/56a61a942412.webp) center/100% 100% no-repeat;filter:drop-shadow(0 .7vmin .45vmin #6648195c);container-type:size}
+#pair{display:block;color:#073ec7;font-size:53cqw;white-space:nowrap;line-height:1.14;padding-bottom:.07em}
+#object{flex-direction:column;gap:2cqh}
+#item{width:95%;height:73%;object-position:center bottom;filter:drop-shadow(0 .7vmin .5vmin #60410646)}
+#word{display:flex;justify-content:center;align-items:center;min-width:78%;max-width:100%;padding:0 .34em .09em;height:24%;background:radial-gradient(#fffdf4,#fff2c9);font-size:6.1cqw;white-space:nowrap}
+#word b{color:#0647d2;font-weight:700}
+nav{display:flex;position:absolute;height:16%;bottom:3.7%;justify-content:center;gap:2cqw;width:100%}
+nav .green{height:100%;min-width:44px}
+#listen{height:100%;gap:1cqw;font-size:min(5cqw,8.8cqh);padding:0 2.5cqw .055em}
+#listen svg{width:1em;height:1em}
+
+
+@media(max-aspect-ratio: 5/4){
+body{background-size:cover}
+main{height:100dvh;width:100vw}
+header{height:15%;top:2%}
+h1{width:49%}
+#choose{inset:18% 0 9%;justify-content:center}
+#chooseTitle{font-size:6.7cqw}
+.friends{width:96%;gap:3%;max-height:65cqw;margin-top:4cqh}
+.friend{width:48.5%}
+.friend img{height:calc(100% - 13cqw)}
+.friend .sun{height:11cqw;font-size:7.7cqw}
+.friend:before{bottom:10cqw}
+.stage{inset:21% 1% 27%;grid-template-columns:26% 43% 27%}
+#board{height:40cqw;max-height:100%}
+#object{max-height:41cqw}
+#buddy{max-height:44cqw;align-self:center}
+nav{height:14cqw;bottom:8%}
+#listen{font-size:6cqw}
+}
+@media(max-aspect-ratio: 4/5){
+body{background-size:auto 100%}
+header{height:10%;top:3%}
+h1{width:63%}
+#switch,#play{height:clamp(42px,12cqw,64px)}
+#play{width:12cqw;min-width:42px;padding:0}
+#play span{display:none}
+#play svg{width:66%;height:66%}
+.study h1{width:min(41%,calc(100% - 201px))}
+#switch{padding:0 1.2cqw}
+#tools{gap:1.8cqw}
+#choose{inset:15% 0 6%;justify-content:start}
+#chooseTitle{font-size:8cqw;-webkit-text-stroke:1.35cqw white}
+.friends{margin-top:6cqh;max-height:89cqw;gap:2%;width:98%}
+.friend{width:49%}
+.friend img{height:calc(100% - 17cqw)}
+.friend:before{bottom:14cqw}
+.friend .sun{height:15cqw;font-size:9cqw}
+.stage{display:flex;inset:15% 2% 17%;position:absolute;justify-content:space-evenly;align-items:end;gap:4%}
+#board{position:absolute;top:0;left:10%;width:80%;height:48%;max-height:none}
+#buddy,#object{height:48%;width:47%;max-height:none;align-self:end}
+#object{gap:1cqh}
+#item{height:69%}
+#word{font-size:10cqw;height:25%}
+#praise{font-size:4cqw}
+nav{height:min(11cqh,18cqw);bottom:3%;gap:2.2cqw}
+#listen{font-size:7.1cqw;min-width:51cqw}
+}
+@media(max-aspect-ratio: 3/5){
+body:not(.study) h1{width:84%;margin-top:14cqh}
+#choose{top:24%}
+.friends{margin-top:8cqh}
+body:not(.study) #tools{top:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+dialog{border:0;padding:2.3vmin 3vmin;width:min(92vw,108dvh,930px);max-height:95dvh;background:#fff9e6;border-radius:5vmin;color:var(--ink);box-shadow:inset 0 0 0 .8vmin #ffbb51,0 2vmin 6vmin #0c3b3945;overscroll-behavior:contain}
+dialog::backdrop{background:#03264183}
+#panelHead{display:grid;grid-template-columns:1fr 5fr 1fr;align-items:center;margin-bottom:1.8vmin}
+#panelHead h2{font-size:clamp(22px,5.4vmin,52px);grid-column:2;line-height:1}
+#panelHead .green,.results .green{width:clamp(40px,7.8vmin,66px)}
+#close{justify-self:end}
+#letters{display:flex;justify-content:center;flex-wrap:wrap;gap:1.1vmin}
+#letters button{width:12.7%;height:11vmin;position:relative;font-size:min(7.2vmin,66px);border-radius:2vmin;background:white;color:var(--blue);box-shadow:inset 0 -.45vmin .1vmin #c9e6ee,0 0 0 1px #c9e6ee}
+#letters button.active{background:#ffda31;box-shadow:inset 0 -.45vmin .1vmin #efa71a}
+#letters svg{position:absolute;top:-4%;right:-4%;width:39%;height:39%}
+#modes,.count,#choices,.results,#pad,#pad>div{display:flex;align-items:center;justify-content:center;gap:1.8vmin}
+#modes{margin:2.6vmin 0 1.6vmin}
+#modes button,#pad button,#question{font-size:clamp(17px,3.3vmin,32px);padding:.6em}
+#modes button{flex:1;line-height:1;min-height:8vmin}
+.count{font-size:clamp(18px,3.3vmin,29px);gap:.4em}
+#question{margin:0 auto;gap:.5em;min-height:48px;padding:.35em 1em}
+#choices{margin:3vmin 0;gap:2.5vmin}
+#choices button{border-radius:3vmin;height:30vmin;width:30%;background:white;box-shadow:0 .5vmin 1.3vmin #80521e33,inset 0 -.7vmin .4vmin #eedfbd;font-size:min(19vmin,160px);color:var(--blue)}
+#choices img{width:88%;height:88%}
+#choices .correct{background:#c5ffa7;box-shadow:0 0 0 .7vmin #29a044}
+#choices button:disabled:not(.correct){opacity:.4}
+.results{margin:1vmin auto;min-height:9vmin;font-size:clamp(20px,4.6vmin,40px)}
+#feedback{color:var(--leaf)}
+#pad{margin:2vmin auto;gap:3vmin}
+#pad>div{flex-direction:column}
+#pad button{min-width:58px;min-height:48px}
+#pad canvas{touch-action:none;width:min(53dvh,60vw,480px);background:white;border-radius:3vmin;box-shadow:inset 0 0 0 3px #e6d9b6;cursor:crosshair}
+#reward{position:fixed;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2vmin;background:#1643123d}
+#reward span{background:#fff9e6;border-radius:5vmin;padding:.4em .75em;box-shadow:var(--elev);font-size:min(6vw,7dvh)}
+#reward svg{width:25vmin;height:25vmin;filter:drop-shadow(0 .9vmin .8vmin #7e480369)}
+@media(max-aspect-ratio:4/5){
+dialog{padding:4vmin 3vmin}
+#letters{gap:1.9vmin}
+#letters button{width:14.7%;height:min(13vmin,8.5dvh);font-size:8.8vmin}
+#modes button{min-height:14vmin;font-size:4.3vmin}
+#choices button{height:26vmin;font-size:16vmin}
+#pad{flex-direction:column}
+#pad>div{flex-direction:row}
+#pad canvas{width:80vw}
+.results{min-height:16vmin}
+}
+
+h1 svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .45vmin .28vmin #154c6552)}
+#soundTest{position:absolute;right:2%;top:4%;padding:.48em .7em;font-size:clamp(13px,2.1cqw,21px);min-height:32px;z-index:3}
+.study #soundTest{display:none}
+#soundError{position:fixed;inset:auto 8% 1.2%;z-index:10;text-align:center;background:#fff9e6;border-radius:12px;padding:.4em .6em;font-size:clamp(14px,2vw,20px);pointer-events:none}
+@media(max-aspect-ratio:4/5){#soundTest{top:.8%}}
+#play{padding-inline:2cqw;font-size:min(3.4cqw,5.1cqh)}
+#switch img{width:132%;margin-left:-10%;margin-top:0}
+#switch span+span img{margin-left:-4%}
+#pair{padding:0;line-height:1;font-size:min(95cqh,100cqw);transform:translateY(-2%);text-shadow:0 .018em 0 #052c958a}
+#pair.ten{font-size:min(93cqh,76cqw)}
+#object{display:flex;align-items:center;height:100%;min-height:0;width:100%}
+#item{width:100%;height:74%;filter:none}
+.bunch{display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;container-type:size}
+.row{display:flex;justify-content:center;gap:0;height:calc(100% / var(--rows));width:100%}
+.bunch .piece{display:grid;position:relative;place-items:center;height:100%;width:calc(100% / var(--cols));padding:min(.65cqw,.65cqh);flex:none}
+.bunch .piece img{width:100%;height:100%;position:absolute;inset:3%;width:94%;height:94%;filter:drop-shadow(0 1.4cqh .9cqh #633d1147)}
+.bunch .piece.marked img{filter:brightness(.89) drop-shadow(0 1cqh .6cqh #61390957)}
+.piece.marked:after{content:attr(data-count);border-radius:50%;background:#fffdf5;box-shadow:0 .04em .08em #6b380cb0;border:.065em solid #067630;display:grid;place-items:center;width:1.48em;height:1.48em;font-size:clamp(14px,min(17cqh,calc(57cqw / var(--cols))),52px);color:#006323;z-index:1}
+#word{font-size:min(5.4cqw,10cqh);color:var(--blue);padding-inline:.4em;line-height:1}
+#listen{min-width:35cqw;font-size:min(4.6cqw,8.2cqh)}
+.countIcon{display:flex;align-items:end;gap:.09em;height:.75em}
+.countIcon i{width:.17em;height:47%;border-radius:.12em;background:currentColor}
+.countIcon i:nth-child(2){height:74%}.countIcon i:nth-child(3){height:100%}
+#praise{top:3%;left:0;right:0;line-height:1.15}
+#letters{display:grid;grid-template-columns:repeat(6,1fr);gap:1.6vmin}
+#letters button{width:100%;height:min(13.8vmin,116px);font-size:min(9vmin,78px)}
+#letters button:last-child{grid-column:span 2}
+#letters svg{width:3.8vmin;height:3.8vmin}
+#question{display:flex;align-items:center;justify-content:center;text-align:center;min-height:0;color:#083493;font-size:clamp(19px,4.2vmin,40px);padding:0;gap:.3em}
+#question b{font:700 1.48em Quicksand;color:#073ec7;background:#ffdd44;border-radius:.25em;padding:0 .38em}
+#clue{width:min(64vmin,450px);height:min(29vmin,280px);margin:1.5vmin auto}
+#clue .piece,#choices .piece{pointer-events:none}
+#choices button{padding:1.1vmin}
+#choices .piece img{width:93%;height:93%}
+#choices .bunch,#clue .bunch{max-width:calc(var(--cols) * 100%);margin:auto}
+#activity.guess #choices{margin:1.7vmin auto}
+#activity.guess #choices button{height:min(17vmin,144px);font-size:min(12.5vmin,105px)}
+.results{text-align:center}
+#more{flex-shrink:0}
+#feedback{font-size:min(4.4vmin,36px)}
+#pad canvas{width:min(54dvh,68vw,490px)}
+#pad button{color:#006327}
+@media(max-aspect-ratio:5/4){
+ #word{font-size:5.1cqw}#listen{min-width:42cqw;font-size:5.8cqw}
+}
+@media(max-aspect-ratio:4/5){
+ .study h1{width:51%;margin-left:9%}#play{padding:0}
+ #object{height:48%;width:47%}
+ #item{height:70%}
+ .friends{align-items:stretch}
+ .friend img{object-position:center bottom;width:100%;height:min(66cqw,calc(100% - 17cqw))}
+ body:not(.study) h1{width:88%;margin-top:2cqh}
+ #choose{top:21%}
+ #chooseTitle{font-size:8.35cqw}
+ .friends{margin-top:6cqh;max-height:92cqw}
+ #word{font-size:8.8cqw}
+ #listen{min-width:51cqw;font-size:6.7cqw}
+ #praise{font-size:4.5cqw}
+ #letters{grid-template-columns:repeat(4,1fr);gap:2.2vmin}
+ #letters button{height:15vmin;font-size:10vmin}
+ #letters svg{width:5vmin;height:5vmin}
+ #modes button{padding:.45em;font-size:4.5vmin}
+ #pad canvas{width:min(80vw,50dvh)}
+ #clue{height:52vmin;width:74vmin}
+ #activity.guess #choices button{height:23vmin;font-size:16vmin}
+ #choices button{height:32vmin}
+ #feedback{font-size:5vmin}
+}
+@media(max-aspect-ratio:3/5){
+ body:not(.study) header{top:7%}
+ #choose{top:23%}
+ .friends{margin-top:7cqh}
+}
+@media(max-height:420px) and (orientation:landscape){
+ #panelHead{margin-bottom:1vmin}
+ #modes button{font-size:4.6vmin}
+ #question{font-size:5vmin}
+ #pad canvas{width:53dvh}
+ #letters button{height:14vmin;font-size:10vmin}
+}
+
+@media (prefers-reduced-motion: no-preference){
+ h1 svg{animation:judulMelayang 5.2s ease-in-out infinite}
+ .friend,#buddy{--tempo:3.6s;--offset:0s}
+ .friend[data-id="nisa"],#buddy:has(#child[data-teman="nisa"]){
+  --tempo:4.1s;--offset:-1.6s
+ }
+ .friend img,#child{
+  transform-origin:50% 90%;
+  animation:temanMelayang var(--tempo) ease-in-out var(--offset) infinite
+ }
+ .friend::before,#buddy::before{
+  animation:bayanganTeman var(--tempo) ease-in-out var(--offset) infinite
+ }
+ #pair{animation:angkaMelayang 4.4s ease-in-out infinite}
+ #item .piece:not(.marked) img{
+  animation:bendaMelayang 3.3s ease-in-out var(--giliran) infinite
+ }
+ #item .piece.marked::after{animation:nomorMuncul .34s ease-out}
+ body:has(#panel[open]) main *,body:has(#panel[open]) main *::before{
+  animation-play-state:paused
+ }
+}
+@keyframes judulMelayang{
+ 0%,100%{transform:translateY(1.5%) rotate(-.55deg)}
+ 50%{transform:translateY(-3.5%) rotate(.55deg)}
+}
+@keyframes temanMelayang{
+ 0%,100%{transform:translateY(0) rotate(-1deg)}
+ 50%{transform:translateY(-3.2%) rotate(1.2deg)}
+}
+@keyframes bayanganTeman{
+ 0%,100%{transform:scale(1);opacity:1}
+ 50%{transform:scale(.78);opacity:.56}
+}
+@keyframes angkaMelayang{
+ 0%,100%{translate:0 1%}
+ 50%{translate:0 -1.4%}
+}
+@keyframes bendaMelayang{
+ 0%,100%{transform:translateY(1.8%) rotate(-1.6deg)}
+ 50%{transform:translateY(-3.8%) rotate(1.6deg)}
+}
+@keyframes nomorMuncul{
+ 0%{transform:scale(.55)}
+ 65%{transform:scale(1.1)}
+ 100%{transform:scale(1)}
+}
+
+
+</style>
+<!--
+Fredoka
+Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+<!--
+Quicksand
+Copyright 2011 The Quicksand Project Authors (https://github.com/andrew-paglinawan/QuicksandFamily), with Reserved Font Name “Quicksand”.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 64 64"><path d="M10 32H53M33 12L53 32L33 52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"/></symbol>
+<symbol id="star" viewBox="0 0 64 64"><path stroke="#e48e03" stroke-width="2" fill="#ffcf13" d="M27 9Q32 -2 37 9L43 20L56 22Q67 23 59 32L49 42L51 55Q53 65 43 60L32 54L20 60Q10 65 12 54L14 42L4 32Q-3 24 8 22L21 20Z"/><path d="M12 27L23 25L31 12" fill="none" stroke="#fff6ac" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="x" viewBox="0 0 64 64"><path d="M14 14L50 50M14 50L50 14" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></symbol>
+<symbol id="game" viewBox="0 0 64 64"><path fill="currentColor" d="M17 12H47Q57 12 60 33L63 48Q62 58 53 56L41 45H23L11 56Q2 58 1 48L4 33Q7 12 17 12"/><path stroke="white" stroke-linecap="round" stroke-width="5" d="M12 29H26M19 22V36"/><circle fill="#ffda21" cx="42" cy="33" r="4"/><circle fill="#ffda21" cx="50" cy="24" r="4"/></symbol>
+</defs></svg>
+<main>
+<header>
+<button id="switch" class="bubble learning" aria-label="Ganti teman" title="Ganti teman"><span><img src="assets/6b891a40322f.webp" alt=""></span><span><img src="assets/8e3f54a63b5c.webp" alt=""></span></button>
+<h1><svg viewBox="0 0 654 152" role="img" aria-label="Kebun Angka" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="daun" x2="0" y2="1"><stop stop-color="#62bd12"/><stop offset=".33" stop-color="#269309"/><stop offset="1" stop-color="#00590c"/></linearGradient>
+ <linearGradient id="pucuk" x2="0" y2="1"><stop stop-color="#e3fa4a"/><stop offset=".35" stop-color="#85d41c"/><stop offset="1" stop-color="#258009"/></linearGradient>
+ <g id="nama" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke">
+  <text text-anchor="middle" x="327" y="119" font-family="Fredoka" font-size="99" font-weight="700" textLength="612" lengthAdjust="spacingAndGlyphs">Kebun Angka</text>
+  <path d="M320 73Q323 47 308 30" stroke-width="10" fill="none"/>
+  <path d="M321 52Q278 54 272 20Q270 9 286 12Q314 16 321 52 M321 52 Q320 18 355 10 Q373 6 368 22 Q358 52 321 52Z"/>
+ </g>
+</defs>
+<use href="#nama" stroke="#154628" fill="#154628" stroke-width="19" opacity=".29" y="6"/>
+<use href="#nama" stroke="white" fill="white" stroke-width="19" y="3"/>
+<use href="#nama" stroke="white" fill="white" stroke-width="16"/>
+<use href="#nama" stroke="#005408" fill="#005408" stroke-width="2" y="4"/>
+<use href="#nama" stroke="#378609" fill="url(#daun)" stroke-width="1"/>
+<path d="M321 52Q278 54 272 20Q270 9 286 12Q314 16 321 52 M321 52 Q320 18 355 10 Q373 6 368 22 Q358 52 321 52Z" fill="url(#pucuk)"/>
+<path d="M287 24Q309 34 321 52Q336 30 354 22" stroke="#4d9b0d" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg></h1>
+
+<div id="tools"><button class="bubble learning" id="play" aria-label="Pilih angka dan permainan" title="Pilih angka dan permainan"><svg><use href="#game"/></svg><span>Main</span></button>
+</div>
+</header>
+<section id="choose" aria-labelledby="chooseTitle">
+<h2 id="chooseTitle">Pilih teman belajarmu!</h2>
+<div class="friends">
+<button class="friend" data-id="raka"><img src="assets/6b891a40322f.webp" alt=""><span class="sun">Raka</span></button>
+<button class="friend" data-id="nisa"><img src="assets/8e3f54a63b5c.webp" alt=""><span class="sun">Nisa</span></button>
+</div>
+</section>
+<section id="lesson" class="learning" aria-label="Belajar angka">
+<div class="stage">
+<button id="buddy"><img id="child" alt=""><span id="praise" hidden></span></button>
+<button id="board"><span id="pair"></span></button>
+<div id="object"><div id="item"></div><div id="word"></div></div>
+</div>
+<nav aria-label="Pilih angka"><button class="green" id="prev" aria-label="Angka sebelumnya"><svg><use href="#arrow"/></svg></button>
+<button id="listen" class="sun"><span class="countIcon" aria-hidden="true"><i></i><i></i><i></i></span><span id="countText">Ayo hitung</span></button>
+<button class="green" id="next" aria-label="Angka berikutnya"><svg><use href="#arrow"/></svg></button></nav>
+</section>
+<output id="status" class="sr" aria-live="polite"></output>
+<button id="soundTest" class="bubble" type="button">Tes suara</button><div id="soundError" role="alert" hidden></div>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle">
+<div id="panelHead"><button id="back" class="green" aria-label="Kembali ke menu"><svg><use href="#arrow"/></svg></button><h2 id="panelTitle"></h2><button class="green" id="close" aria-label="Tutup"><svg><use href="#x"/></svg></button></div>
+<div id="menu">
+<div id="letters"></div>
+<div id="modes">
+<button class="sun" id="guess">Tebak angka</button>
+<button class="sun" id="match">Pilih gambar</button>
+<button class="sun" id="trace">Tulis angka</button>
+</div>
+</div>
+<div id="activity" hidden>
+<div id="question"></div><div id="clue" hidden></div>
+<div id="choices"></div>
+<div id="pad" hidden><canvas width="600" height="480" aria-label="Tebalkan angka dengan jari atau mouse"></canvas><div><button class="bubble" id="erase">Ulangi</button></div></div>
+<div class="results"><div role="status" id="feedback"></div><button class="green" id="more" aria-label="Lanjutkan"><svg><use href="#arrow"/></svg></button></div>
+</div>
+<div class="count"><svg><use href="#star"/></svg><span id="score"></span></div>
+</dialog>
+<div id="reward" hidden><svg><use href="#star"/></svg><span></span></div>
+<script>
+const assets=["assets/6a0238d38cea.webp","assets/30f733d7689f.webp","assets/e96bd454ca71.webp","assets/90ff99f4b6ad.webp","assets/c431b7116813.webp","assets/ab8798518f7b.webp","assets/b691ecea51be.webp","assets/904fcdf78d88.webp","assets/ada58d51d092.webp","assets/0e576c19d17d.webp","assets/6df170ac1778.webp"];
+const voices={"raka":["audio/raka/0-e9516d4adf12.mp3","audio/raka/1-36fdfd610335.mp3","audio/raka/2-ef68bdce5911.mp3","audio/raka/3-9effd95f6117.mp3","audio/raka/4-30121a9d85e3.mp3","audio/raka/5-64a1792ebf88.mp3","audio/raka/6-8fa7e92de28d.mp3","audio/raka/7-1cacc98290ee.mp3","audio/raka/8-46a12977d3aa.mp3","audio/raka/9-4b65594f97e6.mp3","audio/raka/10-f83b94779131.mp3"],"nisa":["audio/nisa/0-e2d8c86b6ca5.mp3","audio/nisa/1-ebca69be7a90.mp3","audio/nisa/2-d75de6b24c23.mp3","audio/nisa/3-d393a80ad421.mp3","audio/nisa/4-5f7df2e3fce4.mp3","audio/nisa/5-60106be1654c.mp3","audio/nisa/6-35a6a72a72d3.mp3","audio/nisa/7-f2d6c1e2d72a.mp3","audio/nisa/8-0f42809cf6e5.mp3","audio/nisa/9-49a1faed5a79.mp3","audio/nisa/10-f2608b6a6255.mp3"]};
+const $=id=>document.getElementById(id);
+const words=['Nol','Satu','Dua','Tiga','Empat','Lima','Enam','Tujuh','Delapan','Sembilan','Sepuluh'];
+const things=['keranjang kosong','apel','kupu-kupu','stroberi','wortel','bunga','jeruk','terong','kumbang','pir','tomat'];
+const rows=[[1],[1],[2],[1,2],[2,2],[2,3],[3,3],[2,3,2],[3,2,3],[3,3,3],[3,4,3]];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+const panel=$('panel'),star='<svg aria-hidden="true"><use href="#star"/></svg>';
+const key='kebun-angka-v1';
+let current=1,person='',stars=0,studied=new Set(),counted=0,playing=false;
+let autoTimer,praiseTimer,rewardTimer,mode='',target=1,won=false;
+const audioCache=new Map();
+let voicePlayer=null;
+let audioRequest=0;
+function silence(){
+ audioRequest++;
+ if(!voicePlayer)return;
+ voicePlayer.onended=null;
+ voicePlayer.pause();
+ voicePlayer=null;
+}
+function speakNumber(number,voice=person){
+ const clip=voices[voice]?.[number];
+ if(!clip)return;
+ silence();
+ const request=audioRequest;
+ $('soundError').hidden=true;
+ if(!audioCache.has(clip))audioCache.set(clip,new Audio(clip));
+ voicePlayer=audioCache.get(clip);
+ voicePlayer.currentTime=0;
+ voicePlayer.play().catch(error=>{
+  if(request!==audioRequest||error.name==='AbortError')return;
+  audioCache.delete(clip);
+  $('soundError').textContent='Suara gagal diputar. Coba buka file ini di Chrome atau Edge.';
+  $('soundError').hidden=false;
+ });
+}
+$('soundTest').onclick=()=>speakNumber(1,'raka');
+try{
+ const stored=JSON.parse(localStorage.getItem(key));
+ if(stored){stars=stored.stars||0;studied=new Set(stored.studied)}
+}catch{}
+function save(){
+ $('score').textContent=stars+' bintang';
+ try{localStorage.setItem(key,JSON.stringify({stars,studied:[...studied]}))}catch{}
+}
+function emit(event,details={}){
+ document.dispatchEvent(new CustomEvent('kebun-angka',{detail:{event,person,current,...details}}))
+}
+function pop(el,type='hop'){
+ if(reduce.matches)return;
+ let frames=type==='wave'?['0deg','-6deg','4deg','-3deg','0deg'].map(rotate=>({rotate})):
+ type==='oops'?['0','-5%','5%','-3%','0'].map(translate=>({translate})):
+ [1,1.1,.97,1].map(scale=>({scale}));
+ el.getAnimations().filter(a=>a.id==='pop').forEach(a=>a.cancel());
+ el.animate(frames,{duration:type==='wave'?720:430,easing:'ease-out',id:'pop'})
+}
+function praise(msg){
+ clearTimeout(praiseTimer);$('praise').textContent=msg;$('praise').hidden=false;
+ pop($('child'),'wave');praiseTimer=setTimeout(()=>$('praise').hidden=true,2050);
+}
+function reward(){
+ clearTimeout(rewardTimer);$('reward').hidden=false;
+ $('reward').querySelector('span').textContent=studied.size===11?'Hebat! Semua angka sudah kamu hitung!':'Hore, dapat bintang!';
+ pop($('reward').querySelector('svg'),'wave');rewardTimer=setTimeout(()=>$('reward').hidden=true,1450)
+}
+function group(n,kind=n,touch=false){
+ const g=document.createElement('div');g.className='bunch';g.style.setProperty('--rows',rows[n].length);
+ g.style.setProperty('--cols',Math.max(...rows[n]));
+ let index=0;
+ for(let len of rows[n]){
+  const row=document.createElement('div');row.className='row';
+  for(let j=0;j<len;j++){
+   const item=document.createElement(touch?'button':'span');
+   const img=new Image();img.src=assets[n===0?0:kind];img.alt='';item.className='piece';item.append(img);
+   if(touch){
+    item.style.setProperty('--giliran',-index*0.33+'s');
+    item.setAttribute('aria-label',n?things[kind]+' ke-'+(++index):'Keranjang kosong');
+    item.onclick=()=>{stop();mark(item)};
+   }
+   row.append(item);
+  }
+  g.append(row)
+ }
+ return g
+}
+function stop(){
+ clearTimeout(autoTimer);playing=false;
+ if(voicePlayer)voicePlayer.onended=null;
+ $('countText').textContent=counted===current&&studied.has(current)?'Hitung lagi':counted?'Lanjutkan':'Ayo hitung'
+}
+function clearLesson(){
+ stop();silence();clearTimeout(praiseTimer);$('praise').hidden=true;$('reward').hidden=true
+}
+function setWord(n){
+ $('pair').textContent=n;
+ $('pair').classList.toggle('ten',n===10);
+ $('board').setAttribute('aria-label','Angka '+n+'. Ketuk untuk mendengarkan lagi.');
+ const label=$('word');label.textContent=words[n];
+ label.style.fontSize='';
+ if(!person)return;
+ const width=label.parentElement.clientWidth*.98,height=label.clientHeight;
+ const size=parseFloat(getComputedStyle(label).fontSize);
+ label.style.fontSize=Math.min(size*width/Math.max(label.scrollWidth,label.offsetWidth),height*.81,size)+'px'
+}
+new ResizeObserver(()=>{if(person)setWord(counted||current)}).observe($('object'));
+function show(n,announce=true){
+ clearLesson();current=(n+11)%11;counted=0;
+ $('item').replaceChildren(group(current,current,true));setWord(current);
+ $('status').textContent=words[current]+' — '+things[current];
+ $('countText').textContent='Ayo hitung';pop($('pair'));emit('lesson')
+ if(announce)speakNumber(current);
+}
+function mark(item){
+ if(item.classList.contains('marked')){pop(item);return}
+ if(current){
+  item.classList.add('marked');item.dataset.count=++counted;
+  item.setAttribute('aria-label',things[current]+', sudah dihitung '+counted);
+ }
+ pop(item);setWord(counted);pop($('pair'));
+ $('status').textContent=current?words[counted]+' '+things[current]:'Keranjang kosong. Isinya nol.';
+ emit('count',{counted});
+ speakNumber(counted);
+ if(counted===current){
+  stop();$('countText').textContent='Hitung lagi';
+  praise(current?words[current]+' '+things[current]+'!':'Kosong! Isinya nol.');
+  if(!studied.has(current)){
+   studied.add(current);
+   if([5,10,11].includes(studied.size)){stars++;reward()}
+   save()
+  }
+ }else if(!playing)$('countText').textContent='Lanjutkan'
+}
+function count(){
+ if(playing){stop();silence();return}
+ if(counted===current)show(current,false);
+ playing=true;$('countText').textContent='Jeda';
+ const next=()=>{
+  const item=$('item').querySelector('.piece:not(.marked)');
+  if(!item)return stop();
+  mark(item);
+  if(playing){
+   voicePlayer.onended=()=>{
+    clearTimeout(autoTimer);
+    autoTimer=setTimeout(next,200);
+   };
+   autoTimer=setTimeout(next,5000);
+  }
+ };
+ next()
+}
+let reported=false;
+for(const b of document.querySelectorAll('.friend'))b.onclick=()=>{
+ person=b.dataset.id;$('child').src=b.querySelector('img').src;
+ $('child').dataset.teman=person;
+ $('buddy').setAttribute('aria-label','Sapa '+b.textContent.trim());
+ document.body.classList.add('study');show(current);pop($('child'),'wave');
+ if(!reported&&parent!==window&&location.origin==='https://yuksinau.web.id'){
+  reported=true;parent.postMessage({type:'yuksinau:play-start'},location.origin)
+ }
+};
+$('switch').onclick=()=>{clearLesson();document.body.classList.remove('study');person=''};
+$('prev').onclick=()=>show(current-1);
+$('next').onclick=()=>show(current+1);
+$('listen').onclick=count;
+$('board').onclick=()=>{
+ stop();
+ speakNumber(Number($('pair').textContent));
+ pop($('pair'));
+};
+$('buddy').onclick=()=>{praise(current?'Yuk, ketuk '+things[current]+' satu per satu!':'Keranjangnya kosong!');emit('hint')};
+document.addEventListener('keydown',e=>{
+ if(!person||panel.open||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+ if(e.key==='ArrowLeft')show(current-1);
+ if(e.key==='ArrowRight')show(current+1);
+ if(e.key==='Escape')$('switch').click();
+ if(/^[0-9]$/.test(e.key))show(Number(e.key))
+});
+function menu(){
+ clearLesson();mode='';$('menu').hidden=false;$('activity').hidden=true;$('back').hidden=true;
+ $('panelTitle').textContent='Pilih angka';$('letters').replaceChildren();
+ words.forEach((name,n)=>{
+  const b=document.createElement('button');
+  b.innerHTML=n+(studied.has(n)?star:'');
+  b.setAttribute('aria-label',name+(studied.has(n)?', sudah dihitung':''));
+  if(n===current)b.className='active';
+  b.onclick=()=>{panel.close();show(n)};$('letters').append(b)
+ });
+ save();if(!panel.open)panel.showModal();panel.scrollTop=0
+}
+$('play').onclick=$('back').onclick=menu;
+$('close').onclick=()=>{silence();panel.close()};
+panel.oncancel=silence;
+panel.onclose=()=>{mode='';active=null};
+const rnd=n=>Math.floor(Math.random()*n);
+function win(){
+ if(won)return;won=true;stars++;save();emit('win',{mode,target});
+ speakNumber(target);
+ $('feedback').textContent='Hebat! '+target+' = '+words[target].toLowerCase()+'!';
+ $('more').hidden=false;pop($('more'))
+}
+function round(first=false){
+ silence();
+ won=false;
+ if(first)target=current;
+ else target=(target+(mode==='trace'?1:1+rnd(10)))%11;
+ const trace=mode==='trace',match=mode==='match';
+ $('activity').className=mode;$('pad').hidden=!trace;$('choices').hidden=trace;
+ $('clue').hidden=trace||match;$('clue').replaceChildren();
+ $('choices').replaceChildren();$('feedback').textContent='';$('more').hidden=!trace;
+ $('question').innerHTML=trace?'Tebalkan angka <b>'+target+'</b>':match?'Pilih gambar berisi <b>'+target+'</b> '+things[target||1]:target?'Ada berapa '+things[target]+'?':'Berapa isi keranjang?';
+ panel.scrollTop=0;emit('question',{mode,target});
+ if(trace){draw();return}
+ if(!match){
+  $('clue').append(group(target));
+  $('clue').setAttribute('role','img');
+  $('clue').setAttribute('aria-label',target?Array(target).fill(things[target]).join(', '):'Keranjang kosong')
+ }
+ const variants=[target];
+ const range=target<=5?6:11;
+ while(variants.length<3){const v=rnd(range);if(!variants.includes(v))variants.push(v)}
+ for(let i=2;i>0;i--){let j=rnd(i+1);[variants[i],variants[j]]=[variants[j],variants[i]]}
+ const kind=target||1;
+ for(let n of variants){
+  const b=document.createElement('button');
+  if(match){
+   b.append(group(n,kind));b.setAttribute('aria-label',n?n+' '+things[kind]:'Keranjang kosong')
+  }else b.textContent=n;
+  b.onclick=()=>{
+   if(won)return;
+   if(n===target){b.classList.add('correct');pop(b);win()}
+   else{b.disabled=true;pop(b,'oops');$('feedback').textContent='Coba lagi, yuk!';emit('retry',{mode,target})}
+  };
+  $('choices').append(b)
+ }
+}
+for(const id of ['guess','match','trace'])$(id).onclick=()=>{
+ mode=id;$('menu').hidden=true;$('activity').hidden=false;$('back').hidden=false;
+ $('panelTitle').textContent=$(id).textContent;round(true)
+};
+$('more').onclick=()=>round();
+const canvas=document.querySelector('canvas'),pen=canvas.getContext('2d',{willReadFrequently:true});
+let mask,total,last,active=null;
+function draw(){
+ active=null;last=null;
+ pen.clearRect(0,0,600,480);pen.font='700 400px Quicksand';
+ let m=pen.measureText(target);
+ const size=400*Math.min(495/m.width,380/(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent));
+ pen.font='700 '+size+'px Quicksand';m=pen.measureText(target);
+ pen.fillStyle='#c2deff';pen.fillText(target,300-m.width/2,240+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
+ mask=pen.getImageData(0,0,600,480).data;total=0;
+ for(let i=3;i<mask.length;i+=4)if(mask[i]>120)total++;
+ $('feedback').textContent='Ikuti warna biru muda'
+}
+function paint(e){
+ const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*600/r.width,y=(e.clientY-r.top)*480/r.height;
+ pen.save();pen.globalCompositeOperation='source-atop';pen.strokeStyle='#124ad2';pen.lineCap='round';pen.lineWidth=72;
+ pen.beginPath();pen.moveTo(last?last.x:x+.01,last?last.y:y);pen.lineTo(x,y);pen.stroke();pen.restore();last={x,y}
+}
+canvas.onpointerdown=e=>{if(active!==null||won)return;active=e.pointerId;canvas.setPointerCapture(active);last=null;paint(e)};
+canvas.onpointermove=e=>{if(active===e.pointerId)paint(e)};
+canvas.onlostpointercapture=e=>{
+ if(active!==e.pointerId||mode!=='trace')return;
+ active=null;last=null;
+ const pixels=pen.getImageData(0,0,600,480).data;
+ let covered=0;for(let i=0;i<pixels.length;i+=4)if(mask[i+3]>120&&pixels[i]<95)covered++;
+ if(covered>total*.79)win();else $('feedback').textContent=covered?'Teruskan, yuk!':'Ikuti warna biru muda'
+};
+$('erase').onclick=()=>{won=false;draw()};
+document.fonts.ready.then(()=>{if(person)setWord(counted||current);if(mode==='trace'&&!last&&!won)draw()});
+
+
+</script>
+</body></html>

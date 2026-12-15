@@ -1,21 +1,47 @@
-// Tempel objek dari tambah.html di dalam array ini. Akhiri setiap objek dengan koma.
 var ITEMS = [
   {
-    judul: "Kebun Huruf",
-    deskripsi: "Kenali bentuk dan bunyi huruf A–Z.",
-    url: "/kebun-huruf/",
-    jenis: "media",
-    tags: ["usia:3-5", "usia:6-8", "jenjang:paud", "jenjang:sd", "topik:literasi"],
-    ikon: "🌱",
-    tanggal: "2026-12-14"
+    "judul": "Kebun Angka",
+    "deskripsi": "Kenali angka 0–10 dan hitung benda bersama Raka dan Nisa.",
+    "url": "/kebun-angka/",
+    "jenis": "media",
+    "tags": [
+      "usia:3-5",
+      "usia:6-8",
+      "jenjang:paud",
+      "jenjang:sd",
+      "topik:numerasi",
+      "kata-kunci:angka",
+      "kata-kunci:berhitung",
+      "kata-kunci:matematika"
+    ],
+    "ikon": "",
+    "tanggal": "2026-12-15",
+    "sampul": "/sampul/kebun-angka.webp?v=a45b583e4d9d"
   },
   {
-    judul: "Invoice dan kwitansi",
-    deskripsi: "Buat invoice rapi langsung dari browser.",
-    url: "/invoice-invoicean/",
-    jenis: "tool",
-    tags: ["fungsi:administrasi"],
-    ikon: "🧾",
-    tanggal: "2026-12-14"
+    "judul": "Kebun Huruf",
+    "deskripsi": "Kenali bentuk dan bunyi huruf A–Z.",
+    "url": "/kebun-huruf/",
+    "jenis": "media",
+    "tags": [
+      "usia:3-5",
+      "usia:6-8",
+      "jenjang:paud",
+      "jenjang:sd",
+      "topik:literasi"
+    ],
+    "ikon": "🌱",
+    "tanggal": "2026-12-14"
   },
+  {
+    "judul": "Invoice dan kwitansi",
+    "deskripsi": "Buat invoice rapi langsung dari browser.",
+    "url": "/invoice-invoicean/",
+    "jenis": "tool",
+    "tags": [
+      "fungsi:administrasi"
+    ],
+    "ikon": "🧾",
+    "tanggal": "2026-12-14"
+  }
 ];
