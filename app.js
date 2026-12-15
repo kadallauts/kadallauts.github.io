@@ -107,48 +107,54 @@
   // Penghitung global "kali dimainkan". Alamat Worker diatur di <meta name="yuksinau-counter">.
   const counterURL = (document.querySelector('meta[name="yuksinau-counter"]')?.content || "").replace(/\/$/, "");
   const plays = new Map();
-  const counted = item => item.url === "/kebun-huruf/" || item.hitungMain === true;
-  let playsLoaded = false;
+  const angkaURL = "/kebun-angka/";
+  const angkaCounter = "https://yuksinau-counter.pages.dev/plays";
+  const counted = item => item.url === "/kebun-huruf/" || item.url === angkaURL || item.hitungMain === true;
   function paintCount(el) {
-    // Sembunyikan hanya kalau penghitung belum/tidak bisa dihubungi.
-    const n = plays.get(el.dataset.url) || 0;
-    el.hidden = !playsLoaded;
-    el.textContent = !playsLoaded ? "" : n > 0 ? n.toLocaleString("id-ID") + " kali dimainkan" : "Belum dimainkan";
+    const n = plays.get(el.dataset.url);
+    el.hidden = false;
+    el.textContent = n === undefined ? "Memuat jumlah permainan…" :
+      n === null ? "Jumlah permainan belum tersedia" : n.toLocaleString("id-ID") + " kali dimainkan";
   }
   function paintCounts() {
     for (const el of document.querySelectorAll(".play-count[data-url]")) paintCount(el);
   }
-  async function loadPlays() {
-    if (!counterURL) return;
+  async function loadPlays(angka) {
+    const group = ITEMS.filter(item => counted(item) && (item.url === angkaURL) === angka);
+    if (!group.length) return;
     try {
-      const res = await fetch(counterURL + "/counts", {signal: AbortSignal.timeout?.(6000)});
-      if (!res.ok) return;
-      for (const [url, n] of Object.entries(await res.json())) {
-        if (Number.isSafeInteger(n) && n >= 0) plays.set(url, n);
+      const res = await fetch(angka ? angkaCounter : counterURL + "/counts", {signal: AbortSignal.timeout?.(6000)});
+      if (!res.ok) throw Error("Penghitung tidak tersedia");
+      const data = await res.json();
+      for (const {url} of group) {
+        const n = (angka ? data.totals["kebun-angka"] : data[url]) ?? 0;
+        if (Number.isSafeInteger(n) && n >= 0) plays.set(url, Math.max(n, plays.get(url) || 0));
       }
-      playsLoaded = true;
-      paintCounts();
-    } catch {}
+    } catch {
+      for (const {url} of group) if (!plays.has(url)) plays.set(url, null);
+    }
+    paintCounts();
   }
   async function reportPlay(item) {
     // Maksimal sekali per media per sesi browser.
     const key = "yuksinau:counted:" + item.url;
     try {
       if (sessionStorage.getItem(key)) return;
-      sessionStorage.setItem(key, "1");
     } catch {}
-    if (!counterURL) return;
+    const angka = item.url === angkaURL;
+    if (!angka && !counterURL) return;
     try {
-      const res = await fetch(counterURL + "/hit", {
+      const payload = angka ? {slug:"kebun-angka", id:crypto.randomUUID()} : {url:item.url};
+      const res = await fetch(angka ? angkaCounter : counterURL + "/hit", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({url: item.url}),
+        body: JSON.stringify(payload),
         keepalive: true
       });
       const data = res.ok ? await res.json() : null;
-      if (data && Number.isSafeInteger(data.count) && data.count > (plays.get(item.url) || 0)) {
-        plays.set(item.url, data.count);
-        playsLoaded = true;
+      if (data && Number.isSafeInteger(data.count) && data.count >= 0) {
+        try { sessionStorage.setItem(key, "1"); } catch {}
+        plays.set(item.url, Math.max(data.count, plays.get(item.url) || 0));
         paintCounts();
       }
     } catch {}
@@ -502,7 +508,8 @@
     });
     window.addEventListener("hashchange", sync);
     sync();
-    loadPlays();
+    loadPlays(true);
+    loadPlays(false);
   }
   function editor() {
     const form = $("editor");

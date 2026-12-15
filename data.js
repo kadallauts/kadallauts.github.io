@@ -3,6 +3,7 @@ var ITEMS = [
     "judul": "Kebun Angka",
     "deskripsi": "Kenali angka 0–10 dan hitung benda bersama Raka dan Nisa.",
     "url": "/kebun-angka/",
+    "hitungMain": true,
     "jenis": "media",
     "tags": [
       "usia:3-5",
