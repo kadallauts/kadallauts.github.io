@@ -83,9 +83,11 @@
     body.append(make("h2", item.judul));
     const detail = item.jenis === "media" ? item.deskripsi : item.tags.map(label).join(" · ");
     if (detail) body.append(make("p", detail));
-    if (item.jenis === "media" && (cover === "garden" || item.hitungMain === true)) {
-      const count = make("p", playCount(item).toLocaleString("id-ID") + " kali dimainkan di perangkat ini");
+    if (item.jenis === "media" && counted(item)) {
+      const count = make("p", "");
       count.className = "play-count";
+      count.dataset.url = item.url;
+      paintCount(count);
       body.append(count);
     }
     body.append($("arrow").content.cloneNode(true));
@@ -93,16 +95,52 @@
     if (item.jenis === "tool" && item.deskripsi) a.setAttribute("aria-description", item.deskripsi);
     return a;
   }
-  // Berbagi satu frame untuk semua efek. Tanpa gerakan penunjuk, tidak ada loop JS.
-  function playCount(item, increment = false) {
-    const key = "yuksinau:played:" + item.url;
-    try {
-      const stored = Number(localStorage.getItem(key));
-      const count = Number.isSafeInteger(stored) && stored >= 0 ? stored : 0;
-      if (increment) localStorage.setItem(key, String(count + 1));
-      return count;
-    } catch { return 0; }
+  // Penghitung global "kali dimainkan". Alamat Worker diatur di <meta name="yuksinau-counter">.
+  const counterURL = (document.querySelector('meta[name="yuksinau-counter"]')?.content || "").replace(/\/$/, "");
+  const plays = new Map();
+  const counted = item => item.url === "/kebun-huruf/" || item.hitungMain === true;
+  function paintCount(el) {
+    const n = plays.get(el.dataset.url);
+    el.hidden = !(n > 0);
+    el.textContent = n > 0 ? n.toLocaleString("id-ID") + " kali dimainkan" : "";
   }
+  function paintCounts() {
+    for (const el of document.querySelectorAll(".play-count[data-url]")) paintCount(el);
+  }
+  async function loadPlays() {
+    if (!counterURL) return;
+    try {
+      const res = await fetch(counterURL + "/counts", {signal: AbortSignal.timeout?.(6000)});
+      if (!res.ok) return;
+      for (const [url, n] of Object.entries(await res.json())) {
+        if (Number.isSafeInteger(n) && n >= 0) plays.set(url, n);
+      }
+      paintCounts();
+    } catch {}
+  }
+  async function reportPlay(item) {
+    // Maksimal sekali per media per sesi browser.
+    const key = "yuksinau:counted:" + item.url;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch {}
+    if (!counterURL) return;
+    try {
+      const res = await fetch(counterURL + "/hit", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({url: item.url}),
+        keepalive: true
+      });
+      const data = res.ok ? await res.json() : null;
+      if (data && Number.isSafeInteger(data.count) && data.count > (plays.get(item.url) || 0)) {
+        plays.set(item.url, data.count);
+        paintCounts();
+      }
+    } catch {}
+  }
+  // Berbagi satu frame untuk semua efek. Tanpa gerakan penunjuk, tidak ada loop JS.
   function scenery() {
     const mouse = matchMedia("(hover:hover) and (pointer:fine) and (min-width:46.01rem)");
     const sky = $("sky"), edges = $("ornaments"), lamp = sky.querySelector(".cursor-light");
@@ -246,9 +284,9 @@
       if (!active || started || !frame || event.source !== frame.contentWindow ||
           event.origin !== location.origin || location.origin === "null" ||
           event.data?.type !== "yuksinau:play-start" ||
-          (active.url !== "/kebun-huruf/" && active.hitungMain !== true)) return;
+          !counted(active)) return;
       started = true;
-      playCount(active, true);
+      reportPlay(active);
     });
     const menu = $("menu");
     const search = $("q");
@@ -449,6 +487,7 @@
     });
     window.addEventListener("hashchange", sync);
     sync();
+    loadPlays();
   }
   function editor() {
     const form = $("editor");

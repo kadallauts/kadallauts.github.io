@@ -784,3 +784,4 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .catalog * { transition:none !important }
 }
 .catalog .info .play-count { font-size:.8rem; font-weight:650; color:#456285; margin-top:.45rem }
+.catalog .info .play-count[hidden] { display:none }
