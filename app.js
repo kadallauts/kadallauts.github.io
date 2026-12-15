@@ -41,8 +41,12 @@
     ["/kebun-huruf/", "garden"],
     ["/invoice-invoicean/", "invoice"]
   ]);
+  // Semua kartu (media dan tools) dibuka di dalam frame yuksinau.
   function mediaRoute(item) {
-    return "#main/" + encodeURIComponent(item.url.slice(1).replace(/\/$/, ""));
+    const slug = item.url.startsWith("/")
+      ? item.url.slice(1).replace(/\/$/, "")
+      : item.judul.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return "#main/" + encodeURIComponent(slug);
   }
   function source(item) {
     if (item.berkas && /^\/koleksi\/[a-z0-9-]+\/$/.test(item.berkas)) {
@@ -58,7 +62,7 @@
   function card(item) {
     const a = document.createElement("a");
     a.className = "card";
-    a.href = item.jenis === "media" ? mediaRoute(item) : source(item);
+    a.href = mediaRoute(item);
     const cover = previews.get(item.url);
     const picture = make("div", "");
     picture.className = "preview " + (cover || "fallback");
@@ -381,10 +385,10 @@
     function sync() {
       const [path, params] = location.hash.slice(1).split("?");
       const [tab, mode, raw] = path.split("/");
-      const current = tab === "main" && items.find(i => i.jenis === "media" && mediaRoute(i) === location.hash);
+      const current = tab === "main" && items.find(i => mediaRoute(i) === location.hash);
       const previous = active;
       play(current || null);
-      const tool = tab === "tool";
+      const tool = current ? current.jenis === "tool" : tab === "tool";
       const keys = tool ? ["fungsi"] : ["usia", "jenjang"];
       if (type && type !== (tool ? "tool" : "media")) search.value = "";
       type = tool ? "tool" : "media";
@@ -405,12 +409,14 @@
         setPanel(false);
         menu.open = false;
         const others = list.filter(i => i.url !== current.url);
+        $("more").textContent = tool ? "Tools lainnya" : "Media belajar lainnya";
         $("more").hidden = !others.length;
         $("results").setAttribute("aria-label", $("more").textContent);
         render(others);
         return;
       }
-      if (!tool) $("return").href = tab === "media" ? location.hash : "#media/usia";
+      // Tombol kembali mengarah ke katalog (dan filter) terakhir yang dibuka.
+      $("return").href = tab === "media" || tab === "tool" ? location.hash : tool ? "#tool/fungsi" : "#media/usia";
       const filters = $("filters");
       filters.replaceChildren();
       setPanel(false);

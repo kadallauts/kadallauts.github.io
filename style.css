@@ -153,7 +153,6 @@ footer a:hover { text-decoration:underline }
   position:fixed; inset:0; overflow:hidden; z-index:-1; pointer-events:none;
   user-select:none; --margin:max(4.5%,(100% - var(--shelf,68rem))/2)
 }
-.viewing #ornaments { display:none }
 .margin-left,.margin-right {
   position:absolute; inset-block:0; width:var(--margin); container-type:inline-size
 }
@@ -633,7 +632,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     radial-gradient(ellipse 50% 68% at 102% 70%,#dedaff,transparent 95%),
     linear-gradient(160deg,#ecf6ff 35%,#d1eeff 92%);
 }
-.viewing #sky { display:none }
 .morning {
   position:absolute; top:-16%; right:-14%; width:min(72vw,75rem); height:83%;
   background:radial-gradient(ellipse closest-side,#fff4cc 3%,#fff6dfb5 42%,#fff6de00);
