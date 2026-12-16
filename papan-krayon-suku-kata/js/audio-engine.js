@@ -22,6 +22,8 @@ class KidsAudioEngine {
     this.musicEnabled = true;
     this.sfxEnabled = true;
     this.isPlayingBgm = false;
+    this.bgmVolume = 0.72;
+    this._unlockBound = false;
 
     // Fallback Web Audio sequencer parameters
     this.tempo = 104;
@@ -84,11 +86,11 @@ class KidsAudioEngine {
       this.masterGain.connect(this.ctx.destination);
 
       this.bgmGain = this.ctx.createGain();
-      this.bgmGain.gain.value = this.musicEnabled ? 0.32 : 0.0001;
+      this.bgmGain.gain.value = this.musicEnabled ? 0.52 : 0.0001;
       this.bgmGain.connect(this.masterGain);
 
       this.sfxGain = this.ctx.createGain();
-      this.sfxGain.gain.value = this.sfxEnabled ? 0.72 : 0.0001;
+      this.sfxGain.gain.value = this.sfxEnabled ? 0.78 : 0.0001;
       this.sfxGain.connect(this.masterGain);
     }
     if (this.ctx.state === 'suspended') {
@@ -97,40 +99,80 @@ class KidsAudioEngine {
     return true;
   }
 
+  _bindFirstGestureUnlock() {
+    if (this._unlockBound) return;
+    this._unlockBound = true;
+    const unlock = () => {
+      this._unlockBound = false;
+      ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
+        window.removeEventListener(evt, unlock, true);
+      });
+      if (this.musicEnabled && !this.isPlayingBgm) {
+        this.startBgm();
+      } else if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+    };
+    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
+      window.addEventListener(evt, unlock, { capture: true, passive: true });
+    });
+  }
+
   startBgm() {
-    this.ensureContext();
     if (!this.musicEnabled) return;
-    if (this.isPlayingBgm) return;
-    this.isPlayingBgm = true;
+    if (this.bgmAudio && !this.bgmAudio.paused && !this.usingFallbackBgm) {
+      this.isPlayingBgm = true;
+      return;
+    }
+    if (this.usingFallbackBgm && this.schedulerTimer) {
+      this.ensureContext();
+      this.isPlayingBgm = true;
+      return;
+    }
 
     if (!this.bgmAudio) {
       this.bgmAudio = new Audio(this.bgmUrl);
       this.bgmAudio.loop = true;
-      this.bgmAudio.volume = 0.36;
+      this.bgmAudio.preload = 'auto';
+      this.bgmAudio.volume = this.bgmVolume;
       this.bgmAudio.addEventListener('error', () => {
-        if (this.isPlayingBgm && this.musicEnabled && !this.usingFallbackBgm) {
+        if (this.musicEnabled && !this.usingFallbackBgm) {
           this._startFallbackBgm();
         }
       });
+    } else {
+      this.bgmAudio.volume = this.bgmVolume;
     }
 
     const playPromise = this.bgmAudio.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        // Fallback smoothly to built-in Web Audio BGM if WAV cannot play
-        this._startFallbackBgm();
-      });
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          this.isPlayingBgm = true;
+        })
+        .catch((err) => {
+          this.isPlayingBgm = false;
+          // Autoplay blocked before user gesture: unlock automatically on first touch/click
+          if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) {
+            this._bindFirstGestureUnlock();
+          } else {
+            this._startFallbackBgm();
+          }
+        });
+    } else {
+      this.isPlayingBgm = true;
     }
   }
 
   _startFallbackBgm() {
     if (!this.ensureContext()) return;
     this.usingFallbackBgm = true;
+    this.isPlayingBgm = true;
     if (this.schedulerTimer) return;
     this.stepIndex = 0;
     this.nextNoteTime = this.ctx.currentTime + 0.08;
     this.bgmGain.gain.cancelScheduledValues(this.ctx.currentTime);
-    this.bgmGain.gain.setTargetAtTime(0.32, this.ctx.currentTime, 0.12);
+    this.bgmGain.gain.setTargetAtTime(0.52, this.ctx.currentTime, 0.12);
     this.schedulerTimer = window.setInterval(() => this._schedule(), 35);
   }
 
@@ -151,7 +193,7 @@ class KidsAudioEngine {
 
     if (this.musicEnabled) {
       if (this.usingFallbackBgm && this.bgmGain) {
-        this.bgmGain.gain.setTargetAtTime(0.32, this.ctx.currentTime, 0.1);
+        this.bgmGain.gain.setTargetAtTime(0.52, this.ctx.currentTime, 0.1);
         this.isPlayingBgm = true;
         if (!this.schedulerTimer) this._startFallbackBgm();
       } else {

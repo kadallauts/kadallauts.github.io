@@ -892,4 +892,5 @@
   renderCrayonTray();
   syncMusicButtons(true);
   initEvents();
+  audio.startBgm();
 })(window);
