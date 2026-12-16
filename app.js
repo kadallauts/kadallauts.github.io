@@ -268,30 +268,126 @@
     let list, selected, type, topic;
     let active = null;
     let started = false;
+    let shareTimer = 0;
     const originalTitle = document.title;
     const player = $("player");
     const expand = $("expand");
+    const exitFullscreen = $("exit-fullscreen");
+    const openTab = $("open-tab");
+    const share = $("share");
+    const shareStatus = $("share-status");
+    const fullscreenTarget = () => document.fullscreenElement || document.webkitFullscreenElement;
     function resizePlayer(expanded) {
+      const wasExpanded = document.body.classList.contains("expanded");
+      document.documentElement.classList.toggle("expanded", expanded);
       document.body.classList.toggle("expanded", expanded);
+      const labelText = expanded ? "Keluar layar penuh" : "Layar penuh";
       expand.querySelector("span").textContent = expanded ? "Perkecil" : "Layar penuh";
+      expand.setAttribute("aria-label", labelText);
+      expand.title = labelText;
       for (const el of document.querySelectorAll("header,footer,#results,#more,#comments")) el.inert = expanded;
+      if (wasExpanded && !expanded && active && !player.hidden &&
+          (!document.activeElement || document.activeElement === document.body || document.activeElement === exitFullscreen)) {
+        expand.focus({preventScroll:true});
+      }
     }
     function shrink() {
-      if (document.fullscreenElement === player) document.exitFullscreen().catch(() => {});
+      if (fullscreenTarget() === player) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        try { exit?.call(document)?.catch?.(() => {}); } catch {}
+      }
       resizePlayer(false);
     }
-    document.addEventListener("fullscreenchange", () => resizePlayer(document.fullscreenElement === player));
+    const syncFullscreen = () => resizePlayer(fullscreenTarget() === player);
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    document.addEventListener("webkitfullscreenchange", syncFullscreen);
     expand.onclick = async () => {
       if (document.body.classList.contains("expanded")) return shrink();
       if (document.fullscreenEnabled && player.requestFullscreen) {
-        try { await player.requestFullscreen(); return; } catch {}
+        try {
+          await player.requestFullscreen();
+          resizePlayer(true);
+          return;
+        } catch {}
+      } else if (player.webkitRequestFullscreen) {
+        try {
+          player.webkitRequestFullscreen();
+          resizePlayer(true);
+          return;
+        } catch {}
       }
       // Beberapa peramban seluler hanya mendukung layar penuh untuk video.
       resizePlayer(true);
     };
+    if (exitFullscreen) exitFullscreen.onclick = shrink;
+    function shareURL(item) {
+      const base = location.protocol === "file:"
+        ? "https://yuksinau.web.id/"
+        : location.origin + location.pathname;
+      return base + mediaRoute(item);
+    }
+    function resetShareFeedback() {
+      clearTimeout(shareTimer);
+      shareTimer = 0;
+      share?.classList.remove("copied");
+      if (shareStatus) {
+        shareStatus.hidden = true;
+        shareStatus.textContent = "";
+      }
+    }
+    function showShareFeedback(message) {
+      clearTimeout(shareTimer);
+      share?.classList.add("copied");
+      if (shareStatus) {
+        shareStatus.textContent = message;
+        shareStatus.hidden = false;
+      }
+      shareTimer = setTimeout(resetShareFeedback, 2200);
+    }
+    async function copyText(text) {
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {}
+      }
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+      document.body.append(area);
+      area.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch {}
+      area.remove();
+      return ok;
+    }
+    if (share) {
+      share.onclick = async () => {
+        if (!active) return;
+        const url = shareURL(active);
+        const title = active.judul + " · yuksinau";
+        const text = active.deskripsi
+          ? active.judul + " — " + active.deskripsi
+          : "Mainkan " + active.judul + " di yuksinau";
+        const preferNativeShare = Boolean(navigator.share) &&
+          (matchMedia("(pointer: coarse)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
+        if (preferNativeShare) {
+          try {
+            await navigator.share({title, text, url});
+            return;
+          } catch (err) {
+            if (err?.name === "AbortError") return;
+          }
+        }
+        const copied = await copyText(url);
+        showShareFeedback(copied ? "Tautan media disalin!" : "Gagal menyalin tautan");
+      };
+    }
     function play(item) {
       if (active === item) return;
       if (active) shrink();
+      resetShareFeedback();
       active = item;
       started = false;
       const playing = Boolean(item);
@@ -302,14 +398,17 @@
       $("stage").replaceChildren();
       document.title = item ? item.judul + " · yuksinau" : originalTitle;
       if (!item) {
+        if (openTab) openTab.removeAttribute("href");
         window.yuksinauComments?.close();
         return;
       }
       $("media-name").textContent = item.judul;
+      const mediaSrc = source(item);
+      if (openTab) openTab.href = mediaSrc;
       const frame = document.createElement("iframe");
       frame.title = item.judul;
       frame.allow = "autoplay; fullscreen";
-      frame.src = source(item);
+      frame.src = mediaSrc;
       $("stage").append(frame);
       window.yuksinauComments?.open(decodeURIComponent(mediaRoute(item).slice(6)));
       $("media-name").focus({preventScroll:true});
@@ -413,7 +512,8 @@
     function sync() {
       const [path, params] = location.hash.slice(1).split("?");
       const [tab, mode, raw] = path.split("/");
-      const current = tab === "main" && items.find(i => mediaRoute(i) === location.hash);
+      const cleanHash = "#" + path.replace(/\/$/, "");
+      const current = tab === "main" && items.find(i => mediaRoute(i) === cleanHash);
       const previous = active;
       play(current || null);
       const tool = current ? current.jenis === "tool" : tab === "tool";
