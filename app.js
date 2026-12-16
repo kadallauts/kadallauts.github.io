@@ -62,6 +62,11 @@
     }
     return item.url;
   }
+  function clipWords(text, limit = 5) {
+    const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+    if (words.length <= limit) return words.join(" ");
+    return words.slice(0, limit).join(" ").replace(/[,.;:!?]+$/, "") + "...";
+  }
   function card(item) {
     const a = document.createElement("a");
     a.className = "card";
@@ -95,8 +100,13 @@
     const body = make("div", "");
     body.className = "info";
     body.append(make("h2", item.judul));
-    const detail = item.jenis === "media" ? item.deskripsi : item.tags.map(label).join(" · ");
-    if (detail) body.append(make("p", detail));
+    const rawDetail = item.jenis === "media" ? item.deskripsi : item.tags.map(label).join(" · ");
+    const detail = item.jenis === "media" ? clipWords(rawDetail, 5) : rawDetail;
+    if (detail) {
+      const p = make("p", detail);
+      if (item.jenis === "media" && rawDetail && detail !== rawDetail) p.title = rawDetail;
+      body.append(p);
+    }
     if (item.jenis === "media" && counted(item)) {
       const count = make("p", "");
       count.className = "play-count";
