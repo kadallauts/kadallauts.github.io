@@ -21,16 +21,38 @@
     return node;
   }
 
+  function makeChevron() {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "m6 9 6 6 6-6");
+    svg.append(path);
+    return svg;
+  }
+
   function buildUI() {
     if (built) return;
     built = true;
 
-    const head = el("div", "cm-head");
+    const box = el("details", "cm-box");
+
+    const toggle = el("summary", "cm-toggle");
+    const titleWrap = el("span", "cm-title-wrap");
     const title = el("h2", "", "Komentar");
     title.id = "comments-title";
     const count = el("span", "cm-count", "");
-    head.append(title, count);
+    titleWrap.append(title, count);
 
+    const action = el("span", "cm-action");
+    action.append(
+      el("span", "cm-show", "Tampilkan komentar"),
+      el("span", "cm-hide", "Sembunyikan"),
+      makeChevron()
+    );
+    toggle.append(titleWrap, action);
+
+    const panel = el("div", "cm-panel");
     const form = el("form", "cm-form");
 
     const nameInput = document.createElement("input");
@@ -78,8 +100,10 @@
 
     const list = el("div", "cm-list");
 
-    section.replaceChildren(head, form, list);
-    els = { count, form, nameInput, hpInput, bodyInput, submit, status, list };
+    panel.append(form, list);
+    box.append(toggle, panel);
+    section.replaceChildren(box);
+    els = { box, count, form, nameInput, hpInput, bodyInput, submit, status, list };
 
     form.addEventListener("submit", handleSubmit);
   }
@@ -208,6 +232,7 @@
       if (!nextSlug) return;
       if (currentSlug !== nextSlug) {
         currentSlug = nextSlug;
+        els.box.open = false;
         showStatus("", false);
         els.bodyInput.value = "";
         loadComments(nextSlug);
@@ -216,6 +241,7 @@
     close() {
       currentSlug = "";
       if (controller) controller.abort();
+      if (els.box) els.box.open = false;
       section.hidden = true;
     },
   };
