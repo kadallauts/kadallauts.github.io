@@ -274,7 +274,7 @@
     function resizePlayer(expanded) {
       document.body.classList.toggle("expanded", expanded);
       expand.querySelector("span").textContent = expanded ? "Perkecil" : "Layar penuh";
-      for (const el of document.querySelectorAll("header,footer,#results,#more")) el.inert = expanded;
+      for (const el of document.querySelectorAll("header,footer,#results,#more,#comments")) el.inert = expanded;
     }
     function shrink() {
       if (document.fullscreenElement === player) document.exitFullscreen().catch(() => {});
@@ -301,13 +301,17 @@
       $("more").hidden = true;
       $("stage").replaceChildren();
       document.title = item ? item.judul + " · yuksinau" : originalTitle;
-      if (!item) return;
+      if (!item) {
+        window.yuksinauComments?.close();
+        return;
+      }
       $("media-name").textContent = item.judul;
       const frame = document.createElement("iframe");
       frame.title = item.judul;
       frame.allow = "autoplay; fullscreen";
       frame.src = source(item);
       $("stage").append(frame);
+      window.yuksinauComments?.open(decodeURIComponent(mediaRoute(item).slice(6)));
       $("media-name").focus({preventScroll:true});
       window.scrollTo(0, 0);
     }
