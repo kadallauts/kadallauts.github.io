@@ -14,7 +14,7 @@ class KidsAudioEngine {
     this.bgmAudio = null;
     this.usingFallbackBgm = false;
     this.introUrl = 'assets/audio/intro-kelinci.mp3';
-    this.introEnabled = false;
+    this.introEnabled = true;
     this.introAudio = null;
     this.introPlayedOnce = false;
 

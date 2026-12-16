@@ -925,4 +925,14 @@
   syncMusicButtons(true);
   initEvents();
   audio.startBgm();
+  // Try greeting right as the game opens (works inside YukSinau allow="autoplay" iframe);
+  // if blocked before gesture, startPack() will trigger it automatically on first tap.
+  audio.playIntroVoice({
+    onStart: () => {
+      el.mascotHome?.classList.add('is-speaking');
+    },
+    onEnd: () => {
+      el.mascotHome?.classList.remove('is-speaking');
+    }
+  });
 })(window);
