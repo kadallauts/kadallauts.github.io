@@ -11,7 +11,7 @@
     playReported = true;
   }
 
-  /* ---------- Tool Catalog (6 Gardening Tools) ---------- */
+  /* ---------- Tool Catalog (6 Gardening Tools with 6-7 Natural Spots Each) ---------- */
   const TOOLS = [
     {
       id: 'sekop',
@@ -22,7 +22,12 @@
       img: 'assets/tool-sekop.png',
       spots: [
         { x: 83.0, y: 57.5, w: 8.6, rot: 42 },
-        { x: 27.8, y: 40.5, w: 7.2, rot: -22 },
+        { x: 27.8, y: 40.5, w: 7.4, rot: -22 },
+        { x: 92.2, y: 38.5, w: 7.6, rot: -18 },
+        { x: 80.5, y: 44.0, w: 7.4, rot: 54 },
+        { x: 20.5, y: 44.8, w: 7.2, rot: -48 },
+        { x: 48.5, y: 78.5, w: 8.4, rot: 68 },
+        { x: 76.5, y: 55.8, w: 8.0, rot: -36 },
       ],
     },
     {
@@ -33,8 +38,12 @@
       desc: 'Untuk menyiram bunga.',
       img: 'assets/tool-gembor.png',
       spots: [
-        { x: 56.5, y: 76.5, w: 12.4, rot: -2 },
-        { x: 69.5, y: 81.5, w: 12.2, rot: 0 },
+        { x: 56.5, y: 76.5, w: 12.2, rot: -2 },
+        { x: 67.5, y: 81.5, w: 12.0, rot: 0 },
+        { x: 15.8, y: 83.0, w: 11.4, rot: 2 },
+        { x: 85.0, y: 53.5, w: 10.6, rot: -2 },
+        { x: 46.8, y: 75.5, w: 11.8, rot: 2 },
+        { x: 80.6, y: 28.5, w: 9.8, rot: -3 },
       ],
     },
     {
@@ -47,6 +56,11 @@
       spots: [
         { x: 27.6, y: 40.5, w: 7.2, rot: -6 },
         { x: 84.5, y: 58.2, w: 6.8, rot: 78 },
+        { x: 90.2, y: 34.5, w: 7.2, rot: 12 },
+        { x: 80.6, y: 30.2, w: 7.0, rot: 64 },
+        { x: 20.6, y: 31.2, w: 6.8, rot: -55 },
+        { x: 91.5, y: 58.5, w: 7.0, rot: 82 },
+        { x: 88.0, y: 69.8, w: 7.2, rot: 62 },
       ],
     },
     {
@@ -59,6 +73,11 @@
       spots: [
         { x: 80.8, y: 29.8, w: 7.6, rot: -4 },
         { x: 92.0, y: 36.8, w: 8.0, rot: -6 },
+        { x: 20.6, y: 30.8, w: 7.2, rot: 8 },
+        { x: 77.5, y: 56.5, w: 7.8, rot: -14 },
+        { x: 88.2, y: 70.2, w: 8.0, rot: 6 },
+        { x: 26.5, y: 41.0, w: 7.4, rot: 5 },
+        { x: 59.5, y: 79.5, w: 7.8, rot: -12 },
       ],
     },
     {
@@ -71,6 +90,11 @@
       spots: [
         { x: 92.2, y: 38.0, w: 7.4, rot: -38 },
         { x: 80.6, y: 44.0, w: 7.6, rot: 46 },
+        { x: 28.2, y: 40.2, w: 7.2, rot: 22 },
+        { x: 91.2, y: 58.0, w: 7.6, rot: -44 },
+        { x: 20.5, y: 44.6, w: 7.2, rot: 52 },
+        { x: 69.0, y: 70.0, w: 7.8, rot: -14 },
+        { x: 46.5, y: 80.0, w: 8.0, rot: 66 },
       ],
     },
     {
@@ -83,6 +107,10 @@
       spots: [
         { x: 15.6, y: 84.5, w: 10.6, rot: 2 },
         { x: 47.0, y: 75.5, w: 10.2, rot: -3 },
+        { x: 66.8, y: 81.5, w: 10.4, rot: 2 },
+        { x: 56.8, y: 76.8, w: 10.2, rot: -2 },
+        { x: 87.8, y: 69.2, w: 9.6, rot: 2 },
+        { x: 78.2, y: 54.0, w: 9.4, rot: -2 },
       ],
     },
   ];
@@ -197,7 +225,8 @@
 
   /* ---------- Game State ---------- */
   const state = {
-    layoutIndex: 0,
+    activeSpots: {},
+    prevSpots: {},
     roundToken: 0,
     started: false,
     foundIds: new Set(),
@@ -308,6 +337,75 @@
     }
   }
 
+  /* ---------- Collision-Free Random Tool Placement ---------- */
+  function shuffleList(arr) {
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
+
+  function spotsOverlap(a, b, minDist) {
+    return Math.hypot(a.x - b.x, a.y - b.y) < minDist;
+  }
+
+  function assignRandomSpots() {
+    const prev = state.activeSpots || {};
+    const orderedTools = shuffleList(TOOLS);
+    const chosen = {};
+    const placed = [];
+
+    function solve(idx, minDist, avoidPrev) {
+      if (idx >= orderedTools.length) return true;
+      const tool = orderedTools[idx];
+      const prevSpot = prev[tool.id];
+
+      let candidates = shuffleList(tool.spots);
+      if (avoidPrev && prevSpot) {
+        const fresh = candidates.filter((s) => s.x !== prevSpot.x || s.y !== prevSpot.y);
+        const same = candidates.filter((s) => s.x === prevSpot.x && s.y === prevSpot.y);
+        candidates = fresh.concat(same);
+      }
+
+      for (const spot of candidates) {
+        if (avoidPrev && prevSpot && spot.x === prevSpot.x && spot.y === prevSpot.y) {
+          continue;
+        }
+        if (placed.some((p) => spotsOverlap(p, spot, minDist))) {
+          continue;
+        }
+        chosen[tool.id] = spot;
+        placed.push(spot);
+        if (solve(idx + 1, minDist, avoidPrev)) return true;
+        placed.pop();
+        delete chosen[tool.id];
+      }
+      return false;
+    }
+
+    // Try strict non-overlapping + all tools moved from previous round; relax gracefully if needed
+    const ok =
+      solve(0, 11.5, true) ||
+      solve(0, 9.5, true) ||
+      solve(0, 9.5, false) ||
+      solve(0, 7.0, false);
+
+    if (!ok) {
+      for (const tool of TOOLS) {
+        chosen[tool.id] = tool.spots[Math.floor(Math.random() * tool.spots.length)];
+      }
+    }
+
+    state.prevSpots = prev;
+    state.activeSpots = chosen;
+  }
+
+  function getActiveSpot(tool) {
+    return state.activeSpots[tool.id] || tool.spots[0];
+  }
+
   /* ---------- Render Garage Tools, Distractors & Toolbox ---------- */
   function buildScene() {
     toolsLayer.innerHTML = '';
@@ -352,9 +450,9 @@
       distractorsLayer.appendChild(btn);
     }
 
-    // Gardening tools
+    // Gardening tools (using freshly randomized non-overlapping spots)
     for (const tool of TOOLS) {
-      const spot = tool.spots[state.layoutIndex % tool.spots.length];
+      const spot = getActiveSpot(tool);
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'garage-tool';
@@ -728,7 +826,7 @@
     const remaining = TOOLS.filter((t) => !state.foundIds.has(t.id));
     if (!remaining.length) return;
     const pick = remaining[0];
-    const spot = pick.spots[state.layoutIndex % pick.spots.length];
+    const spot = getActiveSpot(pick);
     hintBeacon.style.left = `${spot.x}%`;
     hintBeacon.style.top = `${spot.y}%`;
     hintBeacon.hidden = false;
@@ -918,7 +1016,7 @@
     audio.stopNarration();
 
     if (switchLayout) {
-      state.layoutIndex = (state.layoutIndex + 1) % 2;
+      assignRandomSpots();
     }
 
     state.foundIds.clear();
@@ -945,6 +1043,7 @@
 
   /* ---------- Init ---------- */
   installClosedByFallback();
+  assignRandomSpots();
   buildScene();
   buildToolbox();
   syncBeamRadius();
