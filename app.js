@@ -45,11 +45,16 @@
     ["/invoice-invoicean/", "invoice"]
   ]);
   // Semua kartu (media dan tools) dibuka di dalam frame yuksinau.
-  function mediaRoute(item) {
-    const slug = item.url.startsWith("/")
+  function mediaSlug(item) {
+    return item.url.startsWith("/")
       ? item.url.slice(1).replace(/\/$/, "")
       : item.judul.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    return "#main/" + encodeURIComponent(slug);
+  }
+  function mediaRoute(item) {
+    return "#main/" + encodeURIComponent(mediaSlug(item));
+  }
+  function standaloneRoute(item) {
+    return "#penuh/" + encodeURIComponent(mediaSlug(item));
   }
   function source(item) {
     if (item.berkas && /^\/koleksi\/[a-z0-9-]+\/$/.test(item.berkas)) {
@@ -267,12 +272,14 @@
   function catalog() {
     let list, selected, type, topic;
     let active = null;
+    let standalone = false;
     let started = false;
     let shareTimer = 0;
     const originalTitle = document.title;
     const player = $("player");
     const expand = $("expand");
     const exitFullscreen = $("exit-fullscreen");
+    const standaloneHome = $("standalone-home");
     const openTab = $("open-tab");
     const share = $("share");
     const shareStatus = $("share-status");
@@ -285,7 +292,7 @@
       expand.querySelector("span").textContent = expanded ? "Perkecil" : "Layar penuh";
       expand.setAttribute("aria-label", labelText);
       expand.title = labelText;
-      for (const el of document.querySelectorAll("header,footer,#results,#more,#comments")) el.inert = expanded;
+      for (const el of document.querySelectorAll("header,footer,#results,#more,#comments")) el.inert = expanded || standalone;
       if (wasExpanded && !expanded && active && !player.hidden &&
           (!document.activeElement || document.activeElement === document.body || document.activeElement === exitFullscreen)) {
         expand.focus({preventScroll:true});
@@ -384,34 +391,51 @@
         showShareFeedback(copied ? "Tautan media disalin!" : "Gagal menyalin tautan");
       };
     }
-    function play(item) {
-      if (active === item) return;
-      if (active) shrink();
+    function play(item, isStandalone = false) {
+      if (active === item && standalone === isStandalone) return;
+      if (active && active !== item) shrink();
+      if (isStandalone && document.body.classList.contains("expanded")) shrink();
       resetShareFeedback();
+      const sameItem = active === item && Boolean(item);
       active = item;
-      started = false;
+      standalone = Boolean(item && isStandalone);
+      if (!sameItem) started = false;
       const playing = Boolean(item);
+      document.documentElement.classList.toggle("standalone", standalone);
+      document.body.classList.toggle("standalone", standalone);
       document.body.classList.toggle("viewing", playing);
       $("return").hidden = player.hidden = !playing;
       $("tagline").hidden = playing;
       $("more").hidden = true;
-      $("stage").replaceChildren();
       document.title = item ? item.judul + " · yuksinau" : originalTitle;
+      if (standaloneHome) {
+        standaloneHome.href = item?.jenis === "tool" ? "#tool/fungsi" : "#media/usia";
+      }
+      for (const el of document.querySelectorAll("header,footer,#results,#more,#comments")) {
+        el.inert = standalone || document.body.classList.contains("expanded");
+      }
       if (!item) {
+        $("stage").replaceChildren();
         if (openTab) openTab.removeAttribute("href");
         window.yuksinauComments?.close();
         return;
       }
       $("media-name").textContent = item.judul;
-      const mediaSrc = source(item);
-      if (openTab) openTab.href = mediaSrc;
-      const frame = document.createElement("iframe");
-      frame.title = item.judul;
-      frame.allow = "autoplay; fullscreen";
-      frame.src = mediaSrc;
-      $("stage").append(frame);
-      window.yuksinauComments?.open(decodeURIComponent(mediaRoute(item).slice(6)));
-      $("media-name").focus({preventScroll:true});
+      if (openTab) openTab.href = standaloneRoute(item);
+      if (!sameItem) {
+        $("stage").replaceChildren();
+        const frame = document.createElement("iframe");
+        frame.title = item.judul;
+        frame.allow = "autoplay; fullscreen";
+        frame.src = source(item);
+        $("stage").append(frame);
+      }
+      if (standalone) {
+        window.yuksinauComments?.close();
+      } else {
+        window.yuksinauComments?.open(decodeURIComponent(mediaRoute(item).slice(6)));
+        $("media-name").focus({preventScroll:true});
+      }
       window.scrollTo(0, 0);
     }
     window.addEventListener("message", event => {
@@ -513,9 +537,11 @@
       const [path, params] = location.hash.slice(1).split("?");
       const [tab, mode, raw] = path.split("/");
       const cleanHash = "#" + path.replace(/\/$/, "");
-      const current = tab === "main" && items.find(i => mediaRoute(i) === cleanHash);
+      const isStandalone = tab === "penuh";
+      const current = (tab === "main" || isStandalone) &&
+        items.find(i => (isStandalone ? standaloneRoute(i) : mediaRoute(i)) === cleanHash);
       const previous = active;
-      play(current || null);
+      play(current || null, Boolean(current && isStandalone));
       const tool = current ? current.jenis === "tool" : tab === "tool";
       const keys = tool ? ["fungsi"] : ["usia", "jenjang"];
       if (type && type !== (tool ? "tool" : "media")) search.value = "";
@@ -536,6 +562,11 @@
       if (current) {
         setPanel(false);
         menu.open = false;
+        if (isStandalone) {
+          $("more").hidden = true;
+          $("results").replaceChildren();
+          return;
+        }
         const others = list.filter(i => i.url !== current.url);
         $("more").textContent = tool ? "Tools lainnya" : "Media belajar lainnya";
         $("more").hidden = !others.length;
