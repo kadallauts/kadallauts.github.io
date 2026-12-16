@@ -651,6 +651,8 @@ button {
   color: var(--toolbox-red-dark);
   font-size: 0.88rem;
   font-weight: 900;
+  white-space: nowrap;
+  flex-shrink: 0;
   box-shadow: 0 2px 0 rgba(88, 22, 10, 0.3);
 }
 
@@ -1534,5 +1536,75 @@ dialog.tool-dialog::backdrop {
 @media (hover: none) {
   .scene-stage {
     cursor: default;
+  }
+}
+
+/* ---------- HP Landscape: intro cerita menyamping (Ayah kiri, teks & tombol kanan) ---------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .intro-cinematic {
+    padding: 10px 20px;
+  }
+
+  .cinematic-content {
+    width: min(720px, 94dvw);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    justify-items: start;
+    column-gap: clamp(16px, 4vw, 40px);
+    row-gap: clamp(8px, 3dvh, 16px);
+    text-align: left;
+  }
+
+  .cinematic-ayah {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: clamp(110px, 50dvh, 210px);
+  }
+
+  .cinematic-line {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: 24ch;
+    min-height: 4.05em;
+    font-size: clamp(1.05rem, 6.2dvh, 1.6rem);
+    line-height: 1.35;
+  }
+
+  .cinematic-tap-cue,
+  .btn-cinematic-start {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .cinematic-tap-cue {
+    padding: 9px 18px;
+    font-size: 0.92rem;
+  }
+
+  .btn-cinematic-start {
+    min-width: 150px;
+    padding: 10px 28px;
+    font-size: 1.05rem;
+  }
+
+  /* Ayah di akhir permainan: lebih ringkas agar tombol tidak keluar layar */
+  .victory-ayah {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .victory-ayah-img {
+    width: clamp(90px, 34dvh, 180px);
+  }
+
+  .victory-ayah-line {
+    font-size: clamp(0.86rem, 4.6dvh, 1.15rem);
+    padding: 4px 12px;
+  }
+
+  .btn-play-again {
+    padding: 8px 22px;
   }
 }

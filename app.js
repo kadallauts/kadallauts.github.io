@@ -284,10 +284,20 @@
     const share = $("share");
     const shareStatus = $("share-status");
     const fullscreenTarget = () => document.fullscreenElement || document.webkitFullscreenElement;
+    const viewportMeta = document.querySelector('meta[name="viewport"]');
+    const viewportBase = viewportMeta?.content.replace(/,\s*viewport-fit=\w+/, "") || "";
+    // Saat media mengisi layar, izinkan area notch dipakai (diisi rel logo di landscape).
+    function syncViewportFit() {
+      if (!viewportMeta) return;
+      const cover = standalone || document.body.classList.contains("expanded");
+      const content = viewportBase + (cover ? ", viewport-fit=cover" : "");
+      if (viewportMeta.content !== content) viewportMeta.content = content;
+    }
     function resizePlayer(expanded) {
       const wasExpanded = document.body.classList.contains("expanded");
       document.documentElement.classList.toggle("expanded", expanded);
       document.body.classList.toggle("expanded", expanded);
+      syncViewportFit();
       const labelText = expanded ? "Keluar layar penuh" : "Layar penuh";
       expand.querySelector("span").textContent = expanded ? "Perkecil" : "Layar penuh";
       expand.setAttribute("aria-label", labelText);
@@ -403,6 +413,7 @@
       const playing = Boolean(item);
       document.documentElement.classList.toggle("standalone", standalone);
       document.body.classList.toggle("standalone", standalone);
+      syncViewportFit();
       document.body.classList.toggle("viewing", playing);
       $("return").hidden = player.hidden = !playing;
       $("tagline").hidden = playing;

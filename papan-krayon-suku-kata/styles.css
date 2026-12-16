@@ -1440,3 +1440,409 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+/* ==========================================================================
+   HP Landscape (layar pendek): papan memakai seluruh tinggi,
+   alat & krayon pindah ke kolom kanan, menu & selebrasi jadi dua kolom.
+   ========================================================================== */
+@media (orientation: landscape) and (max-height: 520px) {
+  :root {
+    --radius-board: 16px;
+  }
+
+  html,
+  body {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .classroom-stage {
+    height: 100dvh;
+    max-height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    gap: 4px;
+    padding: 4px 8px 6px;
+  }
+
+  .wood-frame {
+    height: auto;
+    padding: 5px;
+  }
+
+  .paper-surface {
+    height: auto;
+  }
+
+  .screen.is-visible {
+    height: 100%;
+  }
+
+  /* --- Bar atas ringkas --- */
+  .top-bar {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 3px 6px;
+    border-radius: 12px;
+  }
+
+  .top-left,
+  .top-right {
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+
+  .ctrl-btn {
+    min-height: 30px;
+    padding: 3px 10px;
+    font-size: 0.82rem;
+  }
+
+  .ctrl-btn-icon {
+    width: 30px;
+    padding: 0;
+  }
+
+  .ctrl-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ctrl-btn-label {
+    display: inline;
+  }
+
+  .pack-pill {
+    padding: 4px 10px;
+    font-size: 0.84rem;
+  }
+
+  .progress-pill {
+    padding: 3px 10px;
+    font-size: 0.88rem;
+  }
+
+  .progress-pill svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* --- Menu: maskot kiri, pilihan seri kanan --- */
+  .menu-layout {
+    height: 100%;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 8px 14px;
+    text-align: left;
+  }
+
+  .mascot-stage-img {
+    width: clamp(88px, 34vh, 150px);
+  }
+
+  .menu-content-col {
+    max-height: 100%;
+    gap: 8px;
+    padding: 2px;
+    overflow-y: auto;
+  }
+
+  .menu-title-wrap {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .menu-title {
+    font-size: clamp(1.1rem, 6.4vh, 1.6rem);
+  }
+
+  .pack-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .pack-card {
+    gap: 8px;
+    padding: 6px 10px;
+  }
+
+  .pack-card-main {
+    gap: 8px;
+  }
+
+  .pack-badge {
+    min-width: 50px;
+    height: 36px;
+    padding: 0 8px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+  }
+
+  .pack-name {
+    font-size: 0.98rem;
+  }
+
+  .pack-sub {
+    margin-top: 1px;
+    font-size: 0.76rem;
+  }
+
+  .pack-play-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .pack-play-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* --- Papan main: baris di kiri, alat di kolom kanan --- */
+  #screenPlay.is-visible {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .board-header {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+  }
+
+  .board-heading {
+    font-size: clamp(0.92rem, 5vh, 1.15rem);
+    white-space: nowrap;
+  }
+
+  .board-mascot-chip {
+    align-self: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .mascot-bubble {
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .board-header,
+  .board-instruction,
+  .board-heading {
+    min-width: 0;
+  }
+
+  .board-header {
+    overflow: hidden;
+  }
+
+  .board-instruction {
+    flex: 1 1 auto;
+  }
+
+  .board-heading {
+    max-width: 100%;
+  }
+
+  .heading-underline {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding-bottom: 3px;
+  }
+
+  .heading-underline::after {
+    bottom: 0;
+  }
+
+  .board-mascot-chip {
+    flex: 0 1 auto;
+    max-width: 48%;
+  }
+
+  .mascot-mini {
+    display: none;
+  }
+
+  .rows-stage-wrap {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 5px 8px 6px;
+  }
+
+  .rows-stage {
+    gap: 4px;
+  }
+
+  .syllable-row {
+    grid-template-columns: auto 22px 1fr;
+    gap: 8px;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+
+  .row-arrow svg {
+    width: 20px;
+    height: 16px;
+  }
+
+  .target-token {
+    width: clamp(52px, 8vw, 72px);
+    height: 100%;
+    max-height: none;
+  }
+
+  .target-text,
+  .syllable-option {
+    font-size: clamp(1.1rem, 7vh, 1.9rem);
+  }
+
+  .syllable-option {
+    height: 100%;
+    max-height: none;
+    border-radius: 10px;
+  }
+
+  .board-footer {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 8px;
+    border-top: 0;
+    border-left: 2px solid #F0E4CE;
+    background: linear-gradient(90deg, #FDF8EC 0%, #F4E6CC 100%);
+  }
+
+  .page-nav {
+    order: 2;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 0;
+  }
+
+  .page-label {
+    min-width: 0;
+    font-size: 0.8rem;
+  }
+
+  .footer-tools-dock {
+    flex: 1;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .play-tools-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    padding: 0;
+  }
+
+  .play-tools-group .mode-switch {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+
+  .play-tools-group .ctrl-btn {
+    padding: 3px 8px;
+    gap: 4px;
+  }
+
+  .mode-switch-btn {
+    flex: 1;
+    justify-content: center;
+    min-height: 26px;
+    padding: 2px 9px;
+    font-size: 0.78rem;
+  }
+
+  .crayon-box {
+    align-self: center;
+    margin-top: 0;
+  }
+
+  .crayon-btn,
+  .crayon-btn svg {
+    width: 28px;
+    height: 58px;
+  }
+
+  .crayon-box-back {
+    height: 30px;
+  }
+
+  .crayon-box-front {
+    height: 22px;
+  }
+
+  .crayon-box-front::after {
+    width: 44px;
+    height: 7px;
+  }
+
+  /* --- Selebrasi: maskot kiri, skor & tombol kanan --- */
+  .celebrate-layout {
+    height: 100%;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 16px;
+    padding: 8px 18px;
+    text-align: left;
+  }
+
+  .celebrate-mascot {
+    width: clamp(96px, 36vh, 170px);
+  }
+
+  .celebrate-info {
+    gap: 8px;
+  }
+
+  .score-row,
+  .celebrate-actions {
+    justify-content: flex-start;
+  }
+
+  .score-stamp {
+    min-width: 88px;
+    padding: 4px 14px;
+    font-size: 1.8rem;
+  }
+
+  .stars-burst svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .celebrate-title {
+    font-size: clamp(1.2rem, 7vh, 1.7rem);
+  }
+
+  .celebrate-sub {
+    font-size: 0.92rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    min-height: 38px;
+    padding: 6px 16px;
+    font-size: 0.92rem;
+  }
+}
