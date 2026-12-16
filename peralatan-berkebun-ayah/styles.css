@@ -1608,3 +1608,28 @@ dialog.tool-dialog::backdrop {
     padding: 8px 22px;
   }
 }
+
+/* ---------- Ruang di sekitar garasi 16:9 diisi suasana garasi (bukan pita hitam) ----------
+   Posisi alat dihitung dalam persen gambar 16:9, jadi gambar tidak dipotong/ditarik;
+   sisa ruang (atas-bawah atau kiri-kanan) memakai gambar garasi yang diburamkan. */
+.garage-zone {
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.garage-zone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('assets/garage-bg.jpg') center / cover no-repeat;
+  filter: blur(18px) brightness(0.3) saturate(0.9);
+  transform: scale(1.08);
+  pointer-events: none;
+  transition: filter 2.2s ease-in-out;
+}
+
+.garage-zone:has(.scene-stage[data-lit='true'])::before {
+  filter: blur(18px) brightness(0.7) saturate(1);
+}
