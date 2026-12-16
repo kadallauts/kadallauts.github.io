@@ -162,35 +162,41 @@ body.expanded #exit-fullscreen svg,
   stroke-width: 2.2;
 }
 
-/* Logo yuksinau di pojok kiri atas khusus mode buka tab baru */
-body.standalone #standalone-home {
+/* Logo yuksinau di pojok kiri atas (ukuran sama seperti beranda) untuk mode layar penuh & tab baru */
+body.standalone #standalone-home,
+body.expanded #standalone-home,
+#player:fullscreen #standalone-home {
   position: absolute;
-  top: max(.65rem, env(safe-area-inset-top));
-  left: max(.65rem, env(safe-area-inset-left));
+  top: max(.75rem, env(safe-area-inset-top));
+  left: max(.75rem, env(safe-area-inset-left));
   z-index: 10;
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: .35rem 1.05rem .38rem .8rem;
+  font-size: clamp(2.25rem, 9vw, 2.9rem);
+  padding: .2em .76em .24em .44em;
   border: 1px solid rgb(25 88 193 / .14);
   border-radius: 999px;
   background: rgb(255 255 255 / .92);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 4px 16px rgb(17 45 80 / .16), 0 1px 3px rgb(17 45 80 / .08);
+  box-shadow: 0 6px 20px rgb(17 45 80 / .16), 0 1px 4px rgb(17 45 80 / .08);
   text-decoration: none;
-  opacity: .92;
+  opacity: .95;
 }
 body.standalone #standalone-home:hover,
-body.standalone #standalone-home:focus-visible {
+body.standalone #standalone-home:focus-visible,
+body.expanded #standalone-home:hover,
+body.expanded #standalone-home:focus-visible,
+#player:fullscreen #standalone-home:hover,
+#player:fullscreen #standalone-home:focus-visible {
   opacity: 1;
   background: #fff;
   border-color: rgb(25 88 193 / .35);
-  box-shadow: 0 6px 20px rgb(25 88 193 / .2);
+  box-shadow: 0 8px 24px rgb(25 88 193 / .22);
 }
 .standalone-brand {
   position: relative;
-  font: 700 1.08rem/1.15 var(--round);
+  font: 700 1em/1.05 var(--round);
   letter-spacing: -.025em;
   color: var(--ink);
 }
@@ -200,13 +206,20 @@ body.standalone #standalone-home:focus-visible {
 .standalone-brand::after {
   content: "";
   position: absolute;
-  width: .48em;
-  height: .52em;
-  right: -.46em;
-  top: .04em;
+  width: .49em;
+  height: .53em;
+  right: -.48em;
+  top: .07em;
   background: var(--yellow);
   transform: rotate(14deg);
   clip-path: polygon(50% 0,64% 34%,100% 50%,65% 62%,50% 100%,36% 64%,0 50%,36% 34%);
+}
+@media (max-width: 23rem) {
+  body.standalone #standalone-home,
+  body.expanded #standalone-home,
+  #player:fullscreen #standalone-home {
+    font-size: 2.2rem;
+  }
 }
 
 @keyframes float-exit {
