@@ -60,6 +60,7 @@
     modeHintText: document.getElementById('modeHintText'),
     mascotBubble: document.getElementById('mascotBubble'),
     mascotMini: document.getElementById('mascotMini'),
+    mascotHome: document.querySelector('.mascot-stage-img'),
 
     rowsStageWrap: document.getElementById('rowsStageWrap'),
     rowsStage: document.getElementById('rowsStage'),
@@ -480,6 +481,17 @@
     );
     renderBoard();
     updateProgress();
+
+    // Play bunny intro greeting once on first game start (ducks BGM smoothly)
+    audio.playIntroVoice({
+      onStart: () => {
+        el.mascotMini?.classList.add('is-speaking');
+        setMascotMessage('Yuk main lingkari suku kata yang sama!', 'cheer');
+      },
+      onEnd: () => {
+        el.mascotMini?.classList.remove('is-speaking');
+      }
+    });
   }
 
   function getRowsPerPage() {
@@ -874,6 +886,26 @@
       audio.playClick();
       showScreen('menu');
     });
+
+    // Tapping the bunny replays the greeting
+    const replayBunnyGreeting = () => {
+      audio.playIntroVoice({
+        force: true,
+        onStart: () => {
+          el.mascotHome?.classList.add('is-speaking');
+          el.mascotMini?.classList.add('is-speaking');
+          if (state.screen === 'play') {
+            setMascotMessage('Yuk main lingkari suku kata yang sama!', 'cheer');
+          }
+        },
+        onEnd: () => {
+          el.mascotHome?.classList.remove('is-speaking');
+          el.mascotMini?.classList.remove('is-speaking');
+        }
+      });
+    };
+    el.mascotHome?.addEventListener('click', replayBunnyGreeting);
+    el.mascotMini?.addEventListener('click', replayBunnyGreeting);
 
     // Manual Drawing Canvas Pointer Events
     el.drawCanvas.addEventListener('pointerdown', (e) => drawer.onPointerDown(e));

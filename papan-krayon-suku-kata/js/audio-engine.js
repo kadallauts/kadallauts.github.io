@@ -13,6 +13,10 @@ class KidsAudioEngine {
     this.bgmUrl = bgmUrl;
     this.bgmAudio = null;
     this.usingFallbackBgm = false;
+    this.introUrl = 'assets/audio/intro-kelinci.mp3';
+    this.introEnabled = false;
+    this.introAudio = null;
+    this.introPlayedOnce = false;
 
     this.ctx = null;
     this.masterGain = null;
@@ -221,6 +225,45 @@ class KidsAudioEngine {
     }
     if (this.sfxEnabled) this.playClick();
     return this.sfxEnabled;
+  }
+
+  playIntroVoice({ force = false, onStart, onEnd } = {}) {
+    if (!this.introEnabled || !this.sfxEnabled) return;
+    if (!force && this.introPlayedOnce) return;
+
+    if (!this.introAudio) {
+      this.introAudio = new Audio(this.introUrl);
+      this.introAudio.preload = 'none';
+      this.introAudio.volume = 0.96;
+    }
+
+    const restoreBgm = () => {
+      if (this.bgmAudio && this.musicEnabled) {
+        this.bgmAudio.volume = this.bgmVolume;
+      }
+      if (typeof onEnd === 'function') onEnd();
+    };
+
+    try {
+      this.introAudio.pause();
+      this.introAudio.currentTime = 0;
+    } catch (_) {}
+
+    this.introAudio.onended = restoreBgm;
+    this.introAudio.onerror = restoreBgm;
+
+    const p = this.introAudio.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        this.introPlayedOnce = true;
+        if (this.bgmAudio && this.musicEnabled) {
+          this.bgmAudio.volume = Math.min(this.bgmVolume, 0.24);
+        }
+        if (typeof onStart === 'function') onStart();
+      }).catch(() => {
+        restoreBgm();
+      });
+    }
   }
 
   /* ===================== FALLBACK WEB AUDIO SEQUENCER ===================== */

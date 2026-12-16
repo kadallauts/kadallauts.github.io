@@ -55,12 +55,12 @@ body {
   margin: 0;
   padding: 0;
   width: 100%;
-  min-height: 100dvh;
+  height: 100%;
   font-family: 'Fredoka', 'Nunito', 'Quicksand', system-ui, -apple-system, sans-serif;
   color: var(--ink-primary);
   background-color: #F6ECD7;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -105,20 +105,22 @@ body {
 
 .classroom-stage {
   position: relative;
-  min-height: 100dvh;
+  height: 100dvh;
+  max-height: 100dvh;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: clamp(10px, 1.6vh, 18px) clamp(12px, 2.4vw, 28px) clamp(14px, 2vh, 22px);
+  gap: clamp(6px, 1.1vh, 10px);
+  padding: clamp(6px, 1.1vh, 14px) clamp(10px, 2vw, 24px) clamp(6px, 1.2vh, 16px);
+  overflow: hidden;
   background-image:
     radial-gradient(ellipse at 50% 44%, rgba(255, 252, 244, 0.32) 0%, rgba(250, 240, 218, 0.14) 55%, rgba(92, 58, 24, 0.12) 100%),
     url('assets/images/bg-kelas.jpg');
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
-  background-attachment: fixed;
 }
 
 /* Confetti Layer */
@@ -141,11 +143,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
+  flex-shrink: 0;
   z-index: 10;
-  padding: 6px 10px;
-  border-radius: 18px;
+  padding: clamp(4px, 0.7vh, 7px) 10px;
+  border-radius: 16px;
   background: rgba(255, 253, 247, 0.92);
   border: 2px solid #E8D5B4;
   box-shadow: var(--shadow-soft);
@@ -197,14 +200,14 @@ body {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 40px;
-  padding: 7px 13px;
+  min-height: clamp(32px, 5.2vh, 40px);
+  padding: clamp(4px, 0.7vh, 7px) clamp(9px, 1.2vw, 13px);
   border-radius: var(--radius-pill);
   border: 1.5px solid #DFCCB0;
   background: #FFFFFF;
   color: var(--ink-primary);
   font-family: inherit;
-  font-size: 0.92rem;
+  font-size: clamp(0.84rem, min(1.3vw, 2vh), 0.94rem);
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.18s var(--ease-out-expo), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
@@ -240,7 +243,7 @@ body {
 }
 
 .ctrl-btn-icon {
-  width: 40px;
+  width: clamp(32px, 5.2vh, 40px);
   padding: 0;
 }
 
@@ -248,7 +251,7 @@ body {
 .mode-switch {
   display: inline-flex;
   align-items: center;
-  padding: 3px;
+  padding: 2px;
   border-radius: var(--radius-pill);
   background: #F3E8D3;
   border: 1.5px solid #DFCBB0;
@@ -257,15 +260,15 @@ body {
 .mode-switch-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 34px;
-  padding: 5px 12px;
+  gap: 5px;
+  min-height: clamp(28px, 4.4vh, 34px);
+  padding: clamp(3px, 0.5vh, 5px) clamp(9px, 1.1vw, 12px);
   border: none;
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--ink-secondary);
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: clamp(0.82rem, min(1.25vw, 1.9vh), 0.9rem);
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
@@ -311,18 +314,23 @@ body {
   width: 100%;
   max-width: 1120px;
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin: 10px 0 4px;
+  margin: 0;
   z-index: 5;
 }
 
 .wood-frame {
   position: relative;
   width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   border-radius: var(--radius-board);
-  padding: clamp(10px, 1.4vw, 15px);
+  padding: clamp(7px, 1.1vh, 14px);
   background:
     linear-gradient(155deg, #E2AA69 0%, #C68542 46%, #A5692D 100%);
   box-shadow: var(--shadow-board);
@@ -341,6 +349,10 @@ body {
 .paper-surface {
   position: relative;
   width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   background: var(--paper-bg);
   border-radius: calc(var(--radius-board) - 8px);
   box-shadow: inset 0 2px 10px rgba(114, 72, 26, 0.12);
@@ -356,15 +368,21 @@ body {
 }
 
 .screen.is-visible {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
 }
 
 .menu-layout {
+  flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-columns: minmax(210px, 280px) 1fr;
-  gap: clamp(16px, 2.5vw, 32px);
+  grid-template-columns: minmax(180px, 270px) 1fr;
+  gap: clamp(14px, 2.4vw, 32px);
   align-items: center;
-  padding: clamp(20px, 3vw, 34px) clamp(20px, 3.2vw, 38px);
+  padding: clamp(12px, 2.4vh, 32px) clamp(16px, 3vw, 38px);
 }
 
 .menu-mascot-col {
@@ -372,15 +390,30 @@ body {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .mascot-stage-img {
-  width: clamp(195px, 24vw, 272px);
+  width: clamp(150px, min(22vw, 42vh), 268px);
   height: auto;
   object-fit: contain;
   mix-blend-mode: multiply;
   animation: mascotFloat 3.6s ease-in-out infinite;
+  cursor: pointer;
+}
+
+.mascot-stage-img.is-speaking,
+.mascot-mini.is-speaking {
+  animation: bunnyTalk 0.42s ease-in-out infinite;
+}
+
+@keyframes bunnyTalk {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.04);
+  }
 }
 
 @keyframes mascotFloat {
@@ -430,7 +463,7 @@ body {
 
 .menu-title {
   margin: 0;
-  font-size: clamp(2rem, 3.8vw, 2.9rem);
+  font-size: clamp(1.65rem, min(3.4vw, 5.2vh), 2.85rem);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -465,7 +498,7 @@ body {
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  padding: 16px 18px;
+  padding: clamp(10px, 1.8vh, 16px) clamp(12px, 1.8vw, 18px);
   border-radius: var(--radius-card);
   border: 2px solid #E8DBC4;
   background: #FFFFFF;
@@ -502,14 +535,14 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 78px;
-  height: 60px;
-  padding: 0 14px;
-  border-radius: 14px;
+  min-width: clamp(64px, 7.2vw, 78px);
+  height: clamp(44px, 7.6vh, 60px);
+  padding: 0 12px;
+  border-radius: 13px;
   background: var(--pack-soft, #FCE8E5);
   color: var(--pack-color, var(--accent-coral));
   font-family: 'Andika', 'Fredoka', sans-serif;
-  font-size: 1.62rem;
+  font-size: clamp(1.2rem, min(2vw, 3.2vh), 1.62rem);
   font-weight: 700;
   border: 2px solid color-mix(in srgb, var(--pack-color, #E04F3E) 32%, transparent);
   flex-shrink: 0;
@@ -521,7 +554,7 @@ body {
 
 .pack-name {
   display: block;
-  font-size: 1.48rem;
+  font-size: clamp(1.1rem, min(1.9vw, 2.9vh), 1.48rem);
   font-weight: 700;
   color: var(--ink-primary);
   line-height: 1.2;
@@ -568,8 +601,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 12px 22px 10px;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: clamp(5px, 1vh, 11px) clamp(14px, 2vw, 22px);
   border-bottom: 2px dashed var(--paper-line);
   background: linear-gradient(180deg, #FFFDF8 0%, #FDF8EC 100%);
 }
@@ -582,7 +616,7 @@ body {
 
 .board-heading {
   margin: 0;
-  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+  font-size: clamp(1.12rem, min(2.3vw, 3.3vh), 1.9rem);
   font-weight: 700;
   color: var(--ink-primary);
   letter-spacing: -0.015em;
@@ -625,12 +659,12 @@ body {
 
 .mascot-bubble {
   position: relative;
-  padding: 8px 16px;
+  padding: clamp(4px, 0.7vh, 8px) clamp(10px, 1.4vw, 16px);
   border-radius: 14px;
   background: #FFFFFF;
   border: 1.5px solid #E5D4B8;
   color: var(--ink-primary);
-  font-size: 1.05rem;
+  font-size: clamp(0.84rem, min(1.4vw, 2.05vh), 1.05rem);
   font-weight: 600;
   box-shadow: 0 3px 8px rgba(74, 43, 14, 0.07);
   transition: transform 0.22s var(--ease-bounce), background-color 0.2s ease, border-color 0.2s ease;
@@ -650,11 +684,12 @@ body {
 }
 
 .mascot-mini {
-  width: 58px;
-  height: 58px;
+  width: clamp(36px, 6.4vh, 56px);
+  height: clamp(36px, 6.4vh, 56px);
   object-fit: contain;
   mix-blend-mode: multiply;
   flex-shrink: 0;
+  cursor: pointer;
   transition: transform 0.25s var(--ease-bounce);
 }
 
@@ -679,17 +714,21 @@ body {
 /* Rows Stage + Manual Drawing Canvas Overlay */
 .rows-stage-wrap {
   position: relative;
-  padding: 10px clamp(14px, 2.4vw, 28px) 14px;
-  min-height: 360px;
+  flex: 1;
+  min-height: 0;
+  padding: clamp(5px, 1vh, 12px) clamp(12px, 2.2vw, 26px);
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
 .rows-stage {
+  height: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  justify-content: space-between;
+  gap: clamp(4px, 0.85vh, 9px);
   position: relative;
   z-index: 2;
 }
@@ -716,12 +755,14 @@ body {
 
 /* Individual Syllable Row */
 .syllable-row {
+  flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-columns: auto 34px 1fr;
+  grid-template-columns: auto 32px 1fr;
   align-items: center;
   gap: clamp(8px, 1.5vw, 18px);
-  padding: 8px 14px;
-  border-radius: 16px;
+  padding: clamp(2px, 0.55vh, 8px) clamp(10px, 1.4vw, 14px);
+  border-radius: clamp(12px, 1.8vh, 16px);
   background: rgba(255, 255, 255, 0.72);
   border: 1.5px solid #EFE4CE;
   transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-out-expo);
@@ -735,8 +776,9 @@ body {
 /* Target Syllable Token (Left) */
 .target-token {
   position: relative;
-  width: clamp(82px, 9.2vw, 108px);
-  height: clamp(64px, 7.2vw, 80px);
+  width: clamp(64px, min(8.8vw, 12.6vh), 108px);
+  height: 100%;
+  max-height: clamp(42px, 9.6vh, 78px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -755,7 +797,7 @@ body {
   position: relative;
   z-index: 1;
   font-family: 'Andika', 'Fredoka', sans-serif;
-  font-size: clamp(2.1rem, 3.4vw, 2.85rem);
+  font-size: clamp(1.45rem, min(3.1vw, 5.2vh), 2.8rem);
   font-weight: 700;
   color: var(--ink-primary);
   line-height: 1;
@@ -780,6 +822,7 @@ body {
 
 /* 5 Options Grid */
 .options-row {
+  height: 100%;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(6px, 1.2vw, 14px);
@@ -788,15 +831,16 @@ body {
 
 .syllable-option {
   position: relative;
-  height: clamp(64px, 7.2vw, 80px);
-  border-radius: 16px;
+  height: 100%;
+  max-height: clamp(42px, 9.6vh, 78px);
+  border-radius: clamp(12px, 1.8vh, 16px);
   border: 2px solid transparent;
   background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: 'Andika', 'Fredoka', sans-serif;
-  font-size: clamp(2.05rem, 3.3vw, 2.75rem);
+  font-size: clamp(1.4rem, min(3vw, 5.1vh), 2.7rem);
   font-weight: 700;
   color: var(--ink-primary);
   cursor: pointer;
@@ -905,26 +949,29 @@ body {
    ========================================================================== */
 
 .rows-stage.is-focus-mode {
-  padding: 18px 0;
+  justify-content: center;
+  padding: clamp(6px, 1.4vh, 16px) 0;
 }
 
 .rows-stage.is-focus-mode .syllable-row {
+  flex: 0 1 auto;
   grid-template-columns: 1fr;
   justify-items: center;
-  gap: 22px;
-  padding: 26px 20px;
+  gap: clamp(10px, 2.2vh, 22px);
+  padding: clamp(14px, 2.8vh, 26px) 20px;
   background: #FFFFFF;
   border: 2px solid #EADBC0;
   box-shadow: var(--shadow-soft);
 }
 
 .rows-stage.is-focus-mode .target-token {
-  width: 174px;
-  height: 138px;
+  width: clamp(124px, min(16vw, 24vh), 174px);
+  height: clamp(92px, min(12vw, 18vh), 138px);
+  max-height: none;
 }
 
 .rows-stage.is-focus-mode .target-text {
-  font-size: clamp(3.3rem, 6.2vw, 4.4rem);
+  font-size: clamp(2.4rem, min(5.4vw, 8.2vh), 4.4rem);
 }
 
 .rows-stage.is-focus-mode .row-arrow {
@@ -932,14 +979,16 @@ body {
 }
 
 .rows-stage.is-focus-mode .options-row {
+  height: auto;
   width: 100%;
   max-width: 860px;
   gap: clamp(10px, 2vw, 18px);
 }
 
 .rows-stage.is-focus-mode .syllable-option {
-  height: clamp(94px, 13vw, 126px);
-  font-size: clamp(2.8rem, 5.2vw, 3.85rem);
+  height: clamp(68px, min(11vw, 16vh), 124px);
+  max-height: none;
+  font-size: clamp(2.1rem, min(4.6vw, 7vh), 3.85rem);
   background: #FCF7EB;
   border: 2px solid #ECE0C9;
   border-radius: 20px;
@@ -954,11 +1003,12 @@ body {
    ========================================================================== */
 
 .board-footer {
+  flex-shrink: 0;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 14px;
-  padding: 14px 20px 12px;
+  gap: 10px;
+  padding: clamp(6px, 1.1vh, 14px) clamp(12px, 1.8vw, 20px) clamp(6px, 1.1vh, 12px);
   border-top: 2px solid #F0E4CE;
   background: linear-gradient(180deg, #FDF8EC 0%, #F4E6CC 100%);
   flex-wrap: wrap;
@@ -967,15 +1017,15 @@ body {
 .page-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding-bottom: 4px;
+  gap: 6px;
+  padding-bottom: 3px;
 }
 
 .page-label {
-  font-size: 1.04rem;
+  font-size: clamp(0.88rem, min(1.4vw, 2.1vh), 1.04rem);
   font-weight: 700;
   color: var(--ink-secondary);
-  min-width: 102px;
+  min-width: 92px;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -984,15 +1034,15 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
-  gap: 14px;
+  gap: clamp(8px, 1.4vw, 14px);
   flex-wrap: wrap;
 }
 
 .play-tools-group {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding-bottom: 4px;
+  gap: 6px;
+  padding-bottom: 3px;
   flex-wrap: wrap;
 }
 
@@ -1002,8 +1052,8 @@ body {
   display: inline-flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 0 9px 0;
-  margin-top: 10px;
+  padding: 0 8px 0;
+  margin-top: clamp(2px, 0.5vh, 8px);
 }
 
 .crayon-box-back {
@@ -1011,7 +1061,7 @@ body {
   left: 2px;
   right: 2px;
   bottom: 0;
-  height: 54px;
+  height: clamp(32px, 6.8vh, 54px);
   border-radius: 10px 10px 8px 8px;
   background: linear-gradient(180deg, #6E4520 0%, #523013 100%);
   box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.38);
@@ -1024,14 +1074,14 @@ body {
   display: flex;
   align-items: flex-end;
   gap: 0;
-  padding: 0 3px 6px;
+  padding: 0 3px 4px;
   z-index: 2;
 }
 
 .crayon-btn {
   position: relative;
-  width: 44px;
-  height: 98px;
+  width: clamp(30px, 5.4vh, 44px);
+  height: clamp(62px, 12.2vh, 98px);
   padding: 0;
   margin: 0 -2px;
   border: none;
@@ -1045,7 +1095,7 @@ body {
 }
 
 .crayon-btn:hover:not(.is-selected) {
-  transform: translateY(-10px);
+  transform: translateY(-8px);
   z-index: 3;
 }
 
@@ -1056,16 +1106,16 @@ body {
 
 @keyframes crayonActiveBob {
   0%, 100% {
-    transform: translateY(-18px) rotate(-1.4deg) scale(1.04);
+    transform: translateY(-13px) rotate(-1.4deg) scale(1.04);
   }
   50% {
-    transform: translateY(-24px) rotate(1.6deg) scale(1.05);
+    transform: translateY(-18px) rotate(1.6deg) scale(1.05);
   }
 }
 
 .crayon-btn svg {
-  width: 44px;
-  height: 98px;
+  width: clamp(30px, 5.4vh, 44px);
+  height: clamp(62px, 12.2vh, 98px);
   filter: drop-shadow(0 2px 3px rgba(54, 30, 8, 0.28));
 }
 
@@ -1078,7 +1128,7 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 38px;
+  height: clamp(22px, 4.8vh, 38px);
   border-radius: 6px 6px 11px 11px;
   background:
     linear-gradient(180deg, #F8D47C 0%, #E7B34B 52%, #D19432 100%);
@@ -1108,11 +1158,13 @@ body {
    ========================================================================== */
 
 .celebrate-layout {
+  flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-columns: minmax(200px, 270px) 1fr;
-  gap: clamp(18px, 3vw, 36px);
+  grid-template-columns: minmax(180px, 260px) 1fr;
+  gap: clamp(16px, 2.8vw, 36px);
   align-items: center;
-  padding: clamp(24px, 3.6vw, 42px) clamp(22px, 3.8vw, 44px);
+  padding: clamp(16px, 3vh, 42px) clamp(18px, 3.4vw, 44px);
 }
 
 .celebrate-mascot {
@@ -1291,8 +1343,26 @@ body {
 }
 
 @media (max-width: 640px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
   .classroom-stage {
+    height: auto;
+    max-height: none;
+    min-height: 100dvh;
+    overflow: visible;
     padding: 8px 8px 12px;
+  }
+
+  .wood-frame,
+  .paper-surface,
+  .screen.is-visible {
+    height: auto;
   }
 
   .pack-grid {
