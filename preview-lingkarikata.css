@@ -31,41 +31,43 @@
 
 /* Target Card: Cow SVG icon + word "sapi" + pulsing sound wave */
 .lingkarikata .lk-target {
-  left: 4.5%;
+  left: 4%;
   top: 50%;
-  width: 34%;
-  height: 52%;
+  width: 32%;
+  height: 46%;
   transform: translateY(-50%);
-  border-radius: 2.8cqw;
+  border-radius: 2.6cqw;
   background: #fdeae5;
   border: 0.65cqw solid #e4573d;
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  padding-left: 34%;
+  justify-content: center;
+  padding-left: 11.5%;
+  padding-right: 1.5%;
+  white-space: nowrap;
   color: #2b1f18;
   font-family: ui-rounded, "Fredoka", "Trebuchet MS", sans-serif;
   font-weight: 800;
-  font-size: 5.1cqw;
+  font-size: 4.9cqw;
   line-height: 1;
 }
 
 .lingkarikata .lk-cow {
   left: 7%;
   top: 50%;
-  width: 27%;
+  width: 30%;
   aspect-ratio: 1;
   transform: translateY(-50%);
   border-radius: 1.8cqw;
   background-color: #fffdf7;
-  background-size: 86% 86%;
+  background-size: 88% 88%;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cpath d='M16 20c-5-2-8-6-7-10 3 1 6 3 9 6' fill='%23F2D0A4' stroke='%233A281E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M48 20c5-2 8-6 7-10-3 1-6 3-9 6' fill='%23F2D0A4' stroke='%233A281E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='16' y='16' width='32' height='34' rx='15' fill='%23FFF8EE' stroke='%233A281E' stroke-width='2.6'/%3E%3Cpath d='M35 17c5 1 11 5 12 11-5 2-10-1-12-5-1-2-1-4 0-6z' fill='%234A3B32'/%3E%3Ccircle cx='25' cy='30' r='2.8' fill='%233A281E'/%3E%3Ccircle cx='39' cy='30' r='2.8' fill='%233A281E'/%3E%3Crect x='18' y='36' width='28' height='16' rx='8' fill='%23F9B8C2' stroke='%233A281E' stroke-width='2.6'/%3E%3Ccircle cx='26' cy='43' r='2.1' fill='%238C4852'/%3E%3Ccircle cx='38' cy='43' r='2.1' fill='%238C4852'/%3E%3C/svg%3E");
 }
 
 .lingkarikata .lk-wave {
   right: -11%;
-  top: -16%;
+  top: -18%;
   width: 24%;
   aspect-ratio: 1;
   background-size: contain;
@@ -74,9 +76,9 @@
 }
 
 .lingkarikata .lk-arrow {
-  left: 40%;
+  left: 37%;
   top: 50%;
-  width: 7%;
+  width: 6.5%;
   height: 20%;
   transform: translateY(-50%);
   background-size: contain;
@@ -85,13 +87,14 @@
 
 .lingkarikata .lk-opt {
   top: 50%;
-  width: 17.5%;
+  width: 16%;
   height: 44%;
   transform: translateY(-50%);
+  white-space: nowrap;
   color: #2b1f18;
   font-family: ui-rounded, "Fredoka", "Trebuchet MS", sans-serif;
   font-weight: 800;
-  font-size: 4.8cqw;
+  font-size: 4.5cqw;
   line-height: 1;
   display: flex;
   align-items: center;
@@ -99,22 +102,22 @@
 }
 
 .lingkarikata .lk-opt-1 {
-  left: 47.5%;
+  left: 44%;
 }
 
 .lingkarikata .lk-opt-2 {
-  left: 64.5%;
+  left: 63.5%;
 }
 
 .lingkarikata .lk-opt-3 {
-  left: 81.5%;
+  left: 82.5%;
 }
 
 .lingkarikata .lk-loop {
   left: 61.5%;
-  top: 21%;
-  width: 23.5%;
-  height: 58%;
+  top: 23%;
+  width: 20%;
+  height: 54%;
   background-size: 100% 100%;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 72' fill='none'%3E%3Cpath d='M24 14 C 50 3, 94 8, 100 31 C 106 54, 78 66, 48 65 C 18 64, 5 49, 11 29 C 15 14, 38 8, 58 10' stroke='%232589bd' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   opacity: 1;
@@ -127,7 +130,7 @@
 }
 
 .lingkarikata .lk-star-1 {
-  left: 80%;
+  left: 78.5%;
   top: 13%;
   width: 8.5%;
   aspect-ratio: 1;
@@ -135,7 +138,7 @@
 
 .lingkarikata .lk-star-2 {
   left: 59%;
-  top: 66%;
+  top: 67%;
   width: 6.2%;
   aspect-ratio: 1;
 }
