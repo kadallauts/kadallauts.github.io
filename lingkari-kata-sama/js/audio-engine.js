@@ -181,7 +181,7 @@
 
     preloadPackWords(words) {
       if (!Array.isArray(words)) return;
-      this.preloadUrls(words.map((w) => `assets/audio/words/${w}.mp3`));
+      this.preloadUrls(words.map((w) => `assets/audio/words/${w}.mp3?v=2`));
     }
 
     // ==================== BGM ENGINE ====================
@@ -469,7 +469,7 @@
 
       const src =
         (this.voiceMap && this.voiceMap.words && this.voiceMap.words[word]) ||
-        (this.useElevenLabsFiles ? `assets/audio/words/${word}.mp3` : null);
+        (this.useElevenLabsFiles ? `assets/audio/words/${word}.mp3?v=2` : null);
 
       this._playVoiceWithFallback(src, word, onStart, onEnd);
     }
