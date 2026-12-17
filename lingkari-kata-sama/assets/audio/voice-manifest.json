@@ -1,0 +1,66 @@
+{
+  "description": "Manifest berkas narasi & pengucapan kata ElevenLabs (aktif dan tersinkron di js/audio-engine.js).",
+  "provider": "ElevenLabs",
+  "voice": "Kak Ceria - Cute Kids Storyteller (d15jrIAARvF899pDoC6T)",
+  "model": "eleven_multilingual_v2",
+  "language": "id-ID",
+  "prompts": {
+    "menu-hello": {
+      "file": "assets/audio/voice/menu-hello.mp3",
+      "text": "Halo teman kecil! Aku Kiko. Ayo pilih gambarnya untuk mulai bermain!"
+    },
+    "intro": {
+      "file": "assets/audio/voice/intro.mp3",
+      "text": "Ayo cari dan lingkari kata yang sama ya!"
+    },
+    "correct": [
+      { "file": "assets/audio/voice/correct-1.mp3", "text": "Hebat!" },
+      { "file": "assets/audio/voice/correct-2.mp3", "text": "Pintar sekali!" },
+      { "file": "assets/audio/voice/correct-3.mp3", "text": "Wah, benar!" }
+    ],
+    "try-again": {
+      "file": "assets/audio/voice/try-again.mp3",
+      "text": "Ups, coba lihat lagi ya!"
+    },
+    "page-done": {
+      "file": "assets/audio/voice/page-done.mp3",
+      "text": "Asyik! Lanjut ke halaman berikutnya ya!"
+    },
+    "celebrate": {
+      "file": "assets/audio/voice/celebrate.mp3",
+      "text": "Horee! Kamu hebat sekali! Semua kata sudah berhasil dilingkari!"
+    }
+  },
+  "words": [
+    { "word": "sapi", "file": "assets/audio/words/sapi.mp3", "text": "Sapi!" },
+    { "word": "kuda", "file": "assets/audio/words/kuda.mp3", "text": "Kuda!" },
+    { "word": "rusa", "file": "assets/audio/words/rusa.mp3", "text": "Rusa!" },
+    { "word": "kera", "file": "assets/audio/words/kera.mp3", "text": "Kera!" },
+    { "word": "cumi", "file": "assets/audio/words/cumi.mp3", "text": "Cumi!" },
+    { "word": "lele", "file": "assets/audio/words/lele.mp3", "text": "Lele!" },
+    { "word": "naga", "file": "assets/audio/words/naga.mp3", "text": "Naga!" },
+    { "word": "batu", "file": "assets/audio/words/batu.mp3", "text": "Batu!" },
+    { "word": "kayu", "file": "assets/audio/words/kayu.mp3", "text": "Kayu!" },
+    { "word": "padi", "file": "assets/audio/words/padi.mp3", "text": "Padi!" },
+    { "word": "roti", "file": "assets/audio/words/roti.mp3", "text": "Roti!" },
+    { "word": "susu", "file": "assets/audio/words/susu.mp3", "text": "Susu!" },
+    { "word": "keju", "file": "assets/audio/words/keju.mp3", "text": "Keju!" },
+    { "word": "sate", "file": "assets/audio/words/sate.mp3", "text": "Sate!" },
+    { "word": "soto", "file": "assets/audio/words/soto.mp3", "text": "Soto!" },
+    { "word": "gula", "file": "assets/audio/words/gula.mp3", "text": "Gula!" },
+    { "word": "tahu", "file": "assets/audio/words/tahu.mp3", "text": "Tahu!" },
+    { "word": "sawi", "file": "assets/audio/words/sawi.mp3", "text": "Sawi!" },
+    { "word": "kopi", "file": "assets/audio/words/kopi.mp3", "text": "Kopi!" },
+    { "word": "madu", "file": "assets/audio/words/madu.mp3", "text": "Madu!" },
+    { "word": "topi", "file": "assets/audio/words/topi.mp3", "text": "Topi!" },
+    { "word": "dasi", "file": "assets/audio/words/dasi.mp3", "text": "Dasi!" },
+    { "word": "pita", "file": "assets/audio/words/pita.mp3", "text": "Pita!" },
+    { "word": "palu", "file": "assets/audio/words/palu.mp3", "text": "Palu!" },
+    { "word": "roda", "file": "assets/audio/words/roda.mp3", "text": "Roda!" },
+    { "word": "tali", "file": "assets/audio/words/tali.mp3", "text": "Tali!" },
+    { "word": "kaca", "file": "assets/audio/words/kaca.mp3", "text": "Kaca!" },
+    { "word": "kaki", "file": "assets/audio/words/kaki.mp3", "text": "Kaki!" },
+    { "word": "gigi", "file": "assets/audio/words/gigi.mp3", "text": "Gigi!" },
+    { "word": "jari", "file": "assets/audio/words/jari.mp3", "text": "Jari!" }
+  ]
+}

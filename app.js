@@ -42,6 +42,7 @@
     ["/kebun-angka/", "counting"],
     ["/peralatan-berkebun-ayah/", "garage"],
     ["/papan-krayon-suku-kata/", "sukukata"],
+    ["/lingkari-kata-sama/", "lingkarikata"],
     ["/invoice-invoicean/", "invoice"]
   ]);
   // Semua kartu (media dan tools) dibuka di dalam frame yuksinau.
@@ -84,7 +85,7 @@
       picture.classList.add("garden");
       picture.append($(cover).content.cloneNode(true));
     }
-    else if ((cover === "garage" || cover === "sukukata") && $(cover)) {
+    else if ((cover === "garage" || cover === "sukukata" || cover === "lingkarikata") && $(cover)) {
       picture.append($(cover).content.cloneNode(true));
     }
     else if (item.sampul && /^\/(?:[a-z0-9-]+\/sampul-yuksinau|sampul\/[a-z0-9-]+)\.webp(?:\?v=[a-f0-9]+)?$/.test(item.sampul)) {

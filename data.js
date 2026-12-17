@@ -1,5 +1,28 @@
 var ITEMS = [
   {
+    "judul": "Lingkari Kata yang Sama",
+    "deskripsi": "Cari dan lingkari kata sederhana bersama Kiko si kucing oranye. Dilengkapi suara Kak Ceria, ikon gambar, mode coret krayon dan ketuk.",
+    "url": "/lingkari-kata-sama/",
+    "hitungMain": true,
+    "jenis": "media",
+    "tags": [
+      "usia:3-5",
+      "usia:6-8",
+      "jenjang:paud",
+      "jenjang:sd",
+      "topik:literasi",
+      "topik:membaca",
+      "kata-kunci:kata",
+      "kata-kunci:membaca",
+      "kata-kunci:krayon",
+      "kata-kunci:lingkari",
+      "kata-kunci:paud",
+      "kata-kunci:tk"
+    ],
+    "ikon": "",
+    "tanggal": "2026-12-17"
+  },
+  {
     "judul": "Papan Krayon Suku Kata",
     "deskripsi": "Cari dan lingkari suku kata yang sama dengan krayon warna-warni. Belajar seri ba, da, ka, la, na, pa, ra, sa dengan mode coret lingkaran atau ketuk.",
     "url": "/papan-krayon-suku-kata/",

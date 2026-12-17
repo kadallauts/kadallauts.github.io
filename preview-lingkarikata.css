@@ -1,0 +1,406 @@
+.lingkarikata {
+  background-color: #f4e6cf;
+}
+
+.lingkarikata .lk-bg {
+  inset: 0;
+  background-image: url("/lingkari-kata-sama/assets/images/bg-playroom.jpg");
+  background-size: cover;
+  background-position: center bottom;
+}
+
+.lingkarikata .lk-board {
+  left: 26%;
+  top: 13%;
+  width: 70%;
+  height: 65%;
+  border-radius: 3.4cqw;
+  padding: 2cqw;
+  box-sizing: border-box;
+  background: linear-gradient(155deg, #ecc084 0%, #c98944 55%, #8b5220 100%);
+  border: 0.45cqw solid #7e491b;
+  box-shadow: 0 2.4cqw 5cqw rgba(74, 43, 14, 0.28);
+}
+
+.lingkarikata .lk-paper {
+  inset: 2cqw;
+  border-radius: 1.8cqw;
+  background: #fffdf7;
+  box-shadow: inset 0 0.5cqw 1.6cqw rgba(114, 72, 26, 0.12);
+}
+
+/* Target Card: Cow SVG icon + word "sapi" + pulsing sound wave */
+.lingkarikata .lk-target {
+  left: 4.5%;
+  top: 50%;
+  width: 34%;
+  height: 52%;
+  transform: translateY(-50%);
+  border-radius: 2.8cqw;
+  background: #fdeae5;
+  border: 0.65cqw solid #e4573d;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 34%;
+  color: #2b1f18;
+  font-family: ui-rounded, "Fredoka", "Trebuchet MS", sans-serif;
+  font-weight: 800;
+  font-size: 5.1cqw;
+  line-height: 1;
+}
+
+.lingkarikata .lk-cow {
+  left: 7%;
+  top: 50%;
+  width: 27%;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 1.8cqw;
+  background-color: #fffdf7;
+  background-size: 86% 86%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cpath d='M16 20c-5-2-8-6-7-10 3 1 6 3 9 6' fill='%23F2D0A4' stroke='%233A281E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M48 20c5-2 8-6 7-10-3 1-6 3-9 6' fill='%23F2D0A4' stroke='%233A281E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='16' y='16' width='32' height='34' rx='15' fill='%23FFF8EE' stroke='%233A281E' stroke-width='2.6'/%3E%3Cpath d='M35 17c5 1 11 5 12 11-5 2-10-1-12-5-1-2-1-4 0-6z' fill='%234A3B32'/%3E%3Ccircle cx='25' cy='30' r='2.8' fill='%233A281E'/%3E%3Ccircle cx='39' cy='30' r='2.8' fill='%233A281E'/%3E%3Crect x='18' y='36' width='28' height='16' rx='8' fill='%23F9B8C2' stroke='%233A281E' stroke-width='2.6'/%3E%3Ccircle cx='26' cy='43' r='2.1' fill='%238C4852'/%3E%3Ccircle cx='38' cy='43' r='2.1' fill='%238C4852'/%3E%3C/svg%3E");
+}
+
+.lingkarikata .lk-wave {
+  right: -11%;
+  top: -16%;
+  width: 24%;
+  aspect-ratio: 1;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23e4573d' stroke-width='2.8' stroke-linecap='round'%3E%3Cpath d='M10 10a6 6 0 0 1 0 8'/%3E%3Cpath d='M15 6.5a11 11 0 0 1 0 15'/%3E%3C/svg%3E");
+  opacity: 0.9;
+}
+
+.lingkarikata .lk-arrow {
+  left: 40%;
+  top: 50%;
+  width: 7%;
+  height: 20%;
+  transform: translateY(-50%);
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 20' fill='none' stroke='%23937c6b' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10 H26'/%3E%3Cpath d='M20 4 L27 10 L20 16'/%3E%3C/svg%3E");
+}
+
+.lingkarikata .lk-opt {
+  top: 50%;
+  width: 17.5%;
+  height: 44%;
+  transform: translateY(-50%);
+  color: #2b1f18;
+  font-family: ui-rounded, "Fredoka", "Trebuchet MS", sans-serif;
+  font-weight: 800;
+  font-size: 4.8cqw;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lingkarikata .lk-opt-1 {
+  left: 47.5%;
+}
+
+.lingkarikata .lk-opt-2 {
+  left: 64.5%;
+}
+
+.lingkarikata .lk-opt-3 {
+  left: 81.5%;
+}
+
+.lingkarikata .lk-loop {
+  left: 61.5%;
+  top: 21%;
+  width: 23.5%;
+  height: 58%;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 72' fill='none'%3E%3Cpath d='M24 14 C 50 3, 94 8, 100 31 C 106 54, 78 66, 48 65 C 18 64, 5 49, 11 29 C 15 14, 38 8, 58 10' stroke='%232589bd' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  opacity: 1;
+}
+
+.lingkarikata .lk-star {
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f2b705'%3E%3Cpath d='M12 2.2l2.8 5.7 6.3.9-4.5 4.4 1.1 6.3L12 16.5l-5.7 3 1.1-6.3-4.5-4.4 6.3-.9L12 2.2z'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 0.4cqw 0.7cqw rgba(168, 114, 0, 0.35));
+}
+
+.lingkarikata .lk-star-1 {
+  left: 80%;
+  top: 13%;
+  width: 8.5%;
+  aspect-ratio: 1;
+}
+
+.lingkarikata .lk-star-2 {
+  left: 59%;
+  top: 66%;
+  width: 6.2%;
+  aspect-ratio: 1;
+}
+
+.lingkarikata .lk-pen {
+  left: 74%;
+  top: 22%;
+  width: 8.2%;
+  height: 29%;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 92' fill='none'%3E%3Cpath d='M13 4 C14.6 1.8, 19.4 1.8, 21 4 L30.5 26 L3.5 26 Z' fill='%232589bd' stroke='%2314557a' stroke-width='2' stroke-linejoin='round'/%3E%3Crect x='2' y='25' width='30' height='64' rx='4' fill='%232589bd' stroke='%2314557a' stroke-width='2'/%3E%3Crect x='3' y='35' width='28' height='40' fill='%23fffbf0' fill-opacity='.86'/%3E%3Crect x='3' y='40' width='28' height='4.5' fill='%2314557a' fill-opacity='.75'/%3E%3Crect x='3' y='66' width='28' height='4.5' fill='%2314557a' fill-opacity='.75'/%3E%3Cellipse cx='17' cy='55' rx='6.2' ry='7' fill='%232589bd'/%3E%3C/svg%3E");
+  transform-origin: 50% 10%;
+  transform: rotate(220deg);
+  filter: drop-shadow(0 0.8cqw 1.4cqw rgba(74, 43, 14, 0.28));
+}
+
+/* Kiko Orange Tabby Kitten Medallion Badge */
+.lingkarikata .lk-cat-wrap {
+  left: 1.5%;
+  bottom: 3.5%;
+  width: 24.5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: #fffdf7;
+  border: 0.75cqw solid #ecc084;
+  box-shadow: 0 1.4cqw 2.8cqw rgba(64, 34, 12, 0.28);
+  overflow: hidden;
+  transform-origin: 50% 88%;
+}
+
+.lingkarikata .lk-cat {
+  inset: -4%;
+  background-image: url("/lingkari-kata-sama/assets/images/mascot-play.jpg");
+  background-size: 94% 94%;
+  background-position: center 54%;
+  mix-blend-mode: multiply;
+}
+
+/* Mini Crayon Box Holder */
+.lingkarikata .lk-box {
+  right: 3.5%;
+  bottom: 3%;
+  width: 20%;
+  height: 27%;
+}
+
+.lingkarikata .lk-c {
+  bottom: 24%;
+  width: 22%;
+  height: 70%;
+  border-radius: 1.4cqw 1.4cqw 0.6cqw 0.6cqw;
+  border: 0.35cqw solid rgba(64, 34, 12, 0.36);
+  box-sizing: border-box;
+}
+
+.lingkarikata .lk-c::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 28%;
+  height: 36%;
+  background: rgba(255, 251, 240, 0.78);
+  border-top: 0.4cqw solid rgba(64, 34, 12, 0.3);
+  border-bottom: 0.4cqw solid rgba(64, 34, 12, 0.3);
+}
+
+.lingkarikata .lk-c1 {
+  left: 7%;
+  background: #e4573d;
+}
+
+.lingkarikata .lk-c2 {
+  left: 28%;
+  background: #2589bd;
+  transform: translateY(-16%);
+}
+
+.lingkarikata .lk-c3 {
+  left: 49%;
+  background: #3a9d58;
+}
+
+.lingkarikata .lk-c4 {
+  left: 70%;
+  background: #e68a1e;
+}
+
+.lingkarikata .lk-box-front {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 52%;
+  border-radius: 1cqw 1cqw 2cqw 2cqw;
+  background: linear-gradient(180deg, #f4ca74 0%, #dfaa49 60%, #c88d2c 100%);
+  border: 0.45cqw solid #9b641d;
+  box-shadow: 0 0.8cqw 1.8cqw rgba(74, 43, 14, 0.24);
+}
+
+.alive .lk-cat-wrap,
+.alive .lk-board {
+  transition: scale 0.32s ease, translate 0.28s ease-out;
+}
+
+.tilted .lk-cat-wrap {
+  scale: 1.07;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lingkarikata .lk-cat-wrap {
+    animation: lk-cat-cheer 5.8s ease-in-out infinite;
+  }
+
+  .lingkarikata .lk-wave {
+    animation: lk-wave-pulse 5.8s ease-in-out infinite;
+  }
+
+  .lingkarikata .lk-pen {
+    animation: lk-pen-circle 5.8s ease-in-out infinite;
+  }
+
+  .lingkarikata .lk-loop {
+    animation: lk-loop-reveal 5.8s ease-in-out infinite;
+  }
+
+  .lingkarikata .lk-star-1 {
+    animation: lk-star-pop 5.8s ease-out infinite;
+  }
+
+  .lingkarikata .lk-star-2 {
+    animation: lk-star-pop-b 5.8s ease-out infinite;
+  }
+
+  .lingkarikata .lk-c2 {
+    animation: lk-crayon-bob 2.3s ease-in-out infinite;
+  }
+}
+
+@keyframes lk-cat-cheer {
+  0%, 48%, 74%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  12% {
+    transform: translateY(-2.5%) rotate(-2deg);
+  }
+  58% {
+    transform: translateY(-7.5%) rotate(2.5deg) scale(1.04);
+  }
+  66% {
+    transform: translateY(-1%) rotate(-1.2deg);
+  }
+}
+
+@keyframes lk-wave-pulse {
+  0%, 24%, 100% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  6%, 16% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  11% {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes lk-pen-circle {
+  0%, 10% {
+    transform: translate(-18%, 22%) rotate(216deg);
+    opacity: 0.88;
+  }
+  18% {
+    transform: translate(-40%, 44%) rotate(224deg);
+    opacity: 1;
+  }
+  27% {
+    transform: translate(-100%, 104%) rotate(232deg);
+  }
+  36% {
+    transform: translate(-20%, 152%) rotate(218deg);
+  }
+  45% {
+    transform: translate(48%, 100%) rotate(208deg);
+  }
+  53% {
+    transform: translate(-8%, 36%) rotate(220deg);
+  }
+  64%, 84% {
+    transform: translate(60%, 12%) rotate(204deg);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate(-18%, 22%) rotate(216deg);
+    opacity: 0.88;
+  }
+}
+
+@keyframes lk-loop-reveal {
+  0%, 16% {
+    opacity: 0;
+    clip-path: polygon(50% 50%, 50% 0%, 50% 0%, 50% 0%, 50% 0%, 50% 0%);
+    transform: scale(0.96);
+  }
+  26% {
+    opacity: 1;
+    clip-path: polygon(50% 50%, 50% 0%, 0% 0%, 0% 55%, 0% 55%, 0% 55%);
+    transform: scale(1);
+  }
+  36% {
+    opacity: 1;
+    clip-path: polygon(50% 50%, 50% 0%, 0% 0%, 0% 100%, 60% 100%, 60% 100%);
+  }
+  46% {
+    opacity: 1;
+    clip-path: polygon(50% 50%, 50% 0%, 0% 0%, 0% 100%, 100% 100%, 100% 35%);
+  }
+  53%, 84% {
+    opacity: 1;
+    clip-path: polygon(50% 50%, 50% 0%, 0% 0%, 0% 100%, 100% 100%, 100% 0%);
+    transform: scale(1.03);
+  }
+  93%, 100% {
+    opacity: 0;
+    clip-path: polygon(50% 50%, 50% 0%, 0% 0%, 0% 100%, 100% 100%, 100% 0%);
+    transform: scale(0.98);
+  }
+}
+
+@keyframes lk-star-pop {
+  0%, 51%, 87%, 100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-35deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.25) rotate(12deg);
+  }
+  70%, 81% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes lk-star-pop-b {
+  0%, 55%, 87%, 100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(30deg);
+  }
+  64% {
+    opacity: 1;
+    transform: scale(1.2) rotate(-10deg);
+  }
+  73%, 81% {
+    opacity: 0.95;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes lk-crayon-bob {
+  0%, 100% {
+    transform: translateY(-14%) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-26%) rotate(1.5deg);
+  }
+}
