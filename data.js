@@ -1,5 +1,28 @@
 var ITEMS = [
   {
+    "judul": "Peralatan Memasak Ibu",
+    "deskripsi": "Bantu Ibu membuka lemari, laci, dan tudung saji di dapur untuk mencari enam alat memasak lalu kenali nama dan fungsinya.",
+    "url": "/peralatan-memasak-ibu/",
+    "hitungMain": true,
+    "jenis": "media",
+    "tags": [
+      "usia:3-5",
+      "usia:6-8",
+      "jenjang:paud",
+      "jenjang:sd",
+      "topik:sains",
+      "topik:kosakata",
+      "kata-kunci:memasak",
+      "kata-kunci:alat-dapur",
+      "kata-kunci:dapur",
+      "kata-kunci:mencari-benda",
+      "kata-kunci:paud",
+      "kata-kunci:tk"
+    ],
+    "ikon": "",
+    "tanggal": "2026-12-17"
+  },
+  {
     "judul": "Lingkari Kata yang Sama",
     "deskripsi": "Cari dan lingkari kata sederhana bersama Kiko si kucing oranye. Dilengkapi suara Kak Ceria, ikon gambar, mode coret krayon dan ketuk.",
     "url": "/lingkari-kata-sama/",

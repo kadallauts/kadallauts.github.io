@@ -1,0 +1,241 @@
+.dapur {
+  background-color: #efe2cb;
+  perspective: 36rem;
+}
+
+.dapur .dp-bg {
+  inset: 0;
+  background-image: url("/peralatan-memasak-ibu/assets/kitchen-bg.jpg");
+  background-size: cover;
+  background-position: 56% center;
+}
+
+/* Interactive Peek-a-Boo Sage Cabinet revealing Panci */
+.dapur .dp-cab {
+  left: 31%;
+  top: 13%;
+  width: 28%;
+  height: 44%;
+  border-radius: 2.2cqw;
+  background: radial-gradient(ellipse at 50% 44%, #725036 0%, #4d321f 100%);
+  border: 0.55cqw solid #4a301d;
+  box-sizing: border-box;
+  box-shadow: 0 1.4cqw 3cqw rgba(58, 34, 12, 0.28);
+  perspective: 24rem;
+}
+
+.dapur .dp-panci {
+  left: 14%;
+  top: 14%;
+  width: 72%;
+  height: 72%;
+  background-image: url("/peralatan-memasak-ibu/assets/tool-panci.png");
+  background-size: contain;
+  filter: drop-shadow(0 0.6cqw 1.2cqw rgba(34, 18, 6, 0.35));
+}
+
+.dapur .dp-door {
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: linear-gradient(160deg, #cfe2d0 0%, #a5c3a8 65%, #89ad8d 100%);
+  border: 0.45cqw solid #4a301d;
+  box-sizing: border-box;
+}
+
+.dapur .dp-door-l {
+  left: 0;
+  border-radius: 1.6cqw 0.4cqw 0.4cqw 1.6cqw;
+  transform-origin: left center;
+  transform: rotateY(-112deg);
+}
+
+.dapur .dp-door-r {
+  right: 0;
+  border-radius: 0.4cqw 1.6cqw 1.6cqw 0.4cqw;
+  transform-origin: right center;
+  transform: rotateY(112deg);
+}
+
+.dapur .dp-door::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 16%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e8b54f;
+  border: 0.32cqw solid #4a301d;
+  transform: translateY(-50%);
+}
+
+.dapur .dp-door-l::after { right: 12%; }
+.dapur .dp-door-r::after { left: 12%; }
+
+/* Countertop Tudung Saji lifting to reveal Wajan */
+.dapur .dp-spot2 {
+  left: 60%;
+  top: 47%;
+  width: 26%;
+  height: 30%;
+}
+
+.dapur .dp-wajan {
+  left: 8%;
+  bottom: 6%;
+  width: 84%;
+  height: 76%;
+  background-image: url("/peralatan-memasak-ibu/assets/tool-wajan.png");
+  background-size: contain;
+  filter: drop-shadow(0 0.6cqw 1.1cqw rgba(34, 18, 6, 0.3));
+}
+
+.dapur .dp-dome {
+  left: 4%;
+  right: 4%;
+  bottom: 4%;
+  height: 74%;
+  border-radius: 52% 52% 14% 14% / 88% 88% 14% 14%;
+  border: 0.5cqw solid #4a301d;
+  box-sizing: border-box;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.18) 0 1.4cqw, transparent 1.4cqw 2.8cqw),
+    linear-gradient(180deg, #f6a98f 0%, #df7a5e 70%, #c66146 100%);
+  transform-origin: left bottom;
+  transform: translate(-10%, -56%) rotate(-20deg);
+  opacity: 0.92;
+}
+
+.dapur .dp-dome::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -18%;
+  width: 24%;
+  height: 22%;
+  transform: translateX(-50%);
+  border-radius: 999px 999px 0.5cqw 0.5cqw;
+  background: #f4d29a;
+  border: 0.45cqw solid #4a301d;
+}
+
+/* Ibu Berhijab Transparent Cutout (Sister Match to Garasi Ayah!) */
+.dapur .dp-ibu {
+  left: 0.5%;
+  bottom: -2%;
+  width: 33%;
+  height: 82%;
+  background-image: url("/peralatan-memasak-ibu/assets/ibu.png");
+  background-size: contain;
+  background-position: center bottom;
+  filter: drop-shadow(0 1cqw 1.8cqw rgba(58, 34, 12, 0.30));
+  transform-origin: 50% 94%;
+}
+
+/* Golden Sparkle Stars */
+.dapur .dp-star {
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f2b705'%3E%3Cpath d='M12 2.2l2.8 5.7 6.3.9-4.5 4.4 1.1 6.3L12 16.5l-5.7 3 1.1-6.3-4.5-4.4 6.3-.9L12 2.2z'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 0.4cqw 0.7cqw rgba(168, 114, 0, 0.35));
+}
+
+.dapur .dp-star-1 {
+  left: 54%;
+  top: 9%;
+  width: 8.5%;
+  aspect-ratio: 1;
+}
+
+.dapur .dp-star-2 {
+  left: 82%;
+  top: 42%;
+  width: 7%;
+  aspect-ratio: 1;
+}
+
+.alive .dp-ibu,
+.alive .dp-cab {
+  transition: scale 0.32s ease, translate 0.28s ease-out;
+}
+
+.tilted .dp-ibu {
+  scale: 1.06;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dapur .dp-ibu {
+    animation: dp-ibu-cheer 6.2s ease-in-out infinite;
+  }
+
+  .dapur .dp-door-l {
+    animation: dp-door-open-l 6.2s ease-in-out infinite;
+  }
+
+  .dapur .dp-door-r {
+    animation: dp-door-open-r 6.2s ease-in-out infinite;
+  }
+
+  .dapur .dp-panci {
+    animation: dp-item-pop-a 6.2s ease-in-out infinite;
+  }
+
+  .dapur .dp-dome {
+    animation: dp-dome-lift 6.2s ease-in-out infinite;
+  }
+
+  .dapur .dp-wajan {
+    animation: dp-item-pop-b 6.2s ease-in-out infinite;
+  }
+
+  .dapur .dp-star-1 {
+    animation: dp-star-a 6.2s ease-out infinite;
+  }
+
+  .dapur .dp-star-2 {
+    animation: dp-star-b 6.2s ease-out infinite;
+  }
+}
+
+@keyframes dp-ibu-cheer {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  26% { transform: translateY(-4.5%) rotate(-1.6deg) scale(1.02); }
+  50% { transform: translateY(0) rotate(0deg); }
+  74% { transform: translateY(-4.5%) rotate(1.6deg) scale(1.02); }
+}
+
+@keyframes dp-door-open-l {
+  0%, 10%, 54%, 100% { transform: rotateY(0deg); }
+  20%, 44% { transform: rotateY(-118deg); }
+}
+
+@keyframes dp-door-open-r {
+  0%, 10%, 54%, 100% { transform: rotateY(0deg); }
+  20%, 44% { transform: rotateY(118deg); }
+}
+
+@keyframes dp-item-pop-a {
+  0%, 14%, 52%, 100% { transform: scale(0.76); opacity: 0.4; }
+  24%, 42% { transform: scale(1.08) translateY(-4%); opacity: 1; }
+}
+
+@keyframes dp-dome-lift {
+  0%, 50%, 94%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  62%, 84% { transform: translate(-14%, -68%) rotate(-24deg); opacity: 0.72; }
+}
+
+@keyframes dp-item-pop-b {
+  0%, 54%, 92%, 100% { transform: scale(0.72); opacity: 0.2; }
+  65%, 82% { transform: scale(1.08) translateY(-5%); opacity: 1; }
+}
+
+@keyframes dp-star-a {
+  0%, 18%, 48%, 100% { opacity: 0; transform: scale(0.2) rotate(-28deg); }
+  28% { opacity: 1; transform: scale(1.22) rotate(10deg); }
+  36%, 44% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes dp-star-b {
+  0%, 60%, 88%, 100% { opacity: 0; transform: scale(0.2) rotate(28deg); }
+  70% { opacity: 1; transform: scale(1.22) rotate(-10deg); }
+  78%, 84% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
