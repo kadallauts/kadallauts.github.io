@@ -499,6 +499,7 @@
   // ==================== SCREEN ROUTING ====================
   function showScreen(screenName) {
     clearTimeout(state.autoAdvanceTimer);
+    dom.btnMascotHello.classList.remove('is-speaking');
     state.screen = screenName;
     dom.screenMenu.classList.toggle('is-visible', screenName === 'menu');
     dom.screenPlay.classList.toggle('is-visible', screenName === 'play');
@@ -966,6 +967,7 @@
   function toggleVoice() {
     const next = !audio.sfxEnabled;
     audio.setSfxAndVoiceEnabled(next);
+    if (!next) dom.btnMascotHello.classList.remove('is-speaking');
     if (next) audio.playPop(1.15);
     syncAudioButtons();
   }
@@ -1032,11 +1034,15 @@
   });
 
   dom.btnMascotHello.addEventListener('click', () => {
+    audio.menuHelloPlayed = true;
     dom.btnMascotHello.classList.remove('is-bouncing');
     void dom.btnMascotHello.offsetWidth;
     dom.btnMascotHello.classList.add('is-bouncing');
     audio.playWordCueChime();
-    audio.speakPrompt('menu-hello', 'Halo teman kecil! Aku Kiko. Ayo pilih gambarnya untuk mulai bermain!');
+    audio.speakPrompt('menu-hello', 'Halo teman kecil! Aku Kiko. Ayo pilih gambarnya untuk mulai bermain!', {
+      onStart: () => dom.btnMascotHello.classList.add('is-speaking'),
+      onEnd: () => dom.btnMascotHello.classList.remove('is-speaking')
+    });
   });
 
   dom.btnPlayMascot.addEventListener('click', () => {
@@ -1119,4 +1125,19 @@
   renderPackMenu();
   syncAudioButtons();
   updateStageScale();
+
+  // Putar suara sapaan awal Kiko otomatis saat media dibuka
+  setTimeout(() => {
+    audio.tryAutoPlayMenuHello({
+      shouldPlay: () => state.screen === 'menu',
+      onStart: () => {
+        dom.btnMascotHello.classList.remove('is-bouncing');
+        void dom.btnMascotHello.offsetWidth;
+        dom.btnMascotHello.classList.add('is-bouncing', 'is-speaking');
+      },
+      onEnd: () => {
+        dom.btnMascotHello.classList.remove('is-speaking');
+      }
+    });
+  }, 280);
 })(window);

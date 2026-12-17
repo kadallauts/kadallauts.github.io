@@ -42,6 +42,8 @@
       this._idVoice = null;
 
       this.introPlayedOnce = false;
+      this.menuHelloPlayed = false;
+      this._menuHelloUnlockBound = false;
       this._cheerIndex = 0;
       this._lastTryAgainAt = 0;
 
@@ -494,6 +496,101 @@
       this.introPlayedOnce = true;
       this.speakPrompt('intro', 'Ayo cari dan lingkari kata yang sama ya!', { onStart, onEnd });
       return true;
+    }
+
+    /**
+     * Memutar sapaan awal Kiko otomatis saat halaman pertama dibuka.
+     * Jika browser memblokir autoplay sebelum interaksi pertama, otomatis diputar
+     * pada sentuhan pertama di area menu (tanpa mengganggu saat langsung klik kartu seri).
+     */
+    tryAutoPlayMenuHello({ shouldPlay, onStart, onEnd } = {}) {
+      if (this.menuHelloPlayed || !this.voiceEnabled) return;
+
+      const src =
+        (this.voiceMap && this.voiceMap.prompts && this.voiceMap.prompts['menu-hello']) ||
+        (this.useElevenLabsFiles ? 'assets/audio/voice/menu-hello.mp3' : null);
+      if (!src || this._missingAudioCache.has(src)) return;
+
+      const attemptPlay = (fromGesture) => {
+        if (this.menuHelloPlayed || !this.voiceEnabled) return;
+        if (typeof shouldPlay === 'function' && !shouldPlay()) return;
+
+        const token = ++this._voiceToken;
+        const el = this._voiceEl;
+        let settled = false;
+
+        const finish = () => {
+          if (settled || token !== this._voiceToken) return;
+          settled = true;
+          clearTimeout(this._voiceFallbackTimer);
+          this._duckBgm(false);
+          if (onEnd) onEnd();
+        };
+
+        el.onplaying = () => {
+          if (token !== this._voiceToken) return;
+          this.menuHelloPlayed = true;
+          this._duckBgm(true);
+          if (onStart) onStart();
+        };
+        el.onended = finish;
+        el.onerror = () => {
+          if (settled || token !== this._voiceToken) return;
+          settled = true;
+          clearTimeout(this._voiceFallbackTimer);
+          this._missingAudioCache.add(src);
+          this._duckBgm(false);
+          if (onEnd) onEnd();
+        };
+
+        this._voiceFallbackTimer = setTimeout(finish, 8000);
+        el.src = src;
+        el.load();
+        const p = el.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            this.menuHelloPlayed = true;
+          }).catch(() => {
+            if (settled || token !== this._voiceToken) return;
+            settled = true;
+            clearTimeout(this._voiceFallbackTimer);
+            el.onplaying = null;
+            el.onended = null;
+            el.onerror = null;
+            this._duckBgm(false);
+            if (!fromGesture) {
+              this._bindMenuHelloGestureFallback(shouldPlay, attemptPlay);
+            }
+          });
+        }
+      };
+
+      attemptPlay(false);
+    }
+
+    _bindMenuHelloGestureFallback(shouldPlay, attemptPlay) {
+      if (this._menuHelloUnlockBound || this.menuHelloPlayed) return;
+      this._menuHelloUnlockBound = true;
+
+      const onGesture = (e) => {
+        this._menuHelloUnlockBound = false;
+        ['pointerdown', 'touchstart', 'keydown'].forEach((evt) => {
+          global.removeEventListener(evt, onGesture, true);
+        });
+        if (this.menuHelloPlayed || !this.voiceEnabled) return;
+        if (typeof shouldPlay === 'function' && !shouldPlay()) return;
+
+        // Jika gestur pertama langsung memilih kartu seri, matikan suara, atau mengetuk tombol maskot
+        const target = e && e.target && e.target.closest ? e.target : null;
+        if (target && target.closest('.pack-card, #btnMenuVoice, #btnMenuMusic, #btnMascotHello')) {
+          return;
+        }
+        attemptPlay(true);
+      };
+
+      ['pointerdown', 'touchstart', 'keydown'].forEach((evt) => {
+        global.addEventListener(evt, onGesture, { capture: true, passive: true });
+      });
     }
 
     playCorrectCheer({ onStart, onEnd } = {}) {

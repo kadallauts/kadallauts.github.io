@@ -457,6 +457,13 @@ button {
   transform: scale(1.12);
 }
 
+.mascot-hero-btn.is-speaking .mascot-sound-badge {
+  background: var(--coral);
+  color: #FFFFFF;
+  box-shadow: 0 0 0 8px rgba(228, 87, 61, 0.22);
+  animation: speakerPulse 0.55s ease-in-out infinite alternate;
+}
+
 .menu-content-col {
   height: 100%;
   display: flex;
