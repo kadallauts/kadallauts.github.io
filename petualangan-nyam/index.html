@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#e6eef7" />
+  <title>Petualangan Nyam · Sistem Pencernaan Manusia</title>
+  <meta name="description" content="Media belajar 3D interaktif sistem pencernaan manusia untuk anak SD." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ff922b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23fffdf5'/%3E%3Ccircle cx='13' cy='16' r='1.5' fill='%2322304a'/%3E%3Ccircle cx='19' cy='16' r='1.5' fill='%2322304a'/%3E%3Cpath d='M13.5 19.5q2.5 2 5 0' fill='none' stroke='%2322304a' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" data-mode="start">
+    <div id="viewport"></div>
+    <div id="hud"><div id="toast"></div></div>
+    <header id="topbar">
+      <button id="btn-home" class="icon-btn" title="Kembali ke menu">🏠</button>
+      <div id="title"></div>
+      <button id="btn-sound" class="icon-btn" title="Suara">🔊</button>
+    </header>
+    <div id="tools"></div>
+    <section id="pop"></section>
+    <div id="loading"><div class="spinner">🍙</div><p>Menyiapkan tubuh 3D...</p></div>
+  </div>
+  <noscript>Aktifkan JavaScript untuk membuka media belajar ini.</noscript>
+  <script src="app.js"></script>
+</body>
+</html>

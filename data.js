@@ -1,5 +1,30 @@
 var ITEMS = [
   {
+    "judul": "Petualangan Nyam",
+    "deskripsi": "Jelajahi sistem pencernaan manusia secara 3D bersama Nyam si nasi! Ada cerita perjalanan makanan, jelajah organ, susun organ, dan kuis bintang dengan narasi suara.",
+    "url": "/petualangan-nyam/",
+    "hitungMain": true,
+    "jenis": "media",
+    "tags": [
+      "usia:6-8",
+      "usia:9-12",
+      "jenjang:sd",
+      "topik:sains",
+      "topik:ipa",
+      "topik:ipas",
+      "kata-kunci:pencernaan",
+      "kata-kunci:organ-tubuh",
+      "kata-kunci:3d",
+      "kata-kunci:biologi",
+      "kata-kunci:lambung",
+      "kata-kunci:usus",
+      "kata-kunci:sd",
+      "kata-kunci:kuis"
+    ],
+    "ikon": "",
+    "tanggal": "2026-12-18"
+  },
+  {
     "judul": "Peralatan Memasak Ibu",
     "deskripsi": "Bantu Ibu membuka lemari, laci, dan tudung saji di dapur untuk mencari enam alat memasak lalu kenali nama dan fungsinya.",
     "url": "/peralatan-memasak-ibu/",
