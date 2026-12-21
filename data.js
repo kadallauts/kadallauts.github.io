@@ -22,7 +22,8 @@ var ITEMS = [
       "kata-kunci:kuis"
     ],
     "ikon": "",
-    "tanggal": "2026-12-18"
+    "tanggal": "2026-12-18",
+    "sampul": "/sampul/petualangan-nyam.webp?v=61e03203c0e9"
   },
   {
     "judul": "Peralatan Memasak Ibu",
