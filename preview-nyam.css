@@ -1,318 +1,139 @@
+/* Kartu Petualangan Nyam: lapisan gambar dari model 3D medianya.
+   Semua lapisan berukuran 960x500 dan ditumpuk tepat di tempat yang sama. */
 .nyam {
-  background: radial-gradient(115% 88% at 64% 38%, #fbfcfe 0%, #e6eef7 56%, #d2dfec 100%);
+  background: #17707c;
 }
 
-.nyam .ny-bg {
-  inset: 0;
-  background:
-    radial-gradient(circle at 72% 24%, rgba(255, 255, 255, 0.85) 0%, transparent 42%),
-    radial-gradient(circle at 22% 82%, rgba(255, 146, 43, 0.14) 0%, transparent 46%),
-    radial-gradient(circle at 86% 84%, rgba(77, 171, 247, 0.16) 0%, transparent 44%);
-}
-
-/* Frosted mini menu card on the left matching Petualangan Nyam UI */
-.nyam .ny-card {
-  left: 5.5%;
+.nyam .ny-panggung {
+  left: -3%;
   top: 50%;
-  width: 39%;
-  height: 66%;
+  width: 106%;
+  aspect-ratio: 1.92;
   transform: translateY(-50%);
-  border-radius: 4.5cqw;
-  background: rgba(255, 255, 255, 0.94);
-  border-left: 1.6cqw solid #ff922b;
-  box-shadow: 0 2.4cqw 6cqw rgba(34, 48, 74, 0.14);
-  box-sizing: border-box;
 }
 
-.nyam .ny-tag {
-  left: 9%;
-  top: 10%;
-  padding: 1cqw 2.4cqw;
-  border-radius: 999px;
-  background: #fff4e6;
-  color: #d9480f;
-  font-family: Fredoka, Nunito, system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 3.1cqw;
-  line-height: 1.2;
-  letter-spacing: 0.02em;
+.nyam .ny-tubuh,
+.nyam .ny-organ {
+  inset: 0;
+  background-size: 100% 100%;
 }
 
-.nyam .ny-pills {
-  left: 9%;
-  right: 9%;
-  top: 33%;
-  bottom: 11%;
+.nyam .ny-tubuh {
+  background-image: url("/nyam-tubuh.webp");
 }
 
-.nyam .ny-p {
-  width: 46%;
-  height: 44%;
-  border-radius: 2.6cqw;
-  box-sizing: border-box;
-  background-repeat: no-repeat;
-  background-position: center;
-}
-
-.nyam .ny-p1 {
-  left: 0;
-  top: 0;
-  box-shadow: 0 0.8cqw 0 #e8590c;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12.5' r='7.5' fill='%23fffdf5'/%3E%3Ccircle cx='9.6' cy='11.6' r='1.1' fill='%2322304a'/%3E%3Ccircle cx='14.4' cy='11.6' r='1.1' fill='%2322304a'/%3E%3Cpath d='M9.8 14.3q2.2 1.8 4.4 0' fill='none' stroke='%2322304a' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #ffa94d 0%, #ff922b 100%);
-  background-size: 58% auto, 100% 100%;
-}
-
-.nyam .ny-p2 {
-  right: 0;
-  top: 0;
-  box-shadow: 0 0.8cqw 0 #1c7ed6;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='5.5'/%3E%3Cpath d='M15 15l4.2 4.2'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #74c0fc 0%, #4dabf7 100%);
-  background-size: 54% auto, 100% 100%;
-}
-
-.nyam .ny-p3 {
-  left: 0;
-  bottom: 0;
-  box-shadow: 0 0.8cqw 0 #2f9e44;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M11 4a2.2 2.2 0 0 1 2.2 2.2h3.3a1.5 1.5 0 0 1 1.5 1.5V11a2.2 2.2 0 1 1 0 4.4v3.1a1.5 1.5 0 0 1-1.5 1.5H7.5A1.5 1.5 0 0 1 6 18.5V7.7a1.5 1.5 0 0 1 1.5-1.5h1.3A2.2 2.2 0 0 1 11 4z'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #69db7c 0%, #51cf66 100%);
-  background-size: 52% auto, 100% 100%;
-}
-
-.nyam .ny-p4 {
-  right: 0;
-  bottom: 0;
-  box-shadow: 0 0.8cqw 0 #8a3fb8;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffe066'%3E%3Cpath d='M12 2.8l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 16.7l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 2.8z'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #cc80f2 0%, #b467e0 100%);
-  background-size: 56% auto, 100% 100%;
-}
-
-/* 3D-shaded translucent body + digestive organs silhouette on the right */
-.nyam .ny-body {
-  right: 4%;
-  top: 2%;
-  width: 50%;
-  height: 98%;
-  background-size: contain;
-  background-position: center top;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 220'%3E%3Cdefs%3E%3ClinearGradient id='skin' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f7e8e3' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%23e7d5cf' stop-opacity='.78'/%3E%3C/linearGradient%3E%3CradialGradient id='liv' cx='.35' cy='.3' r='.7'%3E%3Cstop offset='0' stop-color='%23c46058'/%3E%3Cstop offset='1' stop-color='%2385342f'/%3E%3C/radialGradient%3E%3CradialGradient id='stm' cx='.35' cy='.35' r='.7'%3E%3Cstop offset='0' stop-color='%23ffb09c'/%3E%3Cstop offset='1' stop-color='%23dc745f'/%3E%3C/radialGradient%3E%3ClinearGradient id='lg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e8bb94'/%3E%3Cstop offset='1' stop-color='%23c78d66'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%3E%3Cellipse cx='100' cy='31' rx='22' ry='26' fill='url(%23skin)' stroke='%23d8c3bc' stroke-width='1.5'/%3E%3Cpath d='M88 53h24v12c22 3 34 11 37 26l6 72c1 8-12 10-14 0l-5-46v98H64v-98l-5 46c-2 10-15 8-14 0l6-72c3-15 15-23 37-26V53z' fill='url(%23skin)' stroke='%23d8c3bc' stroke-width='1.5'/%3E%3Ccircle cx='93' cy='27' r='2.3' fill='%2352627a'/%3E%3Ccircle cx='107' cy='27' r='2.3' fill='%2352627a'/%3E%3Cpath d='M93 38c3 3.5 11 3.5 14 0' fill='%23d96b75' stroke='%23b84c56' stroke-width='1.2' stroke-linecap='round'/%3E%3Cg opacity='.25' stroke='%23c4b3ad' stroke-width='2' fill='none'%3E%3Cpath d='M78 79q22-5 44 0'/%3E%3Cpath d='M75 88q25-5 50 0'/%3E%3Cpath d='M74 97q26-5 52 0'/%3E%3C/g%3E%3Cpath d='M100 41v58' stroke='%23e39083' stroke-width='7.5' stroke-linecap='round'/%3E%3Cpath d='M100 41v58' stroke='%23f7bcb2' stroke-width='2.2' stroke-linecap='round' opacity='.7'/%3E%3Cpath d='M70 106c2-11 19-16 37-11 6 2 8 6 4 10-7 6-24 9-36 7-4-1-6-3-5-6z' fill='url(%23liv)'/%3E%3Cellipse cx='93' cy='116' rx='4.2' ry='6.2' transform='rotate(16 93 116)' fill='%2374a840'/%3E%3Cpath d='M103 99c12-4 26 4 27 18 1 14-12 25-28 24-9-.5-15-5-13-11 2-5 10-4 14-9 4-5 2-14-3-18 1-2 2-3 3-4z' fill='url(%23stm)'/%3E%3Cpath d='M92 141c8-3 20-3 26 1 3 2 2 6-3 7-7 1-17 1-23-2-3-2-3-5 0-6z' fill='%23f0cf79'/%3E%3Cpath d='M74 188v-28c0-9 5-13 13-13h26c9 0 14 4 14 13v22c0 8-5 12-13 12h-11c-5 0-7 3-7 9v10' fill='none' stroke='url(%23lg)' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M85 159h29c4 0 4 7 0 7H86c-4 0-4 7 0 7h27c4 0 4 7 0 7H87' fill='none' stroke='%23f39d9d' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M85 159h29c4 0 4 7 0 7H86c-4 0-4 7 0 7h27c4 0 4 7 0 7H87' fill='none' stroke='%23ffc4c4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' opacity='.65'/%3E%3C/g%3E%3C/svg%3E");
-  filter: drop-shadow(0 1.4cqw 2.4cqw rgba(34, 48, 74, 0.12));
-  transform-origin: 50% 55%;
-}
-
-/* Soft warm glow pulsing around the stomach */
-.nyam .ny-glow {
-  left: 46%;
-  top: 44%;
-  width: 24%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 212, 59, 0.72) 0%, rgba(255, 146, 43, 0) 70%);
+/* Organ versi menyala, muncul bergantian saat Nyam lewat */
+.nyam .ny-organ {
   opacity: 0;
 }
 
-/* Cute 3D-shaded Nyam rice-ball character travelling through the tract */
-.nyam .ny-nyam {
-  left: 65%;
-  top: 7%;
-  width: 19%;
+.nyam .ny-kerongkongan { background-image: url("/nyam-kerongkongan.webp"); }
+.nyam .ny-lambung { background-image: url("/nyam-lambung.webp"); }
+.nyam .ny-usus-halus { background-image: url("/nyam-usushalus.webp"); }
+.nyam .ny-usus-besar { background-image: url("/nyam-ususbesar.webp"); }
+
+/* ny-jalur membawa Nyam, ny-maskot menggoyangkan badannya */
+.nyam .ny-jalur {
+  left: 8.5%;
+  top: 34%;
+  width: 32%;
   aspect-ratio: 1;
-  background-size: contain;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3CradialGradient id='n' cx='.35' cy='.3' r='.7'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.75' stop-color='%23f7f4ec'/%3E%3Cstop offset='1' stop-color='%23e2ddd0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='24' cy='24' r='19' fill='url(%23n)' stroke='%23d8d1c2' stroke-width='1.5'/%3E%3Ccircle cx='17.5' cy='22' r='2.4' fill='%2322304a'/%3E%3Ccircle cx='30.5' cy='22' r='2.4' fill='%2322304a'/%3E%3Ccircle cx='18.3' cy='21.1' r='.8' fill='%23fff'/%3E%3Ccircle cx='31.3' cy='21.1' r='.8' fill='%23fff'/%3E%3Cellipse cx='13.5' cy='26' rx='2.6' ry='1.5' fill='%23ffa8a8' opacity='.75'/%3E%3Cellipse cx='34.5' cy='26' rx='2.6' ry='1.5' fill='%23ffa8a8' opacity='.75'/%3E%3Cpath d='M19.5 27.5q4.5 4.2 9 0' fill='none' stroke='%2322304a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
-  filter: drop-shadow(0 0.8cqw 1.4cqw rgba(34, 48, 74, 0.22));
-  transform-origin: center;
 }
 
-/* Nutrient & cheer sparkles */
-.nyam .ny-spark {
-  width: 9.5%;
+.nyam .ny-maskot {
+  inset: 0;
+  background-size: contain;
+  background-image: url("/nyam-maskot.webp");
+  filter: drop-shadow(0 1.2cqw 1.6cqw rgba(4, 32, 40, 0.38));
+  transform-origin: 50% 88%;
+}
+
+.nyam .ny-bintang {
+  width: 7.5%;
   aspect-ratio: 1;
   background-size: contain;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fcc419'%3E%3Cpath d='M12 1.8l2.5 5.9 6.2.8-4.7 4.2 1.3 6.2L12 15.8 6.7 18.9l1.3-6.2-4.7-4.2 6.2-.8L12 1.8z'/%3E%3C/svg%3E");
-  filter: drop-shadow(0 0.4cqw 0.7cqw rgba(232, 89, 12, 0.3));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffd43b'%3E%3Cpath d='M12 1.8l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 16.8 6.1 20l1.2-6.6L2.4 8.8l6.7-.9z'/%3E%3C/svg%3E");
   opacity: 0;
 }
 
-.nyam .ny-spark-1 {
-  left: 69%;
-  top: 56%;
-}
+.nyam .ny-bintang-1 { left: 6%; top: 27%; }
+.nyam .ny-bintang-2 { left: 36.5%; top: 21%; width: 9%; }
 
-.nyam .ny-spark-2 {
-  left: 25%;
-  top: 72%;
-  width: 8%;
-}
-
-.nyam .ny-spark-3 {
-  left: 67%;
-  top: 74%;
-  width: 8.5%;
-}
-
-.alive .ny-nyam,
-.alive .ny-body,
-.alive .ny-card {
+.alive .ny-maskot {
   transition: scale 0.32s ease, translate 0.28s ease-out;
 }
 
-.tilted .ny-nyam {
-  scale: 1.09;
-}
-
-.tilted .ny-body {
-  scale: 1.03;
+.tilted .ny-maskot {
+  scale: 1.06;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .nyam .ny-nyam {
-    animation: ny-journey 7.4s ease-in-out infinite;
-  }
-
-  .nyam .ny-glow {
-    animation: ny-stomach-glow 7.4s ease-in-out infinite;
-  }
-
-  .nyam .ny-spark-1 {
-    animation: ny-spark-a 7.4s ease-out infinite;
-  }
-
-  .nyam .ny-spark-2 {
-    animation: ny-spark-b 7.4s ease-out infinite;
-  }
-
-  .nyam .ny-spark-3 {
-    animation: ny-spark-c 7.4s ease-out infinite;
-  }
-
-  .nyam .ny-p1 {
-    animation: ny-tile-pop 7.4s ease-in-out infinite;
-  }
-
-  .nyam .ny-p2 {
-    animation: ny-tile-pop 7.4s ease-in-out 1.85s infinite;
-  }
-
-  .nyam .ny-p3 {
-    animation: ny-tile-pop 7.4s ease-in-out 3.7s infinite;
-  }
-
-  .nyam .ny-p4 {
-    animation: ny-tile-pop 7.4s ease-in-out 5.55s infinite;
-  }
+  .nyam .ny-jalur { animation: ny-jalan 9s linear infinite; }
+  .nyam .ny-maskot { animation: ny-goyang 9s ease-in-out infinite; }
+  .nyam .ny-kerongkongan { animation: ny-nyala-kerongkongan 9s ease-in-out infinite; }
+  .nyam .ny-lambung { animation: ny-nyala-lambung 9s ease-in-out infinite; }
+  .nyam .ny-usus-halus { animation: ny-nyala-usus-halus 9s ease-in-out infinite; }
+  .nyam .ny-usus-besar { animation: ny-nyala-usus-besar 9s ease-in-out infinite; }
+  .nyam .ny-bintang { animation: ny-bintang 9s ease-out infinite; }
+  .nyam .ny-bintang-2 { animation-delay: 0.18s; }
 }
 
-@keyframes ny-journey {
-  0%, 10% {
-    transform: translate(0, 0) scale(1) rotate(-4deg);
-    opacity: 1;
-  }
-  18% {
-    transform: translate(-122%, 52%) scale(0.74) rotate(8deg);
-    opacity: 1;
-  }
-  30% {
-    transform: translate(-122%, 170%) scale(0.58) rotate(-6deg);
-    opacity: 1;
-  }
-  44% {
-    transform: translate(-84%, 255%) scale(0.68) rotate(10deg);
-    opacity: 1;
-  }
-  54% {
-    transform: translate(-96%, 272%) scale(0.62) rotate(-10deg);
-    opacity: 1;
-  }
-  68% {
-    transform: translate(-112%, 372%) scale(0.54) rotate(6deg);
-    opacity: 1;
-  }
-  80% {
-    transform: translate(-92%, 415%) scale(0.5) rotate(-6deg);
-    opacity: 0.92;
-  }
-  88% {
-    transform: translate(-92%, 438%) scale(0.28);
-    opacity: 0;
-  }
-  92% {
-    transform: translate(18%, -18%) scale(0.5);
-    opacity: 0;
-  }
-  100% {
-    transform: translate(0, 0) scale(1) rotate(-4deg);
-    opacity: 1;
-  }
+@keyframes ny-jalan {
+  0%, 24% { transform: translate(0, 0) scale(1); opacity: 1; animation-timing-function: cubic-bezier(0.3, 0, 0.5, 1); }
+  30% { transform: translate(52%, -84%) scale(0.66); opacity: 1; animation-timing-function: ease-in; }
+  36% { transform: translate(110%, -124%) scale(0.24); opacity: 1; animation-timing-function: ease-in-out; }
+  46% { transform: translate(112%, -52%) scale(0.24); opacity: 1; animation-timing-function: ease-in-out; }
+  50% { transform: translate(134%, -20%) scale(0.25); opacity: 1; }
+  54% { transform: translate(125%, -12%) scale(0.25); opacity: 1; }
+  58% { transform: translate(136%, -23%) scale(0.25); opacity: 1; }
+  62% { transform: translate(124%, -11%) scale(0.25); opacity: 1; animation-timing-function: ease-in-out; }
+  67% { transform: translate(102%, 14%) scale(0.25); opacity: 1; animation-timing-function: ease-in-out; }
+  72% { transform: translate(130%, 22%) scale(0.22); opacity: 1; animation-timing-function: ease-in-out; }
+  77% { transform: translate(110%, 34%) scale(0.14); opacity: 0; }
+  77.1%, 86% { transform: translate(0, 0) scale(0); opacity: 0; animation-timing-function: cubic-bezier(0.2, 1.5, 0.5, 1); }
+  92%, 100% { transform: translate(0, 0) scale(1); opacity: 1; }
 }
 
-@keyframes ny-stomach-glow {
-  0%, 36%, 64%, 100% {
-    opacity: 0;
-    transform: scale(0.75);
-  }
-  48%, 56% {
-    opacity: 0.95;
-    transform: scale(1.22);
-  }
+@keyframes ny-goyang {
+  0%, 100% { transform: rotate(-3deg); }
+  5% { transform: rotate(3deg) translateY(-5%); }
+  10% { transform: rotate(-3deg); }
+  15% { transform: rotate(3deg) translateY(-5%); }
+  20% { transform: rotate(0) scale(1, 1); }
+  23% { transform: scale(1.1, 0.84); }
+  27% { transform: scale(0.92, 1.1) rotate(10deg); }
+  36%, 46% { transform: scale(0.9, 1.1); }
+  50% { transform: rotate(-14deg) scale(1.1, 0.92); }
+  54% { transform: rotate(14deg) scale(0.94, 1.06); }
+  58% { transform: rotate(-14deg) scale(1.1, 0.92); }
+  62%, 86% { transform: rotate(0); }
+  92% { transform: rotate(-3deg); }
 }
 
-@keyframes ny-spark-a {
-  0%, 40%, 62%, 100% {
-    opacity: 0;
-    transform: scale(0.2) rotate(-25deg);
-  }
-  48% {
-    opacity: 1;
-    transform: scale(1.25) rotate(12deg);
-  }
-  56% {
-    opacity: 0.9;
-    transform: scale(0.95) translate(12%, -18%);
-  }
+@keyframes ny-nyala-kerongkongan {
+  0%, 32%, 50%, 100% { opacity: 0; }
+  37%, 45% { opacity: 1; }
 }
 
-@keyframes ny-spark-b {
-  0%, 64%, 86%, 100% {
-    opacity: 0;
-    transform: scale(0.2) rotate(20deg);
-  }
-  72% {
-    opacity: 1;
-    transform: scale(1.2) rotate(-12deg);
-  }
-  80% {
-    opacity: 0.9;
-    transform: scale(0.9) translate(-16%, -16%);
-  }
+@keyframes ny-nyala-lambung {
+  0%, 45%, 66%, 100% { opacity: 0; }
+  50%, 58% { opacity: 0.85; }
+  54%, 62% { opacity: 0.55; }
 }
 
-@keyframes ny-spark-c {
-  0%, 68%, 90%, 100% {
-    opacity: 0;
-    transform: scale(0.2) rotate(-20deg);
-  }
-  76% {
-    opacity: 1;
-    transform: scale(1.22) rotate(14deg);
-  }
-  84% {
-    opacity: 0.85;
-    transform: scale(0.92) translate(16%, -14%);
-  }
+@keyframes ny-nyala-usus-halus {
+  0%, 62%, 82%, 100% { opacity: 0; }
+  67%, 76% { opacity: 0.6; }
 }
 
-@keyframes ny-tile-pop {
-  0%, 18%, 100% {
-    transform: scale(1);
-  }
-  9% {
-    transform: scale(1.07) translateY(-4%);
-  }
+@keyframes ny-nyala-usus-besar {
+  0%, 75%, 93%, 100% { opacity: 0; }
+  80%, 87% { opacity: 0.68; }
+}
+
+@keyframes ny-bintang {
+  0%, 87% { opacity: 0; transform: scale(0.2) rotate(-30deg); }
+  92% { opacity: 1; transform: scale(1.15) rotate(8deg); }
+  96% { opacity: 1; transform: scale(0.95) rotate(0); }
+  100% { opacity: 0; transform: scale(0.5) translateY(-30%); }
 }
