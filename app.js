@@ -44,7 +44,6 @@
     ["/papan-krayon-suku-kata/", "sukukata"],
     ["/lingkari-kata-sama/", "lingkarikata"],
     ["/peralatan-memasak-ibu/", "dapur"],
-    ["/petualangan-nyam/", "nyam"],
     ["/invoice-invoicean/", "invoice"]
   ]);
   // Semua kartu (media dan tools) dibuka di dalam frame yuksinau.
